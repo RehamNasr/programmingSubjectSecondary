@@ -2679,6 +2679,41 @@
 
 
   /* ================= School Textbook Exercises Component ================= */
+    /* School Assessments Custom VIP Gold Styling */
+  .school-assessments-wrap .book-tab-btn:hover {
+    border-color: rgba(234, 179, 8, 0.5);
+    color: #fef08a;
+  }
+  .school-assessments-wrap .book-tab-btn.active {
+    background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%) !important;
+    color: #050506 !important;
+    border-color: #fef08a !important;
+    box-shadow: 0 4px 15px rgba(234, 179, 8, 0.35) !important;
+  }
+  .school-assessments-wrap .book-card {
+    border-color: rgba(234, 179, 8, 0.25);
+  }
+  .school-assessments-wrap .book-q-tag {
+    background: rgba(234, 179, 8, 0.15);
+    color: #fef08a;
+    border-color: rgba(234, 179, 8, 0.4);
+  }
+  .school-assessments-wrap .book-btn-toggle {
+    background: rgba(30, 24, 15, 0.85);
+    border-color: rgba(234, 179, 8, 0.35);
+    color: #fef08a;
+  }
+  .school-assessments-wrap .book-btn-toggle:hover {
+    background: rgba(234, 179, 8, 0.2);
+    border-color: #eab308;
+    color: #fff;
+  }
+  .school-assessments-wrap .book-final-ans-pill {
+    background: rgba(234, 179, 8, 0.18);
+    border-color: #eab308;
+    color: #fef08a;
+  }
+
   .book-exercises-wrap {
     margin-top: 35px;
     background: linear-gradient(135deg, rgba(20, 16, 28, 0.98) 0%, rgba(12, 10, 18, 0.99) 100%);
@@ -2963,6 +2998,13 @@
         </a>
 
         <div class="hero-nav-actions">
+          <a href="assessments.html" class="hero-assess-nav-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 20px; font-size: 13.5px; font-weight: 700; color: #050506; background: linear-gradient(135deg, #fef08a, #eab308); text-decoration: none; border: 1px solid rgba(234, 179, 8, 0.4); box-shadow: 0 4px 15px rgba(234, 179, 8, 0.25); font-family: 'The Year of Handicrafts', 'Cairo', sans-serif; transition: transform 0.2s, box-shadow 0.2s;">
+            <span>📝 التقييمات المدرسية (1 - 7)</span>
+          </a>
+          <a href="qureo.html" class="hero-qureo-nav-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 20px; font-size: 13.5px; font-weight: 700; color: #ffffff; background: linear-gradient(135deg, #9333ea, #0891b2); text-decoration: none; border: 1px solid rgba(192, 132, 252, 0.55); box-shadow: 0 4px 15px rgba(147, 51, 234, 0.3); font-family: 'The Year of Handicrafts', 'Cairo', sans-serif; transition: transform 0.2s, box-shadow 0.2s;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>منصة كيرو Qureo (1 - 16)</span>
+          </a>
           <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع (داكن / فاتح)"
             aria-label="تبديل الوضع">
             <svg class="btn-vector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -3026,6 +3068,38 @@
       <h2 style="margin:0; width:100%; text-align:center;">📋 فهرس الوحدات والدروس المقررة</h2>
     </div>
 
+    <div class="toc-unit" style="border: 1.5px solid rgba(234, 179, 8, 0.5); background: linear-gradient(135deg, rgba(30, 24, 15, 0.95), rgba(18, 14, 10, 0.98)); box-shadow: 0 8px 25px rgba(234, 179, 8, 0.15);">
+      <div class="toc-unit-title" style="color: #fef08a;">
+        <a href="assessments.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: space-between; width: 100%;">
+          <span>📝 التقييمات المدرسية الأسبوعية الرسمية (الأسابيع 1 إلى 7)</span>
+          <span class="toc-badge yes" style="background: rgba(234, 179, 8, 0.2); border-color: #eab308; color: #fef08a;">صفحة مستقلة ↗</span>
+        </a>
+      </div>
+      <ul class="toc-lessons" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0; list-style: none;">
+        <li class="included"><a href="assessments.html#pane-assess-w1">الأسبوع 1</a></li>
+        <li class="included"><a href="assessments.html#pane-assess-w2">الأسبوع 2</a></li>
+        <li class="included"><a href="assessments.html#pane-assess-w3">الأسبوع 3</a></li>
+        <li class="included"><a href="assessments.html#pane-assess-w4">الأسبوع 4</a></li>
+        <li class="included"><a href="assessments.html#pane-assess-w5">الأسبوع 5</a></li>
+        <li class="included"><a href="assessments.html#pane-assess-w6">الأسبوع 6</a></li>
+        <li class="included"><a href="assessments.html#pane-assess-w7">الأسبوع 7</a></li>
+      </ul>
+    </div>
+
+    <div class="toc-unit" style="border: 1.5px solid rgba(192, 132, 252, 0.5); background: linear-gradient(135deg, rgba(24, 16, 42, 0.95), rgba(13, 10, 24, 0.98)); box-shadow: 0 8px 25px rgba(147, 51, 234, 0.16);">
+      <div class="toc-unit-title" style="color: #e9d5ff; border-right-color: #c084fc;">
+        <a href="qureo.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: space-between; width: 100%;">
+          <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> منصة كيرو (Qureo) — ملخص JavaScript التفاعلي (الفصول 1 إلى 16)</span>
+          <span class="toc-badge yes" style="background: rgba(168, 85, 247, 0.22); border-color: #c084fc; color: #e9d5ff;">صفحة مستقلة ↗</span>
+        </a>
+      </div>
+      <ul class="toc-lessons" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0; list-style: none;">
+        <li class="included"><a href="qureo.html#pane-qureo-all">جميع الفصول (1 - 16)</a></li>
+        <li class="included"><a href="qureo.html#pane-qureo-playground">مختبر Console التفاعلي</a></li>
+        <li class="included"><a href="qureo.html#pane-qureo-practice">أسئلة تدريب الطلبة وTOFAS (119 سؤال)</a></li>
+      </ul>
+    </div>
+
     <div class="toc-unit">
       <div class="toc-unit-title"><a href="#unit1">📘 الوحدة الأولى: ما هي المعلومات؟</a></div>
       <ul class="toc-lessons">
@@ -3081,12 +3155,12 @@
         <li class="included"><a href="#u6-l5">الدرس 5: العمليات الحسابية العددية (1) — الجمع والطرح الثنائي</a></li>
         <li class="included"><a href="#u6-l6">الدرس 6: العمليات الحسابية العددية (2) — المكملات وتمثيل الأعداد السالبة</a></li>
         <li class="included"><a href="#u6-l8">الدرس 8: التمثيل الرقمي للصور</a></li>
-        <li class="included"><a href="#u6-l10">الدرس 10: تصميم المعلومات والتصميم الشامل</a></li>
+        <li class="included"><a href="#u6-l10">الدرس 10: 10-6 تصميم البيانات والتصميم الشامل ومبدأ LATCH</a></li>
       </ul>
     </div>
   </div>
 
-  <div class="unit-title" id="unit1">📘 الوحدة الأولى: ما هي المعلومات؟</div>
+    <div class="unit-title" id="unit1">📘 الوحدة الأولى: ما هي المعلومات؟</div>
 
   <!-- =================== UNIT1 - LESSON 1 =================== -->
   <div class="lesson-block" id="u1-l1">
@@ -9179,108 +9253,194 @@
     </div>
     
 
-  <!-- =================== UNIT6 - LESSON 10 =================== -->
+    <!-- =================== UNIT6 - LESSON 10 =================== -->
   <div class="lesson-block" id="u6-l10">
     <div class="root-node">
       <div class="num">الدرس 10</div>
-      <h2>🎨 تصميم المعلومات والتصميم الشامل (Information Design & Universal Design)</h2>
+      <h2>🎨 10-6 تصميم البيانات (Data Design) — طرق التصميم والتصميم الشامل ومبدأ LATCH</h2>
       <button class="lesson-print-btn" onclick="printLesson('u6-l10')">🖨️ طباعة هذا الدرس</button>
     </div>
     <div class="trunk"></div>
 
-    <div class="branches cols-2">
-      <!-- BRANCH A -->
+    <div class="branches cols-3">
+      <!-- BRANCH A: 1. تصميم البيانات وطرق تصميم البيانات -->
       <div class="branch-col">
-        <div class="branch-head blue">📊 أ. طرق تصميم وهيكلة البيانات</div>
+        <div class="branch-head blue">📊 أ. 1. تصميم البيانات وطرق التصميم الثلاث (ص 92)</div>
         <div class="spine">
           <div class="node">
-            <div class="term">(1) تصميم المعلومات <span class="en">(Information Design)</span></div>
-            <div class="def">عملية تنظيم والتعبير الإبداعي عن البيانات بوضوح لنقل الرسالة المقصودة بدقة وسهولة للمستخدم.</div>
-          </div>
-
-          <div class="node">
-            <div class="term">(2) طرق تصميم البيانات الثلاث</div>
+            <div class="term">(1) مفهوم تصميم البيانات <span class="en">(Data Design)</span></div>
             <div class="def">
-              • <b>التجريد <span class="en">(Abstraction)</span>:</b> استخراج المعنى الجوهري وتبسيطه من كميات ضخمة، ويشمل: <i>الرسوم التصويرية (Pictograms)</i> في المطارات والمحطات، و<i>الأيقونات (Icons)</i> على الشاشات.<br>
-              • <b>التصور <span class="en">(Visualization)</span>:</b> تحويل الأرقام والبيانات إلى أشكال بصرية كالرسوم البيانية والمخططات والجداول لتسهيل فهمها.<br>
-              • <b>الهيكلة <span class="en">(Structuring)</span>:</b> ترتيب وتنظيم البيانات وفق علاقات منطقية وتسلسل هرمي مثل القوائم المتدرجة والخرائط.
+              <b>عملية تنظيم والتعبير الإبداعي عن البيانات وفقاً لغرضها؛</b> مما يضمن أن الرسالة المقصودة تُنقل بشكل صحيح وسلس إلى الجمهور المستهدف.
             </div>
           </div>
 
           <div class="node">
-            <div class="term">(3) مبدأ LATCH لتنظيم وتصنيف المعلومات</div>
-            <div class="def">
-              1. <b>Location (الموقع):</b> التصنيف بحسب الموقع الجغرافي أو المكاني.<br>
-              2. <b>Alphabet (الأبجدية):</b> التصنيف وفق الترتيب الأبجدي أو الهجائي.<br>
-              3. <b>Time (الوقت):</b> التصنيف وفق التسلسل الزمني للأحداث.<br>
-              4. <b>Category (الفئة):</b> التصنيف بناءً على نوع أو طبيعة ومجال العناصر.<br>
-              5. <b>Hierarchy (الهرمية):</b> التصنيف وفق مقاييس كمية (الحجم، السعر، الأهمية).
+            <div class="term">(2) طرق تصميم البيانات الثلاث</div>
+            <div class="def">تنقسم طرق معالجة وتصميم البيانات للتعبير عنها بوضوح إلى ثلاثة أساليب رئيسية (الكتاب ص 92):</div>
+            
+            <div class="sub-spine">
+              <!-- Sub-branch 1: التجريد -->
+              <div class="sub-node">
+                <div class="term">🔹 [1] التجريد <span class="en">(Abstraction)</span></div>
+                <b>نقل البيانات المقصودة ببساطة من داخل كمية كبيرة من البيانات:</b>
+                <div style="margin-top: 8px; padding-right: 8px; border-right: 2px dashed var(--border-sub);">
+                  <div style="margin-bottom: 7px;">
+                    <b>🖼️ [2] الرسم التصويري <span class="en">(Pictogram)</span>:</b> رمز تصويري مصمم لغرض نقل البيانات دون استخدام الكلمات؛ يتم استخدامه لعلامات المعلومات في المحطات والمطارات (سهل الاستخدام والفهم عالمياً).
+                  </div>
+                  <div>
+                    <b>📱 [3] أيقونة <span class="en">(Icon)</span>:</b> تمثيل لمحتوى البرنامج أو الصوت على كمبيوتر أو هاتف ذكي من خلال الصور أو الرسوم التوضيحية.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sub-branch 2: التصور -->
+              <div class="sub-node red-tint">
+                <div class="term">🔹 • التصور <span class="en">(Visualization)</span></div>
+                <b>تمثيل البيانات بصرياً لجعلها أكثر قابلية للفهم:</b>
+                <div class="example" style="display:block; margin-top:6px;">📊 &lt;أمثلة&gt; الجداول الإحصائية — الرسوم والمخططات البيانية.</div>
+              </div>
+
+              <!-- Sub-branch 3: الهيكلة -->
+              <div class="sub-node green-tint">
+                <div class="term">🔹 • الهيكلة <span class="en">(Structuring)</span></div>
+                <b>التنظيم والتعبير عن البيانات بوضوح وترتيبها</b> وفقاً للعلاقات، الاتصالات، المستويات، المراحل، والترتيب الهرمي:
+                <div class="example" style="display:block; margin-top:6px;">🗺️ &lt;أمثلة&gt; القوائم الهرمية على صفحات الويب — خرائط المتاجر الكبيرة ومخططات الملاحة.</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- BRANCH B -->
+      <!-- BRANCH B: 2. تقنيات التصميم لسهولة الفهم 7 -->
       <div class="branch-col">
-        <div class="branch-head red">👥 ب. واجهات وتجربة المستخدم والتصميم الشامل</div>
+        <div class="branch-head red">🎯 ب. 2. تقنيات التصميم لسهولة الفهم ⑦ (ص 92)</div>
         <div class="spine">
           <div class="node">
-            <div class="term">(1) واجهات المستخدم <span class="en">(UI)</span></div>
-            <div class="def">
-              • <b>واجهة سطر الأوامر <span class="en">(CUI)</span>:</b> تشغيل الجهاز بإدخال أوامر نصية عبر لوحة المفاتيح.<br>
-              • <b>واجهة المستخدم الرسومية <span class="en">(GUI)</span>:</b> تفاعل بديهي وسهل عبر النوافذ والأيقونات والأزرار والفأرة أو اللمس.
+            <div class="term">التقنيات السبعة الأساسية لسهولة الفهم</div>
+            <div class="def">مجموعة من المفاهيم والتقنيات التصميمية لجعل الأنظمة بديهية وسهلة الاستخدام في كتاب الوزارة (ص 92):</div>
+
+            <div class="sub-spine">
+              <div class="sub-node">
+                <div class="term">① واجهة المستخدم <span class="en">(UI - User Interface)</span></div>
+                نظام لنقل البيانات بين البشر والأجهزة (&lt;أمثلة&gt; إدخال الصوت، الشاشة التي تعمل باللمس، لوحة المفاتيح) — وتضم واجهتي <b>CUI</b> و <b>GUI</b>.
+              </div>
+
+              <div class="sub-node red-tint">
+                <div class="term">② تجربة المستخدم <span class="en">(UX - User Experience)</span></div>
+                الخبرة أو التأثير العاطفي والوجداني والانطباع الذي يكتسبه المستخدمون من التفاعل مع منتج أو خدمة.
+              </div>
+
+              <div class="sub-node">
+                <div class="term">③ الإمكانية <span class="en">(Affordance)</span></div>
+                الإجراءات أو العمليات التي يمكن تنفيذها على كائن (ما يتيحه الكائن للمستخدم).
+              </div>
+
+              <div class="sub-node red-tint">
+                <div class="term">④ دلالة <span class="en">(Signifier)</span></div>
+                إشارات وتلميحات بصرية تدفع المستخدمين إلى اتخاذ إجراء محدد وتوضح كيفية التصرف.
+              </div>
+
+              <div class="sub-node">
+                <div class="term">⑤ قابلية الاستخدام <span class="en">(Usability)</span></div>
+                مقياس يُستخدم للإشارة إلى مدى سهولة وسلاسة وقابلية الفهم من أجل المستخدمين.
+              </div>
+
+              <div class="sub-node red-tint">
+                <div class="term">⑥ إمكانية الوصول <span class="en">(Accessibility)</span></div>
+                سهولة الوصول إلى البيانات والخدمات لمجموعة واسعة وشاملة من الأشخاص (بمن فيهم كبار السن وذوو الاحتياجات الخاصة).
+              </div>
+
+              <div class="sub-node green-tint">
+                <div class="term">⑦ التصميم الشامل <span class="en">(Universal Design)</span></div>
+                تصميم يتم إنشاؤه بشكل مدروس مع هدف أن <b>جميع الناس / الأشخاص</b>، بغض النظر عن العمر أو اللغة أو الجنسية أو القدرة الجسدية، يمكنهم استخدامه بدون صعوبة.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BRANCH C: 3. واجهات المستخدم ومبدأ LATCH -->
+      <div class="branch-col">
+        <div class="branch-head green">🗂️ ج. 3. واجهات المستخدم ومبدأ LATCH (ص 92 - 93)</div>
+        <div class="spine">
+          <!-- UI Comparison -->
+          <div class="node">
+            <div class="term">(1) أنواع واجهات المستخدم <span class="en">(UI Types)</span></div>
+            <div class="def">المقارنة بين طريقتي التفاعل الرئيسية مع الحواسيب في كتاب الوزارة (ص 92):</div>
+            <div class="sub-spine">
+              <div class="sub-node">
+                <div class="term">[2] واجهة المستخدم الرسومية <span class="en">(GUI)</span></div>
+                واجهة مستخدم تسمح للمستخدمين بإصدار أوامر <b>بديهية وطريقة سهلة الفهم</b> باستخدام الرموز، النوافذ، الأزرار، واللمس.
+              </div>
+              <div class="sub-node red-tint">
+                <div class="term">[1] واجهة سطر الأوامر <span class="en">(CUI)</span></div>
+                واجهة مستخدم حيث يتم تشغيل الجهاز بإدخال أوامر عن طريق <b>لوحة المفاتيح</b>.
+              </div>
             </div>
           </div>
 
+          <!-- LATCH Principle -->
           <div class="node">
-            <div class="term">(2) تجربة المستخدم ومفاهيم التصميم</div>
+            <div class="term">(2) مبدأ LATCH لتنظيم وعرض البيانات (ص 93)</div>
             <div class="def">
-              • <b>تجربة المستخدم <span class="en">(UX)</span>:</b> الانطباع والشعور والرضا الذي يكتسبه الفرد عند استخدام منتج أو موقع.<br>
-              • <b>الإمكانية <span class="en">(Affordance)</span>:</b> الخصائص التي توضح العمليات الممكنة لكائن ما.<br>
-              • <b>الدلالة <span class="en">(Signifier)</span>:</b> إشارات وتلميحات بصرية ترشد المستخدم إلى كيفية التصرف (مثل شكل المقبض أو زر عليه سهم).<br>
-              • <b>قابلية الاستخدام <span class="en">(Usability)</span>:</b> مقياس سهولة وبساطة وكفاءة استخدام النظام.<br>
-              • <b>إمكانية الوصول <span class="en">(Accessibility)</span>:</b> إتاحة الوصول للمعلومات لجميع الأشخاص بما فيهم ذوو الاحتياجات الخاصة.
+              مبدأ علمي لتنظيم وعرض وتصنيف البيانات بطريقة تُسهّل على المستخدم الفهم والوصول السريع عبر 5 ركائز (L · A · T · C · H):
+            </div>
+            <div class="sub-spine">
+              <div class="sub-node">
+                <div class="term">📍 <b>L</b> — 1. الموقع <span class="en">(Location)</span></div>
+                يعتمد التصنيف على الموقع الفعلي / الجغرافي أو المكاني.
+              </div>
+              <div class="sub-node red-tint">
+                <div class="term">🔤 <b>A</b> — 2. الأبجدية <span class="en">(Alphabetical)</span></div>
+                يعتمد التصنيف على الترتيب الأبجدي أو الهجائي للبيانات.
+              </div>
+              <div class="sub-node">
+                <div class="term">⏳ <b>T</b> — 3. الوقت <span class="en">(Time)</span></div>
+                يعتمد التصنيف على تسلسل الأحداث من حيث الوقت والخط الزمني.
+              </div>
+              <div class="sub-node red-tint">
+                <div class="term">🏷️ <b>C</b> — 4. الفئة <span class="en">(Category)</span></div>
+                يعتمد التصنيف على الفروقات بين الأشياء ويُستخدم كمعيار لتمييز المجالات والأنواع.
+              </div>
+              <div class="sub-node green-tint">
+                <div class="term">📶 <b>H</b> — 5. الهرمية <span class="en">(Hierarchy)</span></div>
+                يعتمد التصنيف على التغيرات والمقاييس الكمية مثل: الحجم، المستوى، الدرجة، الأهمية.
+              </div>
             </div>
           </div>
 
-          <div class="node">
-            <div class="term">(3) التصميم الشامل <span class="en">(Universal Design)</span></div>
-            <div class="def">تصميم المنتجات والبيئات والمواقع بشكل مدروس مسبقاً لكي يستطيع <b>جميع الأشخاص</b> استخدامها دون عوائق، بغض النظر عن العمر أو اللغة أو الجنسية أو القدرات الجسدية.</div>
-          </div>
-
-          <div class="node">
-            <div class="term">(4) ضغط البيانات <span class="en">(Data Compression)</span></div>
-            <div class="def">
-              • <b>ضغط بدون فقد <span class="en">(Lossless)</span>:</b> استعادة البيانات الأصلية كاملة 100% بعد فك الضغط (مثل ضغط النصوص والبرامج).<br>
-              • <b>ضغط مع فقد <span class="en">(Lossy)</span>:</b> حذف أجزاء طفيفة غير ملحوظة للعين البشرية لتقليل الحجم بشكل كبير (للصور والفيديو والصوت).<br>
-              • <b>ترميز طول التكرار <span class="en">(Run-Length)</span>:</b> ضغط البيانات المتتالية بسرد الرمز وتكراره (مثل تحويل BBBBW إلى B4W).
-            </div>
+          <!-- Extra Note Box for Quiz Coverage -->
+          <div class="note-box" style="margin-top: 10px;">
+            <span class="lbl">💡 معلومة إثرائية مرتبطة بالتقييمات:</span>
+            <b>ضغط البيانات <span class="en">(Data Compression)</span>:</b><br>
+            • <b>ضغط بدون فقد <span class="en">(Lossless)</span>:</b> استعادة البيانات الأصلية 100% دون نقصان (للنصوص والبرمجيات).<br>
+            • <b>ضغط مع فقد <span class="en">(Lossy)</span>:</b> تقليل الحجم بحذف تفاصيل غير ملحوظة للعين البشرية (للصور والفيديو والصوت).
           </div>
         </div>
       </div>
     </div>
   </div>
 
-
     <!-- Interactive Quiz & Assessment Card for u6-l10 -->
     <div class="lesson-quiz-wrap" id="quiz-wrap-u6-l10">
       <div class="quiz-header">
         <div class="quiz-title-box">
-          <h3>📝 بنك الأسئلة والتقييمات التفاعلية — الوحدة السادسة - الدرس العاشر: تصميم المعلومات والتصميم الشامل (Information & Universal Design)</h3>
-          <p>اختبر معلوماتك فورًا مع التغذية الراجعة التلقائية (بنك أسئلة سيمي كولون + تقييمات الوزارة الأسبوعية والواجبات)</p>
+          <h3>📝 بنك الأسئلة والتقييمات التفاعلية — الدرس العاشر: تصميم البيانات (10-6 في كتاب الوزارة)</h3>
+          <p>اختبر معلوماتك فورًا مع التغذية الراجعة التلقائية (بنك أسئلة سيمي كولون + تدريبات كتاب الوزارة ص 93-95 + تقييمات الوزارة الأسبوعية)</p>
         </div>
         <div class="quiz-header-actions">
-          <div class="quiz-score-badge" id="score-u6-l10">🎯 النتيجة: 0 / 7</div>
+          <div class="quiz-score-badge" id="score-u6-l10">🎯 النتيجة: 0 / 12</div>
           <button type="button" class="quiz-reset-btn" onclick="resetQuiz('u6-l10')">🔄 إعادة الاختبار</button>
         </div>
       </div>
 
       <div class="quiz-filters">
-        <button type="button" class="quiz-filter-btn active" onclick="filterQuiz('u6-l10', 'all', this)">⭐ جميع الأسئلة (10)</button>
+        <button type="button" class="quiz-filter-btn active" onclick="filterQuiz('u6-l10', 'all', this)">⭐ جميع الأسئلة (17)</button>
         <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l10', 'mcq', this)">🔘 اختيار من متعدد</button>
         <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l10', 'tf', this)">✔️ صح أو خطأ</button>
         <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l10', 'term', this)">🏷️ مصطلحات وأكمل</button>
         <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l10', 'ministry', this)">📋 تقييمات الوزارة والواجبات</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l10', 'book', this)">📖 تدريبات كتاب المدرسة</button>
       </div>
 
       <div class="quiz-questions-list" id="qlist-u6-l10">
@@ -9396,181 +9556,315 @@
             <div class="written-ans-box">1. <b>التجريد (Abstraction):</b> استخراج المعنى الجوهري وتبسيطه في رمز بصري (مثال: الرسوم التصويرية في المطارات وأيقونات التطبيقات).<br>2. <b>التصور (Visualization):</b> تحويل البيانات الرقمية إلى أشكال بصرية (مثال: المخططات والرسوم البيانية والجداول الإحصائية).<br>3. <b>الهيكلة (Structuring):</b> تنظيم وترتيب البيانات وفق علاقات وتسلسل منطقي (مثال: القوائم الهرمية المتفرعة على مواقع الويب وخرائط المراكز التجارية).</div>
           </div>
         </div>
+
+        <!-- ================= BOOK QUESTIONS (PAGES 93 - 95) ================= -->
+        <div class="q-card" data-type="book" id="q-u6-l10-11">
+          <div class="q-head">
+            <span class="q-badge book" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid rgba(168,85,247,0.35);">📖 كتاب المدرسة • تحدي معلوماتك ص93</span>
+            <div class="q-text"><b>س11 (تحدي معلوماتك - ص93):</b> اختر المثال الأكثر ملاءمة للتصور (Visualization) كطريقة تستخدم في تصميم البيانات:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u6-l10', '11', 'تجميع نتائج الاستبيان في جداول ومخططات بيانية هو التطبيق المباشر للتصور (Visualization).')"><span>(ت) تم تجميع نتائج الاستبيان في جداول ورسوم بيانية.</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '11', 'تجميع نتائج الاستبيان في جداول ومخططات بيانية هو التطبيق المباشر للتصور (Visualization).')"><span>(أ) تم إنشاء صور توضيحية لتوجيه الناس حول المبنى.</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '11', 'تجميع نتائج الاستبيان في جداول ومخططات بيانية هو التطبيق المباشر للتصور (Visualization).')"><span>(ب) تنظيم صفحة ويب بقوائم لكل تسلسل هرمي.</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '11', 'تجميع نتائج الاستبيان في جداول ومخططات بيانية هو التطبيق المباشر للتصور (Visualization).')"><span>(ث) تقديم نص يلخص مسائل في نقاط.</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u6-l10-11"></div>
+        </div>
+
+        <div class="q-card" data-type="book" id="q-u6-l10-12">
+          <div class="q-head">
+            <span class="q-badge book" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid rgba(168,85,247,0.35);">📖 كتاب المدرسة • تحدي معلوماتك ص93</span>
+            <div class="q-text"><b>س12 (تحدي معلوماتك - ص93):</b> « أجهزة الكمبيوتر الحالية تستخدم [ 1 ] لمعالجة المعلومات بیانياً بالفأرة أو اللمس، بينما أجهزة الكمبيوتر المبكرة استخدمت [ 2 ] بإدخال أحرف من لوحة المفاتيح »:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u6-l10', '12', '[1] = واجهة المستخدم الرسومية GUI، و [2] = واجهة سطر الأوامر CUI.')"><span>أ) [ 1 ] = GUI &nbsp;|&nbsp; [ 2 ] = CUI</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '12', '[1] = واجهة المستخدم الرسومية GUI، و [2] = واجهة سطر الأوامر CUI.')"><span>ب) [ 1 ] = CUI &nbsp;|&nbsp; [ 2 ] = GUI</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '12', '[1] = واجهة المستخدم الرسومية GUI، و [2] = واجهة سطر الأوامر CUI.')"><span>ج) [ 1 ] = VUI &nbsp;|&nbsp; [ 2 ] = NUI</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '12', '[1] = واجهة المستخدم الرسومية GUI، و [2] = واجهة سطر الأوامر CUI.')"><span>د) [ 1 ] = ASCII &nbsp;|&nbsp; [ 2 ] = Unicode</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u6-l10-12"></div>
+        </div>
+
+        <div class="q-card" data-type="book" id="q-u6-l10-13">
+          <div class="q-head">
+            <span class="q-badge book" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid rgba(168,85,247,0.35);">📖 كتاب المدرسة • تحدي معلوماتك ص93</span>
+            <div class="q-text"><b>س13 (تحدي معلوماتك - ص93):</b> ما هو المصطلح الذي يُطلق على تصميم يتم إنشاؤه مسبقاً للسماح لجميع الأفراد، بغض النظر عن الجنس أو العمر أو القدرة الجسدية، باستخدامه بدون صعوبة؟</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u6-l10', '13', 'التصميم الشامل (Universal Design) يهدف لتمكين جميع البشر من الاستخدام المتكافئ دون عوائق.')"><span>أ) التصميم الشامل (Universal Design)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '13', 'التصميم الشامل (Universal Design) يهدف لتمكين جميع البشر من الاستخدام المتكافئ دون عوائق.')"><span>ب) قابلية الاستخدام (Usability)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '13', 'التصميم الشامل (Universal Design) يهدف لتمكين جميع البشر من الاستخدام المتكافئ دون عوائق.')"><span>ج) الدلالة والمُشير (Signifier)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '13', 'التصميم الشامل (Universal Design) يهدف لتمكين جميع البشر من الاستخدام المتكافئ دون عوائق.')"><span>د) واجهة المستخدم (UI)</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u6-l10-13"></div>
+        </div>
+
+        <div class="q-card" data-type="book" id="q-u6-l10-14">
+          <div class="q-head">
+            <span class="q-badge book" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid rgba(168,85,247,0.35);">📖 كتاب المدرسة • جرب بنفسك ص94</span>
+            <div class="q-text"><b>س14 (جرب بنفسك - ص94):</b> ما هو المصطلح الذي يمثل رمزاً تصويرياً ينقل البيانات عن طريق تجريد الرسالة المقصودة دون استخدام نص؟</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u6-l10', '14', 'الرسم التصويري (Pictogram) يعبر عن المعنى بصرياً دون نصوص.')"><span>أ) الرسم التصويري (Pictogram)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '14', 'الرسم التصويري (Pictogram) يعبر عن المعنى بصرياً دون نصوص.')"><span>ب) الإيحاء والإمكانية (Affordance)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '14', 'الرسم التصويري (Pictogram) يعبر عن المعنى بصرياً دون نصوص.')"><span>ج) الدال (Signifier)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '14', 'الرسم التصويري (Pictogram) يعبر عن المعنى بصرياً دون نصوص.')"><span>د) قابلية الاستخدام (Usability)</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u6-l10-14"></div>
+        </div>
+
+        <div class="q-card" data-type="book" id="q-u6-l10-15">
+          <div class="q-head">
+            <span class="q-badge book" style="background:rgba(168,85,247,0.18);color:#d8b4fe;border:1px solid rgba(168,85,247,0.35);">📖 كتاب المدرسة • تمارين الكتاب ص95</span>
+            <div class="q-text"><b>س15 (تمرين الكتاب - ص95):</b> ما هو الشرح الأنسب لمصطلح "الدال / الدلالة" (Signifier)؟</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u6-l10', '15', 'الدلالة (Signifier) هي إشارات وعلامات بصرية تدفع المستخدمين لاتخاذ إجراء محدد.')"><span>أ) إشارات تدفع المستخدمين لاتخاذ إجراء.</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '15', 'الدلالة (Signifier) هي إشارات وععلامات بصرية تدفع المستخدمين لاتخاذ إجراء محدد.')"><span>ب) مقياس يستخدم للإشارة إلى مدى سهولة الأمر للمستخدمين.</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '15', 'الدلالة (Signifier) هي إشارات وعلامات بصرية تدفع المستخدمين لاتخاذ إجراء محدد.')"><span>ج) تصميم يفترض أن الجميع يمكنهم استخدامه دون صعوبة.</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u6-l10', '15', 'الدلالة (Signifier) هي إشارات وعلامات بصرية تدفع المستخدمين لاتخاذ إجراء محدد.')"><span>د) حالة يمكن الوصول إليها بسهولة لمجموعة واسعة من الناس.</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u6-l10-15"></div>
+        </div>
             
       </div>
     </div>
-    
 
-
-    <div class="quiz-filters">
-      <button type="button" class="quiz-filter-btn active" onclick="filterQuiz('u6-l4', 'all', this)">⭐ جميع الأسئلة
-        (8)</button>
-      <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l4', 'mcq', this)">🔘 اختيار من
-        متعدد</button>
-      <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l4', 'tf', this)">✔️ صح أو خطأ</button>
-      <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l4', 'term', this)">🏷️ مصطلحات
-        وأكمل</button>
-      <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u6-l4', 'ministry', this)">📋 تقييمات الوزارة
-        والواجبات</button>
+  <!-- ================= SCHOOL TEXTBOOK EXERCISES (PAGES 93 - 95) ================= -->
+  <div class="book-exercises-wrap" id="book-ex-u6-l10">
+    <!-- Header -->
+    <div class="book-section-header">
+      <div class="book-title-group">
+        <h3>📖 أسئلة وتدريبات كتاب المدرسة المعتمد — الدرس 10: تصميم البيانات (10-6)</h3>
+        <p>حلول نموذجية وشاملة لجميع تدريبات "تحدي معلوماتك" و"جرب بنفسك" و"تمارين وتطبيقات الكتاب" مع الشرح التوضيحي بالتفصيل</p>
+      </div>
+      <div class="book-badge-source">
+        <span>📘 كتاب الوزارة الرسمي (الصفحات: 93، 94، 95)</span>
+      </div>
     </div>
 
-    <div class="quiz-questions-list" id="qlist-u6-l4">
+    <!-- Category Tabs Navigation -->
+    <div class="book-tabs-nav">
+      <button type="button" class="book-tab-btn active" onclick="switchBookTab('pane-challenge-u6-l10', this)">🌟 تحدي معلوماتك (ص 93)</button>
+      <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-try-u6-l10', this)">🧪 جرب بنفسك (ص 94)</button>
+      <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-exercises-u6-l10', this)">📐 تمارين وتطبيقات الكتاب (ص 95)</button>
+    </div>
 
-      <div class="q-card" data-type="mcq" id="q-u6-l4-1">
-        <div class="q-head">
-          <span class="q-badge mcq">اختيار من متعدد</span>
-          <div class="q-text"><b>س1:</b> نظام ترميز للأحرف يدعم فقط أحرف اللغة الإنجليزية والأرقام ورموز التحكم ولا يدعم
-            باقي لغات العالم:</div>
-        </div>
-        <div class="q-options">
-          <button type="button" class="quiz-btn" data-correct="true"
-            onclick="checkOption(this, 'u6-l4', '1', 'ASCII صُمم للإنجليزية فقط بحجم 7 أو 8 بت ولم يتسع للغات الأخرى.')"><span>أ)
-              كود ASCII (ASCII Code)</span> <span class="opt-icon"></span></button><button type="button"
-            class="quiz-btn" data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '1', 'ASCII صُمم للإنجليزية فقط بحجم 7 أو 8 بت ولم يتسع للغات الأخرى.')"><span>ب)
-              يونيكود (Unicode)</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '1', 'ASCII صُمم للإنجليزية فقط بحجم 7 أو 8 بت ولم يتسع للغات الأخرى.')"><span>ج)
-              UTF-8</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '1', 'ASCII صُمم للإنجليزية فقط بحجم 7 أو 8 بت ولم يتسع للغات الأخرى.')"><span>د)
-              UTF-16</span> <span class="opt-icon"></span></button>
-        </div>
-        <div class="q-feedback" id="feedback-u6-l4-1"></div>
-      </div>
+    <!-- TAB 1: تحدي معلوماتك (ص 93) -->
+    <div class="book-tab-pane active" id="pane-challenge-u6-l10">
 
-      <div class="q-card" data-type="mcq" id="q-u6-l4-2">
-        <div class="q-head">
-          <span class="q-badge mcq">اختيار من متعدد</span>
-          <div class="q-text"><b>س2:</b> معيار ترميز أحرف عالمي يجمع رموز وأحرف كافة لغات العالم في نظام موحد وله صيغ
-            مثل UTF-8 و UTF-16:</div>
+      <!-- Challenge Q1 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">تحدي معلوماتك • اختيار من متعدد</span>
+          <span class="book-page-ref">كتاب الوزارة ص 93</span>
         </div>
-        <div class="q-options">
-          <button type="button" class="quiz-btn" data-correct="true"
-            onclick="checkOption(this, 'u6-l4', '2', 'يونيكود صُمم لتوحيد كتابة جميع اللغات كالرموز العربية والصينية والإيموجي.')"><span>أ)
-              اليونيكود (Unicode)</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '2', 'يونيكود صُمم لتوحيد كتابة جميع اللغات كالرموز العربية والصينية والإيموجي.')"><span>ب)
-              ASCII</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '2', 'يونيكود صُمم لتوحيد كتابة جميع اللغات كالرموز العربية والصينية والإيموجي.')"><span>ج)
-              النظام الثنائي الخالص</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '2', 'يونيكود صُمم لتوحيد كتابة جميع اللغات كالرموز العربية والصينية والإيموجي.')"><span>د)
-              البكسل</span> <span class="opt-icon"></span></button>
+        <div class="book-q-text">
+          <b>(1) اختر المثال الأكثر ملاءمة للتصور (Visualization) كطريقة تُستخدم في تصميم البيانات من الخيارات من أ إلى ث:</b><br>
+          (أ) تم إنشاء صور توضيحية لكل فصل دراسي لتوجيه الناس حول مبنى المدرسة.<br>
+          (ب) تم إنشاء صفحة ويب لتقديم المدرسة. تم تنظيم الصفحة بقوائم لكل تسلسل هرمي.<br>
+          (ت) تم تجميع نتائج الاستبيان في جداول ورسوم بيانية.<br>
+          (ث) تم تقديم النص الذي يلخص مسائل متعددة في نقاط نقطية.
         </div>
-        <div class="q-feedback" id="feedback-u6-l4-2"></div>
-      </div>
-
-      <div class="q-card" data-type="mcq" id="q-u6-l4-3">
-        <div class="q-head">
-          <span class="q-badge mcq">اختيار من متعدد</span>
-          <div class="q-text"><b>س3:</b> عملية تمثيل السلسلة النصية برموز الأحرف الرقمية المقابلة لها تُسمى:</div>
-        </div>
-        <div class="q-options">
-          <button type="button" class="quiz-btn" data-correct="true"
-            onclick="checkOption(this, 'u6-l4', '3', 'الترميز يحول النص إلى أرقام، وعكسه فك الترميز (Decoding) الذي يعيد الأرقام إلى نصوص مقروءة.')"><span>أ)
-              الترميز (Encoding)</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '3', 'الترميز يحول النص إلى أرقام، وعكسه فك الترميز (Decoding) الذي يعيد الأرقام إلى نصوص مقروءة.')"><span>ب)
-              فك الترميز (Decoding)</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '3', 'الترميز يحول النص إلى أرقام، وعكسه فك الترميز (Decoding) الذي يعيد الأرقام إلى نصوص مقروءة.')"><span>ج)
-              تلف الأحرف</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '3', 'الترميز يحول النص إلى أرقام، وعكسه فك الترميز (Decoding) الذي يعيد الأرقام إلى نصوص مقروءة.')"><span>د)
-              النسخ الاحتياطي</span> <span class="opt-icon"></span></button>
-        </div>
-        <div class="q-feedback" id="feedback-u6-l4-3"></div>
-      </div>
-
-      <div class="q-card" data-type="mcq" id="q-u6-l4-4">
-        <div class="q-head">
-          <span class="q-badge mcq">اختيار من متعدد</span>
-          <div class="q-text"><b>س4:</b> ظاهرة ظهور نصوص غير مفهومة أو علامات استفهام ورموز غريبة عند فتح ملف نصي تُعرف
-            بـ:</div>
-        </div>
-        <div class="q-options">
-          <button type="button" class="quiz-btn" data-correct="true"
-            onclick="checkOption(this, 'u6-l4', '4', 'تلف الأحرف يحدث عند فتح الملف بترميز مختلف عن الترميز الذي كُتب وحُفظ به.')"><span>أ)
-              تلف الأحرف (Character Corruption)</span> <span class="opt-icon"></span></button><button type="button"
-            class="quiz-btn" data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '4', 'تلف الأحرف يحدث عند فتح الملف بترميز مختلف عن الترميز الذي كُتب وحُفظ به.')"><span>ب)
-              انتحال الشخصية</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '4', 'تلف الأحرف يحدث عند فتح الملف بترميز مختلف عن الترميز الذي كُتب وحُفظ به.')"><span>ج)
-              التشفير المتماثل</span> <span class="opt-icon"></span></button><button type="button" class="quiz-btn"
-            data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '4', 'تلف الأحرف يحدث عند فتح الملف بترميز مختلف عن الترميز الذي كُتب وحُفظ به.')"><span>د)
-              التوافرية</span> <span class="opt-icon"></span></button>
-        </div>
-        <div class="q-feedback" id="feedback-u6-l4-4"></div>
-      </div>
-
-      <div class="q-card" data-type="tf" id="q-u6-l4-5">
-        <div class="q-head">
-          <span class="q-badge tf">صح أو خطأ</span>
-          <div class="q-text"><b>س5:</b> لعرض الحرف على الشاشة أو الطابعة نحتاج إلى عنصرين أساسيين: رمز الحرف (Character
-            Code) والخط (Font).</div>
-        </div>
-        <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
-          <button type="button" class="quiz-btn" data-correct="true"
-            onclick="checkOption(this, 'u6-l4', '5', 'رمز الحرف يحدد هوية الحرف، وبيانات الخط تحدد رسمه وشكله الجمالي.')"><span>✔️
-              عبارة صحيحة</span> <span class="opt-icon"></span></button>
-          <button type="button" class="quiz-btn" data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '5', 'رمز الحرف يحدد هوية الحرف، وبيانات الخط تحدد رسمه وشكله الجمالي.')"><span>❌
-              عبارة خاطئة</span> <span class="opt-icon"></span></button>
-        </div>
-        <div class="q-feedback" id="feedback-u6-l4-5"></div>
-      </div>
-
-      <div class="q-card" data-type="tf" id="q-u6-l4-6">
-        <div class="q-head">
-          <span class="q-badge tf">صح أو خطأ</span>
-          <div class="q-text"><b>س6:</b> معيار UTF-8 أصبح المعيار الأكثر استخدامًا على شبكة الويب العالمية لترميز النصوص
-            بجميع اللغات.</div>
-        </div>
-        <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
-          <button type="button" class="quiz-btn" data-correct="true"
-            onclick="checkOption(this, 'u6-l4', '6', 'UTF-8 يوفر كفاءة عالية وتوافقية ممتازة مع لغات العالم والإنترنت.')"><span>✔️
-              عبارة صحيحة</span> <span class="opt-icon"></span></button>
-          <button type="button" class="quiz-btn" data-correct="false"
-            onclick="checkOption(this, 'u6-l4', '6', 'UTF-8 يوفر كفاءة عالية وتوافقية ممتازة مع لغات العالم والإنترنت.')"><span>❌
-              عبارة خاطئة</span> <span class="opt-icon"></span></button>
-        </div>
-        <div class="q-feedback" id="feedback-u6-l4-6"></div>
-      </div>
-
-      <div class="q-card" data-type="term" id="q-u6-l4-7">
-        <div class="q-head">
-          <span class="q-badge term">المصطلح العلمي / أكمل</span>
-          <div class="q-text"><b>س7 (اكتب المصطلح):</b> قيمة رقمية فريدة محددة يتم تعيينها لكل حرف أو رمز لتمثيله داخل
-            ذاكرة الكمبيوتر.</div>
-        </div>
-        <div>
-          <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">🔍 اضغط لإظهار الإجابة
-            النموذجية</button>
-          <div class="written-ans-box"><b>الإجابة النموذجية:</b> رمز الحرف (Character Code)</div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 الإجابة النموذجية: الخيار (ت)</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">ت</span> <b>تم تجميع نتائج الاستبيان في جداول ورسوم بيانية.</b></div>
+            <div style="margin-top: 8px; color: #cbd5e1; font-size: 13.5px; line-height: 1.8;">
+              <b>💡 تحليل خيارات كتاب الوزارة (ص 93):</b><br>
+              • الخيار (أ): مثال على <b>التجريد (Abstraction)</b>.<br>
+              • الخيار (ب): مثال على <b>الهيكلة (Structuring)</b>.<br>
+              • الخيار (ت): مثال على <b>التصور (Visualization)</b> لتحويل الأرقام لرسوم وجداول بصرية.<br>
+              • الخيار (ث): مثال على <b>الهيكلة (Structuring)</b>.
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="q-card" data-type="ministry" id="q-u6-l4-8">
-        <div class="q-head">
-          <span class="q-badge ministry">تقييم الوزارة الأسبوعي</span>
-          <div class="q-text"><b>س8 (سؤال مقالي):</b> تقييم أسبوعي (الوزارة): قارن بين كود ASCII ومعيار اليونيكود
-            (Unicode) من حيث: اللغات المدعومة والهدف.</div>
+      <!-- Challenge Q2 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">تحدي معلوماتك • ملء الفراغات ومقارنة الواجهات</span>
+          <span class="book-page-ref">كتاب الوزارة ص 93</span>
         </div>
-        <div>
-          <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">📋 اعرض نموذج الإجابة وتوزيع
-            الدرجات</button>
-          <div class="written-ans-box">• كود ASCII: يدعم اللغة الإنجليزية والأرقام والرموز الأساسية فقط (محدود بـ 128 أو
-            256 رمزًا).<br>• معيار اليونيكود (Unicode): معيار عالمي يدعم كل لغات العالم (العربية، الصينية، الرموز
-            التعبيرية...) بهدف توحيد الترميز على كافة الأجهزة والمنصات.</div>
+        <div class="book-q-text">
+          <b>(2) اختر المصطلح الأنسب في الفراغات [ 1 ] و [ 2 ] في الجمل التالية:</b><br>
+          « أجهزة الكمبيوتر الحالية تستخدم على نطاق واسع <b>( [ 1 ] )</b>، التي تسمح للمستخدمين بمعالجة المعلومات المعروضة بيانيًا، مثل الرموز، باستخدام فأرة أو إصبعهم. من ناحية أخرى، أجهزة الكمبيوتر المبكرة استخدمت <b>( [ 2 ] )</b>، التي كانت طريقة لنقل الأوامر بإدخال أحرف من لوحة مفاتيح. »<br>
+          <i>الخيارات: (أ) واجهة سطر الأوامر (CUI) &nbsp;|&nbsp; (ب) واجهة المستخدم الرسومية (GUI) &nbsp;|&nbsp; (ت) واجهة المستخدم الصوتية (VUI) &nbsp;|&nbsp; (ث) واجهة المستخدم الطبيعية (NUI)</i>
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 [ 1 ] = (ب) واجهة المستخدم الرسومية (GUI) &nbsp;|&nbsp; [ 2 ] = (أ) واجهة سطر الأوامر (CUI)</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">1</span> <b>[ 1 ] = واجهة المستخدم الرسومية (GUI):</b> تعتمد على النوافذ والأيقونات والفأرة واللمس، وهي المستخدمة حالياً.</div>
+            <div class="step-item"><span class="step-num">2</span> <b>[ 2 ] = واجهة سطر الأوامر (CUI):</b> تعتمد على كتابة الأوامر النصية عبر لوحة المفاتيح، وكانت الطريقة الأساسية في الحواسيب الأولى.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Challenge Q3 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">تحدي معلوماتك • مصطلح التصميم الشامل</span>
+          <span class="book-page-ref">كتاب الوزارة ص 93</span>
+        </div>
+        <div class="book-q-text">
+          <b>(3) ما هو المصطلح الذي يُطلق على تصميم يتم إنشاؤه بشكل مدروس مسبقًا للسماح لجميع الأفراد، بغض النظر عن الجنس أو العمر أو القدرة الجسدية، باستخدامه بدون صعوبة؟</b><br>
+          <i>الخيارات: (أ) قابلية الاستخدام &nbsp;|&nbsp; (ب) التصميم الشامل &nbsp;|&nbsp; (ت) المُشير &nbsp;|&nbsp; (ث) واجهة المستخدم</i>
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 الإجابة: (ب) التصميم الشامل (Universal Design)</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">ب</span> <b>التصميم الشامل (Universal Design):</b> فلسفة تصميمية تضمن صلاحية المنتجات والبيئات والمواقع للاستخدام المتكافئ من قِبل جميع البشر دون تمييز أو الحاجة لتعديلات خاصة.</div>
+          </div>
         </div>
       </div>
 
     </div>
-  </div>
+
+    <!-- TAB 2: جرب بنفسك (ص 94) -->
+    <div class="book-tab-pane" id="pane-try-u6-l10">
+
+      <!-- Try Q1 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">جرب بنفسك • طرق تصميم البيانات الثلاث</span>
+          <span class="book-page-ref">كتاب الوزارة ص 94</span>
+        </div>
+        <div class="book-q-text">
+          <b>1. (1) اختر المصطلح الأنسب لملء الفراغات من [ 1 ] إلى [ 3 ] في طرق تصميم البيانات التالية:</b><br>
+          « تتضمن طرق تصميم البيانات ما يلي:<br>
+          • <b>( [ 1 ] ):</b> طريقة لفهم الصورة العامة وتنظيم العلاقات بين العناصر بوضوح.<br>
+          • <b>( [ 2 ] ):</b> طريقة لتمثيل البيانات بصريًا.<br>
+          • <b>( [ 3 ] ):</b> طريقة لاستخراج العناصر الضرورية فقط من كمية كبيرة من البيانات. »<br>
+          <i>الخيارات: (أ) التحديد &nbsp;|&nbsp; (ب) التجريد &nbsp;|&nbsp; (جـ) التصور &nbsp;|&nbsp; (د) التجسيد &nbsp;|&nbsp; (هـ) الهيكلة</i>
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 [ 1 ] = (هـ) الهيكلة &nbsp;|&nbsp; [ 2 ] = (جـ) التصور &nbsp;|&nbsp; [ 3 ] = (ب) التجريد</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">1</span> <b>[ 1 ] = الهيكلة (Structuring):</b> تنظيم العلاقات المنطقية والتسلسل الهرمي.</div>
+            <div class="step-item"><span class="step-num">2</span> <b>[ 2 ] = التصور (Visualization):</b> التمثيل البصري للأرقام والمعلومات.</div>
+            <div class="step-item"><span class="step-num">3</span> <b>[ 3 ] = التجريد (Abstraction):</b> استخراج جوهر المعنى من بين كميات هائلة من البيانات.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Try Q2 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">جرب بنفسك • تطبيقات التجريد والرسم التصويري</span>
+          <span class="book-page-ref">كتاب الوزارة ص 94</span>
+        </div>
+        <div class="book-q-text">
+          <b>1. (2) اختر المثال الأنسب للتجريد (Abstraction) كطريقة مستخدمة في تصميم البيانات:</b><br>
+          (1) تم إنشاء رسوم توضيحية لكل فصل دراسي لتوجيه الناس حول مبنى المدرسة.<br>
+          (2) تم إنشاء صفحة ويب لتقديم المدرسة. تم تنظيم الصفحة بقوائم لكل تسلسل هرمي.<br>
+          (3) تم تجميع نتائج الاستطلاع في جداول ورسوم بيانية.<br>
+          (4) يتم تقديم نص يلخص عدة مسائل في نقاط.<br><br>
+          <b>1. (3) اختر مصطلحًا يمثل رمزًا تصويريًا ينقل البيانات عن طريق تجريد الرسالة المقصودة دون استخدام نص:</b><br>
+          <i>(أ) قابلية الاستخدام &nbsp;|&nbsp; (ب) الإيحاء &nbsp;|&nbsp; (جـ) الدال &nbsp;|&nbsp; (د) الرسم التصويري</i>
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 إجابة (2): الخيار (1) &nbsp;|&nbsp; إجابة (3): (د) الرسم التصويري (Pictogram)</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">1</span> <b>التجريد في (2):</b> إنشاء رسوم توضيحية للإرشاد يختزل المعلومات المكانية إلى رموز سريعة الفهم.</div>
+            <div class="step-item"><span class="step-num">2</span> <b>الرسم التصويري (Pictogram):</b> هو الرمز المصمم لنقل التعليمات والإشارات دون أي حاجة للكلمات أو النصوص المكتوبة.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Try Q3 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">جرب بنفسك • مفاهيم قابلية الاستخدام والوصول والشمول</span>
+          <span class="book-page-ref">كتاب الوزارة ص 94</span>
+        </div>
+        <div class="book-q-text">
+          <b>2. (2) اختر المصطلح الأنسب لملء الفراغات من [ 1 ] إلى [ 3 ] في الجمل التالية:</b><br>
+          « بغض النظر عن مستوى تطور الوظائف التي يقدمها الكمبيوتر، لا يمكن تطبيقها بفعالية إذا كان من الصعب استخدامها. يُشار إلى سهولة استخدام هذه الأجهزة باسم <b>( [ 1 ] )</b>. من ناحية أخرى، يُشار إلى سهولة الاستخدام لمجموعة واسعة من الأشخاص، بغض النظر عن قدراتهم أو ظروفهم، باسم <b>( [ 2 ] )</b>. ويشير مصطلح <b>( [ 3 ] )</b> إلى التصميم الذي يتيح سهولة الاستخدام للجميع، بغض النظر عن العمر أو اللغة أو الجنسية أو القدرة البدنية. »<br>
+          <i>الخيارات: (أ) إمكانية الوصول &nbsp;|&nbsp; (ب) قابلية الاستخدام &nbsp;|&nbsp; (ت) الإيحاء &nbsp;|&nbsp; (ث) التصميم الشامل &nbsp;|&nbsp; (ج) واجهة المستخدم</i>
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 [ 1 ] = (ب) قابلية الاستخدام &nbsp;|&nbsp; [ 2 ] = (أ) إمكانية الوصول &nbsp;|&nbsp; [ 3 ] = (ث) التصميم الشامل</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">1</span> <b>قابلية الاستخدام (Usability):</b> مقياس لمدى سهولة وكفاءة استخدام النظام من قِبل المستخدمين العاديين.</div>
+            <div class="step-item"><span class="step-num">2</span> <b>إمكانية الوصول (Accessibility):</b> ضمان وصول واستخدام التكنولوجيا لمجموعة واسعة تضم ذوي الإعاقة وكبار السن.</div>
+            <div class="step-item"><span class="step-num">3</span> <b>التصميم الشامل (Universal Design):</b> المظلة الشاملة لتصميم البيئات والبرمجيات لتناسب الجميع دون أي عوائق.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 3: تمارين وتطبيقات الكتاب (ص 95) -->
+    <div class="book-tab-pane" id="pane-exercises-u6-l10">
+
+      <!-- Ex Q1 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">تمرين الكتاب 1 • التصور والهيكلة والرسم التصويري</span>
+          <span class="book-page-ref">كتاب الوزارة ص 95</span>
+        </div>
+        <div class="book-q-text">
+          <b>1. (1) [1] اختر الشرح الأنسب للتصور (Visualization) كطريقة مستخدمة في تصميم البيانات:</b><br>
+          (أ) استخراج العناصر الضرورية فقط من كمية كبيرة من البيانات.<br>
+          (ب) فهم الصورة العامة وتنظيم العلاقات بين العناصر بوضوح.<br>
+          (ت) التعبير عن البيانات بطريقة بسيطة باستخدام مخططات أو رسوم.<br>
+          (ث) تمثيل البيانات بصريًا.<br><br>
+          <b>[2] اختر جميع الأمثلة المناسبة للهيكلة (Structuring) من الخيارات أ إلى د:</b><br>
+          (أ) تم إنشاء صفحة ويب لتقديم المدرسة وتنظيم الصفحة بقوائم لكل تسلسل هرمي.<br>
+          (ب) تم تلخيص نتائج الاستطلاع في رسم بياني.<br>
+          (ت) تم التعبير عن تحذير للطرف الآخر من خلال الرسوم التوضيحية دون استخدام نص.<br>
+          (ث) تم تجميع قائمة لتلخيص أحداث يوم معين.<br><br>
+          <b>(2) ما هو المصطلح الذي يُطلق على الرموز المستخدمة في المرافق العامة مثل محطات القطار والمطارات لنقل الانتباه أو البيانات للآخرين بصرياً؟</b>
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 [1] = (ث) تمثيل البيانات بصرياً &nbsp;|&nbsp; [2] = (أ) و (ث) &nbsp;|&nbsp; (2) = الرسم التصويري (Pictogram)</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">1</span> <b>التصور:</b> تعريفه الحرفي في الكتاب المدرسي هو <b>تمثيل البيانات بصرياً</b>.</div>
+            <div class="step-item"><span class="step-num">2</span> <b>أمثلة الهيكلة:</b> (أ) تنظيم القوائم الهرمية، و (ث) تجميع قائمة لتلخيص الأحداث.</div>
+            <div class="step-item"><span class="step-num">3</span> <b>رموز المرافق العامة:</b> تُعرف علمياً باسم <b>الرسم التصويري (Pictogram)</b>.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ex Q2 -->
+      <div class="book-card">
+        <div class="book-card-head">
+          <span class="book-q-tag">تمرين الكتاب 2 • الواجهات ومصطلح الدلالة (Signifier)</span>
+          <span class="book-page-ref">كتاب الوزارة ص 95</span>
+        </div>
+        <div class="book-q-text">
+          <b>2. (1) اختر المصطلح الأنسب لملء الفراغات من [ 1 ] إلى [ 3 ] في الجمل التالية:</b><br>
+          • <b>( [ 1 ] ):</b> نظام لنقل البيانات بين البشر والأجهزة.<br>
+          • <b>( [ 2 ] ):</b> واجهة من خلال النص، يتم تشغيل كل شيء من لوحة المفاتيح.<br>
+          • <b>( [ 3 ] ):</b> واجهة من خلال المرئيات، والتشغيل السهل ممكن باستخدام الفأرة (الماوس).<br>
+          <i>الخيارات: (أ) واجهة المستخدم الرسومية &nbsp;|&nbsp; (ب) واجهة المستخدم النصية &nbsp;|&nbsp; (ت) تجربة المستخدم &nbsp;|&nbsp; (د) واجهة المستخدم</i><br><br>
+          <b>2. (2) اختر الشرح الأنسب لمصطلح "الدال / الدلالة" (Signifier):</b><br>
+          (أ) مقياس يستخدم للإشارة إلى مدى سهولة الأمر للمستخدمين ومدى قابليته للفهم.<br>
+          (ب) تصميم تم إنشاؤه بعناية مع افتراض أن الجميع يمكنهم استخدامه دون صعوبة.<br>
+          (ت) حالة يمكن الوصول إليها بسهولة لمجموعة واسعة من الناس.<br>
+          (ث) إشارات تدفع المستخدمين لاتخاذ إجراء.
+        </div>
+        <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+        <div class="book-ans-drawer">
+          <div class="book-final-ans-pill">🎯 (1): [1] = (د) واجهة المستخدم ، [2] = (ب) واجهة سطر الأوامر CUI ، [3] = (أ) واجهة GUI &nbsp;|&nbsp; (2): (ث)</div>
+          <div class="book-math-box">
+            <div class="step-item"><span class="step-num">1</span> <b>واجهة المستخدم (UI):</b> نظام التفاعل ونقل البيانات بين الإنسان والآلة.</div>
+            <div class="step-item"><span class="step-num">2</span> <b>CUI مقابل GUI:</b> الأولى نصية عبر لوحة المفاتيح، والثانية بصرية رسومية عبر الفأرة واللمس.</div>
+            <div class="step-item"><span class="step-num">3</span> <b>الدلالة (Signifier):</b> هي الإشارات والعلامات والتلميحات البصرية التي ترشد وتدفع المستخدمين لاتخاذ إجراء محدد.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
 
   </div>
 
