@@ -1039,6 +1039,489 @@
       display: flex;
     }
 
+    /* ================= TOFAS Tricks (Fast Elimination Mode) ================= */
+    .tricks-pane {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .tricks-pane.active {
+      display: flex;
+    }
+
+    .tricks-hero {
+      background: linear-gradient(135deg, rgba(0, 26, 114, 0.92), rgba(30, 58, 138, 0.92));
+      border: 1.5px solid rgba(96, 165, 250, 0.45);
+      border-radius: 18px;
+      padding: 20px 22px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(0, 26, 114, 0.28);
+    }
+
+    .tricks-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tricks-hero h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #fef08a;
+    }
+
+    .tricks-hero p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #e2e8f0;
+    }
+
+    .tricks-checklist-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .trick-step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .trick-step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #eab308;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    /* ================= Realistic Spiral Notebook Pages for TOFAS Tricks ================= */
+    .nb-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 1020px) {
+      .nb-spread {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nb-page {
+      position: relative;
+      background-color: #fffdf5;
+      background-image:
+        linear-gradient(to left, transparent 0, transparent 42px, rgba(239, 68, 68, 0.35) 42px, rgba(239, 68, 68, 0.35) 44px, transparent 44px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(59, 130, 246, 0.16) 31px, rgba(59, 130, 246, 0.16) 32px);
+      color: #0f172a;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      padding: 20px 58px 22px 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      direction: rtl;
+    }
+
+    /* Spiral Wire Binding Dots on Right Spine */
+    .nb-page::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      right: 11px;
+      width: 22px;
+      background-image:
+        radial-gradient(circle at 11px 16px, #334155 5px, #94a3b8 6px, transparent 7px),
+        linear-gradient(to bottom, transparent 13px, #64748b 13px, #cbd5e1 16px, #475569 18px, transparent 18px);
+      background-size: 22px 32px;
+      background-repeat: repeat-y;
+      pointer-events: none;
+    }
+
+    .nb-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed rgba(30, 58, 138, 0.3);
+      padding-bottom: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nb-page-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #1e1b84;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nb-page-badge {
+      background: #fef08a;
+      border: 1.5px solid #ca8a04;
+      color: #713f12;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .nb-entry {
+      border-bottom: 1.5px dashed rgba(100, 116, 139, 0.25);
+      padding-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nb-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .nb-entry-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nb-entry-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: #001a72;
+    }
+
+    .nb-num-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border: 2px solid #1e1b84;
+      border-radius: 6px;
+      background: #e0e7ff;
+      color: #1e1b84;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .nb-short-rule {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.7;
+    }
+
+    .nb-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 620px) {
+      .nb-page {
+        padding: 16px 46px 18px 14px;
+      }
+      .nb-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nb-sketch {
+      position: relative;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      background: rgba(255, 255, 255, 0.82);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nb-sketch.is-wrong {
+      border-color: rgba(220, 38, 38, 0.45);
+      background: rgba(254, 242, 242, 0.72);
+    }
+
+    .nb-sketch.is-right {
+      border-color: rgba(22, 163, 74, 0.45);
+      background: rgba(240, 253, 244, 0.75);
+    }
+
+    .nb-sketch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .nb-sketch.is-wrong .nb-sketch-top {
+      color: #b91c1c;
+    }
+
+    .nb-sketch.is-right .nb-sketch-top {
+      color: #15803d;
+    }
+
+    .nb-code {
+      margin: 0;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #0f172a;
+      font-weight: 600;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .nb-hl-bad {
+      background: rgba(239, 68, 68, 0.2);
+      color: #991b1b;
+      border-bottom: 2px wavy #dc2626;
+      border-radius: 3px;
+      padding: 0 3px;
+      font-weight: 800;
+    }
+
+    .nb-hl-good {
+      background: rgba(34, 197, 94, 0.22);
+      color: #14532d;
+      border-bottom: 2px solid #16a34a;
+      border-radius: 3px;
+      padding: 0 3px;
+      font-weight: 800;
+    }
+
+    .nb-arrow-note {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: #fef9c3;
+      border: 1px dashed #ca8a04;
+      color: #854d0e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nb-x-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fee2e2;
+      border: 1.5px solid #dc2626;
+      color: #dc2626;
+      flex-shrink: 0;
+    }
+
+    .nb-ok-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #dcfce7;
+      border: 1.5px solid #16a34a;
+      color: #16a34a;
+      flex-shrink: 0;
+    }
+
+    .nb-try-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #1e1b84;
+      border: 1px solid #1e1b84;
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nb-try-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .nb-foot-credit {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #475569;
+      padding-top: 4px;
+    }
+
+    .trick-try-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, #001a72, #1d4ed8);
+      border: 1px solid #60a5fa;
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .trick-try-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Quick-Peek Tricks Drawer inside Practice Mode */
+    .tofas-quick-tricks {
+      margin: 0 22px 12px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 15px;
+      color: #451a03;
+      direction: rtl;
+      text-align: right;
+      display: none;
+    }
+
+    .tofas-quick-tricks.show {
+      display: block;
+    }
+
+    .tofas-quick-tricks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tqt-item {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.2px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+
+    .tqt-item code {
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.2px;
+    }
+
+    /* Mini Elimination Drill inside Tricks Tab */
+    .tricks-drill-card {
+      background: var(--qureo-card-bg);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drill-code-view {
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 12px 14px;
+      direction: ltr;
+      text-align: left;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #f8fafc;
+      white-space: pre-wrap;
+    }
+
+    .drill-reasons-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .drill-reason-btn {
+      background: var(--bg-card-sub);
+      border: 1.5px solid var(--border-card);
+      color: var(--text-primary);
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.8px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .drill-reason-btn.correct {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+
+    .drill-reason-btn.wrong {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+
     .practice-subtabs {
       display: flex;
       gap: 10px;
@@ -1987,6 +2470,10 @@
             <svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
             <span>تدريبات الطلبة (منصة Qureo + TOFAS)</span>
           </button>
+          <button type="button" class="action-bar-btn" onclick="switchQureoTab('tricks', document.getElementById('tab-btn-tricks'))">
+            <svg class="v-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>تريكات توفاس (الحل بالاستبعاد)</span>
+          </button>
           <button type="button" class="action-bar-btn btn-playground-jump" onclick="switchQureoTab('playground', document.getElementById('tab-btn-playground'))">
             <svg class="v-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
             <span>افتح مختبر Console التفاعلي</span>
@@ -2006,7 +2493,8 @@
       <div class="book-tabs-nav" role="tablist" aria-label="أقسام منصة كيرو Qureo">
         <button type="button" class="book-tab-btn active" id="tab-btn-all" data-tab="all" onclick="switchQureoTab('all', this)"><svg class="v-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> جميع الفصول (1 - 16)</button>
         <button type="button" class="book-tab-btn" id="tab-btn-playground" data-tab="playground" onclick="switchQureoTab('playground', this)"><svg class="v-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> مختبر Console التفاعلي</button>
-        <button type="button" class="book-tab-btn practice-highlight-tab" id="tab-btn-practice" data-tab="practice" onclick="switchQureoTab('practice', this)"><svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> أسئلة تدريب الطلبة وTOFAS (119 سؤال)</button>
+        <button type="button" class="book-tab-btn practice-highlight-tab" id="tab-btn-practice" data-tab="practice" onclick="switchQureoTab('practice', this)"><svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> أسئلة تدريب الطلبة وTOFAS (200 سؤال)</button>
+        <button type="button" class="book-tab-btn" id="tab-btn-tricks" data-tab="tricks" onclick="switchQureoTab('tricks', this)"><svg class="v-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> تريكات توفاس (الحل بالاستبعاد)</button>
       </div>
 
       <!-- Chapters Grid -->
@@ -2834,13 +3322,14 @@ console.log("المجموع =", total);</textarea>
       <section class="practice-pane" id="qureoPractice">
         <div class="practice-subtabs">
           <div class="practice-subtab-btns">
-            <button type="button" class="p-sub-btn active" id="psub-btn-tofas" onclick="switchPracticeSub('tofas', this)"><svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> امتحان TOFAS الرسمي (19)</button>
+            <button type="button" class="p-sub-btn active" id="psub-btn-tofas" onclick="switchPracticeSub('tofas', this)"><svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg> امتحانات TOFAS الرسمية (5 اختبارات • 100)</button>
             <button type="button" class="p-sub-btn" id="psub-btn-mcq" onclick="switchPracticeSub('mcq', this)"><svg class="v-icon" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> أسئلة Qureo — اختر (65)</button>
             <button type="button" class="p-sub-btn" id="psub-btn-fill" onclick="switchPracticeSub('fill', this)"><svg class="v-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> أسئلة أكمل — اختيار من متعدد (35)</button>
           </div>
           <div class="practice-score-bar">
-            <span class="p-score-pill" id="practiceScorePill"><svg class="v-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> النتيجة: 0 / 19</span>
+            <span class="p-score-pill" id="practiceScorePill"><svg class="v-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> النتيجة: 0 / 20</span>
             <button type="button" class="p-view-toggle-btn" id="practiceViewToggleBtn" onclick="togglePracticeViewMode()"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> عرض كل الأسئلة كقائمة</button>
+            <button type="button" class="q-mini-btn" id="quickTricksToggleBtn" onclick="toggleQuickTricks()" style="padding: 6px 12px; font-size: 12.5px; background: rgba(234, 179, 8, 0.16); border-color: rgba(234, 179, 8, 0.55); color: var(--brand-gold);"><svg class="v-icon sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> تريكات الاستبعاد السريع</button>
             <button type="button" class="q-mini-btn" onclick="resetCurrentPractice()" style="padding: 6px 12px; font-size: 12.5px;"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> إعادة المحاولة</button>
           </div>
         </div>
@@ -2856,7 +3345,7 @@ console.log("المجموع =", total);</textarea>
             </div>
             <div class="tofas-top-meta">
               <span id="tofasCourseLabel">اختبار 1 • JavaScript • Level 1</span>
-              <span class="tofas-top-pill" id="tofasTopCounter">السؤال 1 / 19</span>
+              <span class="tofas-top-pill" id="tofasTopCounter">السؤال 1 / 20</span>
             </div>
           </div>
 
@@ -2864,6 +3353,23 @@ console.log("المجموع =", total);</textarea>
             <div class="tofas-subbar-title">
               <strong>Practice Mode</strong>
               <span>Select the most appropriate answer for each question — اختر الإجابة الأنسب لكل سؤال</span>
+            </div>
+          </div>
+
+          <div class="tofas-quick-tricks" id="tofasQuickTricks">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong style="font-size:13.5px; color:#92400e; display:inline-flex; align-items:center; gap:6px;"><svg class="v-icon sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> قائمة الاستبعاد السريع في امتحانات TOFAS (استبعد الخطأ في ثانيتين):</strong>
+              <button type="button" class="q-mini-btn" style="background:#001a72; color:#fff; border-color:#001a72;" onclick="switchQureoTab('tricks', document.getElementById('tab-btn-tricks'))">فتح الشرح الكامل بالأمثلة</button>
+            </div>
+            <div class="tofas-quick-tricks-grid">
+              <div class="tqt-item"><b>1. أقواس <code>if</code>:</b> قوس <code>{</code> بتاع <code>if</code> لازم يتقفل بـ <code>}</code> قبل <code>else</code>.</div>
+              <div class="tqt-item"><b>2. <code>=</code> في المتغيرات:</b> المتغير ياخد <code>=</code> واحدة فقط (مش <code>==</code> ولا <code>-</code> ولا <code>&gt;</code> ولا بدون <code>=</code>).</div>
+              <div class="tqt-item"><b>3. <code>==</code> في المقارنة:</b> جوه <code>if ( ... )</code> استبعد <code>=</code> الواحدة فوراً.</div>
+              <div class="tqt-item"><b>4. ترتيب المتغير:</b> استبعد أي كود كاتب <code>let</code> تحت في الآخر بعد الاستخدام.</div>
+              <div class="tqt-item"><b>5. الطباعة:</b> لازم <code>console.log(...)</code> (استبعد النص أو المتغير لوحده أو <code>console.log =</code>).</div>
+              <div class="tqt-item"><b>6. البدء بـ <code>else</code>:</b> مينفعش نبدأ بـ <code>else (...)</code> ولا نكتب <code>} if {</code> أو <code>} if else (</code>.</div>
+              <div class="tqt-item"><b>7. <code>else</code> بشرط:</b> استبعد <code>} else (شرط) {</code> — الصح <code>else</code> بدون شرط أو <code>else if (شرط)</code>.</div>
+              <div class="tqt-item"><b>8. ترتيب التنفيذ:</b> تأكد إن الطباعة الأولى قبل التعديل، والحساب قبل <code>if</code>.</div>
             </div>
           </div>
 
@@ -2886,6 +3392,339 @@ console.log("المجموع =", total);</textarea>
 
           <!-- Full List View (Optional Toggle) -->
           <div class="pq-list" id="practiceQuestionsList" style="display: none;"></div>
+        </div>
+      </section>
+
+      <!-- TOFAS Fast Elimination Tricks Section -->
+      <section class="tricks-pane" id="qureoTricks">
+        <div class="tricks-hero">
+          <div class="tricks-hero-top">
+            <h2>
+              <svg class="v-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>تريكات امتحان توفاس (TOFAS) — الحل السريع بالاستبعاد</span>
+            </h2>
+            <button type="button" class="trick-try-btn" onclick="switchQureoTab('practice', document.getElementById('tab-btn-practice'))">
+              <svg class="v-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>طبّق الآن في محاكي TOFAS (100 سؤال)</span>
+            </button>
+          </div>
+          <p>
+            لما يكون وقت الامتحان ضيق، متضيعش وقتك في قراءة الاختيارات كلها من الأول! استخدم قاعدة <b>الفحص السريع بالاستبعاد</b>: مرّ بعينك على الـ 7 نقاط دول، وهتستبعد 2 أو 3 اختيارات غلط في ثانيتين وتوصل للإجابة الصح فوراً.
+          </p>
+          <div class="tricks-checklist-bar">
+            <span class="trick-step-chip"><span class="trick-step-num">1</span> أقواس if و { }</span>
+            <span class="trick-step-chip"><span class="trick-step-num">2</span> = في المتغيرات</span>
+            <span class="trick-step-chip"><span class="trick-step-num">3</span> == في المقارنة</span>
+            <span class="trick-step-chip"><span class="trick-step-num">4</span> تعريف let أولاً</span>
+            <span class="trick-step-chip"><span class="trick-step-num">5</span> وجود console.log()</span>
+            <span class="trick-step-chip"><span class="trick-step-num">6</span> ممنوع البدء بـ else</span>
+            <span class="trick-step-chip"><span class="trick-step-num">7</span> ممنوع else بشرط</span>
+            <span class="trick-step-chip"><span class="trick-step-num">8</span> ترتيب التحديث والطباعة</span>
+          </div>
+        </div>
+
+        <!-- Two-Page Spiral Notebook Spread (نفس شكل الكشكول) -->
+        <div class="nb-spread">
+          <!-- صفحة الكشكول الأولى: التريكات 1 إلى 3 -->
+          <div class="nb-page">
+            <div class="nb-page-header">
+              <h3 class="nb-page-title">
+                <svg class="v-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>كشكول تريكات توفاس — صفحة (1)</span>
+              </h3>
+              <span class="nb-page-badge">التريكات 1 – 3</span>
+            </div>
+
+            <!-- تريكة 1 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">1</span> أقواس الـ if</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(1, 13)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">قوس البداية <code>{</code> لازم يتقفل بـ <code>}</code> قبل <code>else {</code> — وكمان مينفعش تكتب <code>if {</code> من غير شرط.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>الخطأ في الكود (استبعد)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+if (x &gt; 2) {
+  console.log("hello");
+  <span class="nb-hl-bad">else {</span>  <span class="nb-hl-bad">&lt;-- مقفلش قوس if فوق</span>
+    console.log("hi");
+  }
+}</pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+if (x &gt; 2) {
+  console.log("hello");
+<span class="nb-hl-good">}</span> else {
+  console.log("hi");
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- تريكة 2 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">2</span> = في المتغيرات</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(4, 12)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">تعريف أو تعديل المتغير ياخد علامة <code>=</code> واحدة فقط، والمتغير دايماً على الشمال.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>كل دي أخطاء للاستبعاد فوراً</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x <span class="nb-hl-bad">=&gt;</span> 5;
+let x <span class="nb-hl-bad">==</span> 5;
+let x <span class="nb-hl-bad">-</span> 5;
+let x <span class="nb-hl-bad"> </span> 5;</pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x <span class="nb-hl-good">=</span> 5;
+x <span class="nb-hl-good">=</span> 10;
+console.log(x);</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- تريكة 3 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">3</span> = في المقارنة</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(3, 15)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">جوه قوس الشرط <code>if (...)</code> المقارنة بالتساوي لازم <code>==</code>، مينفعش يساوي واحدة <code>=</code>.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>الخطأ في المقارنة (استبعد)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+if (<span class="nb-hl-bad">x = 5</span>) {
+  console.log(x);
+}
+// أو:
+if (<span class="nb-hl-bad">x =- 5</span>) { ... }</pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+if (<span class="nb-hl-good">x == 5</span>) {
+  console.log(x);
+}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- صفحة الكشكول الثانية: التريكات 4 إلى 8 -->
+          <div class="nb-page">
+            <div class="nb-page-header">
+              <h3 class="nb-page-title">
+                <svg class="v-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span>كشكول تريكات توفاس — صفحة (2)</span>
+              </h3>
+              <span class="nb-page-badge">التريكات 4 – 8</span>
+            </div>
+
+            <!-- تريكة 4 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">4</span> ترتيب تعريف المتغيرات</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(5, 10)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">لازم المتغير يتعرّف بـ <code>let</code> <b>فوق الأول</b> قبل ما نستخدمه في <code>if</code> أو <code>console.log</code>.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>استبعد فوراً (let تحت!)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">if (x &gt; 2) {
+  console.log(x);
+}
+<span class="nb-hl-bad">let x = 5;</span></pre>
+                  <div class="nb-arrow-note">
+                    <svg class="v-icon sm" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+                    <span>كان لازم <code>let x = 5;</code> تطلع فوق قبل <code>if</code>!</span>
+                  </div>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code"><span class="nb-hl-good">let x = 5;</span>
+if (x &gt; 2) {
+  console.log(x);
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- تريكة 5 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">5</span> الطباعة بدون console</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(1, 19)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">أي نص أو متغير مكتوب لوحده من غير <code>console.log(...)</code> غلط ومش هيطبع حاجة.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>بدون console.log (استبعد)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+if (x &gt; 2) {
+  <span class="nb-hl-bad">"My name is Reham";</span>
+}
+<span class="nb-hl-bad">console.log = x;</span></pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+if (x &gt; 2) {
+  <span class="nb-hl-good">console.log(</span>"My name is Reham"<span class="nb-hl-good">);</span>
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- تريكة 6 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">6</span> مينفعش أبدأ بـ else</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(4, 3)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">أول الشرط لازم يكون <code>if</code> مش <code>else</code> — وكمان في الآخر مينفعش <code>} if {</code> بدون شرط.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>بدأ بـ else (استبعد)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+<span class="nb-hl-bad">else (x &gt; 2)</span> {
+  console.log(x);
+}</pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let x = 5;
+<span class="nb-hl-good">if (x &gt; 2)</span> {
+  console.log(x);
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- تريكة 7 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">7</span> مينفعش else تاخد شرط</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(4, 4)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule"><code>else</code> لوحدها متاخدش أقواس شرط! لو في شرط تاني لازم تكتب <code>else if (...)</code> بالترتيب ده.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>else بشرط أو مقلوبة (استبعد)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">} <span class="nb-hl-bad">else (x &gt; 2)</span> {
+  console.log(x);
+}
+// أو: <span class="nb-hl-bad">if else (x &gt; 2)</span> {</pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">} <span class="nb-hl-good">else if (x &gt; 2)</span> {
+  console.log(x);
+} <span class="nb-hl-good">else</span> {
+  console.log(0);
+}</pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- تريكة 8 -->
+            <div class="nb-entry">
+              <div class="nb-entry-head">
+                <h4 class="nb-entry-title"><span class="nb-num-box">8</span> ترتيب الطباعة والتحديث</h4>
+                <button type="button" class="nb-try-btn" onclick="jumpToTofasTrickQuestion(5, 19)">جرّب في الامتحان</button>
+              </div>
+              <p class="nb-short-rule">لو هيطبع قيمتين ورا بعض، اطبع القيمة الأولى الأول قبل ما تعدّل المتغير — ولو في حساب قبل شرط، احسب الأول.</p>
+              <div class="nb-split">
+                <div class="nb-sketch is-wrong">
+                  <div class="nb-sketch-top">
+                    <span>عدّل قبل ما يطبع (استبعد)</span>
+                    <span class="nb-x-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let p = "جبل";
+<span class="nb-hl-bad">p = "بحر";</span>
+console.log(p);
+console.log(p);</pre>
+                </div>
+                <div class="nb-sketch is-right">
+                  <div class="nb-sketch-top">
+                    <span>الصح</span>
+                    <span class="nb-ok-stamp"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  </div>
+                  <pre class="nb-code">let p = "جبل";
+<span class="nb-hl-good">console.log(p);</span>
+p = "بحر";
+<span class="nb-hl-good">console.log(p);</span></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Interactive Elimination Drill -->
+        <div class="tricks-drill-card" id="tricksDrillBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:16px; color:var(--brand-gold); display:inline-flex; align-items:center; gap:7px;">
+              <svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>تدريب سرعة: اصطد سبب الاستبعاد في ثانيتين!</span>
+            </strong>
+            <span class="p-score-pill" id="drillScorePill">السؤال 1 / 7 • النتيجة: 0</span>
+          </div>
+          <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">الكود التالي مأخوذ من اختيارات خطأ في TOFAS — اختر التريكة اللي بتستبعده فوراً:</p>
+          <div class="drill-code-view" id="drillCodeView"></div>
+          <div class="drill-reasons-row" id="drillReasonsRow"></div>
+          <div class="tofas-feedback-strip" id="drillFeedback" style="margin:0;"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="q-mini-btn" onclick="resetTricksDrill()" style="padding:6px 12px; font-size:12.5px;">إعادة تدريب التريكات</button>
+            <button type="button" class="trick-try-btn" id="drillNextBtn" onclick="nextTricksDrill()">التدريب التالي</button>
+          </div>
         </div>
       </section>
     </main>
@@ -2950,10 +3789,12 @@ console.log("المجموع =", total);</textarea>
       var grid = document.getElementById('qureoGrid');
       var pg = document.getElementById('qureoPlayground');
       var prac = document.getElementById('qureoPractice');
+      var tricks = document.getElementById('qureoTricks');
       var cards = document.querySelectorAll('.q-chapter-card');
 
       pg.classList.remove('active');
       if (prac) prac.classList.remove('active');
+      if (tricks) tricks.classList.remove('active');
 
       if (tabName === 'playground') {
         grid.style.display = 'none';
@@ -2962,6 +3803,10 @@ console.log("المجموع =", total);</textarea>
         grid.style.display = 'none';
         if (prac) prac.classList.add('active');
         if (typeof ensurePracticeRendered === 'function') ensurePracticeRendered();
+      } else if (tabName === 'tricks') {
+        grid.style.display = 'none';
+        if (tricks) tricks.classList.add('active');
+        if (typeof ensureTricksDrillRendered === 'function') ensureTricksDrillRendered();
       } else {
         grid.style.display = 'grid';
         cards.forEach(function (card) {
@@ -3116,11 +3961,12 @@ console.log("المجموع =", total);</textarea>
       out.style.color = res.ok ? '#6ee7b7' : '#fca5a5';
     }
 
-    // ================= Practice Question Banks (TOFAS + Qureo MCQ + Qureo Fill) =================
+    // ================= Practice Question Banks (TOFAS 5 Tests = 100 + Qureo MCQ + Qureo Fill) =================
     var TOFAS_QUESTIONS = [
+      // ==================== اختبار 1 (20 سؤال) ====================
       {
-        n: 1,
-        cat: 'TOFAS • سؤال 1',
+        id: 't1-1', test: 1, n: 1,
+        cat: 'اختبار 1 • سؤال 1',
         q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
         target: '4\n4',
         isCodeOpts: true,
@@ -3134,8 +3980,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'لإخراج النتائج في وحدة التحكم يجب استخدام console.log()، و2 + 2 = 4 و2 * 2 = 4.'
       },
       {
-        n: 2,
-        cat: 'TOFAS • سؤال 2',
+        id: 't1-2', test: 1, n: 2,
+        cat: 'اختبار 1 • سؤال 2',
         q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
         code: 'let num = 5;\nlet ans = 0;\n\nnum = ans;\nconsole.log(num);\nans = num + 10;\nconsole.log(ans);',
         isCodeOpts: false,
@@ -3144,8 +3990,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'تم إسناد قيمة ans (وهي 0) إلى num فيصبح num = 0 ويطبع 0، ثم ans = 0 + 10 = 10 فيطبع 10.'
       },
       {
-        n: 3,
-        cat: 'TOFAS • سؤال 3',
+        id: 't1-3', test: 1, n: 3,
+        cat: 'اختبار 1 • سؤال 3',
         q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
         target: 'TOFAS Programming\nلنبذل قصارى جهدنا.',
         isCodeOpts: true,
@@ -3159,8 +4005,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'الجملة الشرطية الصحيحة تبدأ بـ if (num == 1) وتستخدم console.log() للطباعة.'
       },
       {
-        n: 4,
-        cat: 'TOFAS • سؤال 4',
+        id: 't1-4', test: 1, n: 4,
+        cat: 'اختبار 1 • سؤال 4',
         q: 'حدد البرنامج الذي يقوم بإخراج "300"',
         isCodeOpts: true,
         opts: [
@@ -3173,8 +4019,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'الشرط الصحيح يبدأ بـ if (num2 > num1) وضرب 10 * 30 يعطي 300.'
       },
       {
-        n: 5,
-        cat: 'TOFAS • سؤال 5',
+        id: 't1-5', test: 1, n: 5,
+        cat: 'اختبار 1 • سؤال 5',
         q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
         code: 'let time = 15;\n\nif (time < 10) {\n  console.log("صباح الخير.");\n} else {\n  console.log("مرحباً.");\n}\ntime = 20;\nconsole.log(time);',
         isCodeOpts: false,
@@ -3183,8 +4029,22 @@ console.log("المجموع =", total);</textarea>
         exp: 'بما أن time = 15 وليست أقل من 10، ينفّذ فرع else ويطبع "مرحباً." ثم تتغير قيمة time إلى 20 ويطبع 20.'
       },
       {
-        n: 6,
-        cat: 'TOFAS • سؤال 6',
+        id: 't1-6', test: 1, n: 6,
+        cat: 'اختبار 1 • سؤال 6',
+        q: 'حدد البرنامج الذي يقوم بإخراج "طابت ليلتك"',
+        isCodeOpts: true,
+        opts: [
+          'let time = 22;\nlet str = "مرحباً.";\n\nconsole.log (time == 22) {\n  str = "طابت ليلتك";\n}\nconsole.log(str);',
+          'let time = 22;\nlet str = "مرحباً.";\n\nif (time > 22) {\n  str = "طابت ليلتك";\n}\nconsole.log(str);',
+          'let time = 22;\nlet str = "مرحباً.";\n\nif (time == 22) {\n  str = "طابت ليلتك";\n}\nconsole.log(str);',
+          'let time = 22;\nlet str = "مرحباً.";\n\nconsole.log (time > 22) {\n  str = "طابت ليلتك";\n}\nconsole.log(str);'
+        ],
+        ans: 2,
+        exp: 'بما أن time يساوي 22، يتحقق الشرط if (time == 22) فتتغير str إلى "طابت ليلتك" وتُطبع.'
+      },
+      {
+        id: 't1-7', test: 1, n: 7,
+        cat: 'اختبار 1 • سؤال 7',
         q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
         code: 'console.log(2 * 3);\nconsole.log(6 + 2);',
         isCodeOpts: false,
@@ -3193,8 +4053,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'حاصل ضرب 2 * 3 هو 6، وحاصل جمع 6 + 2 هو 8.'
       },
       {
-        n: 7,
-        cat: 'TOFAS • سؤال 7',
+        id: 't1-8', test: 1, n: 8,
+        cat: 'اختبار 1 • سؤال 8',
         q: 'حدد البرنامج الذي يقوم بإخراج "مرحباً."',
         isCodeOpts: true,
         opts: [
@@ -3207,18 +4067,18 @@ console.log("المجموع =", total);</textarea>
         exp: 'لإسناد قيمة لمتغير نستخدم علامة =، وللطباعة نمرر المتغير داخل قوسي console.log(hello).'
       },
       {
-        n: 8,
-        cat: 'TOFAS • سؤال 8',
+        id: 't1-9', test: 1, n: 9,
+        cat: 'اختبار 1 • سؤال 9',
         q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
         code: 'let greeting = "مرحباً.";\n\nconsole.log(greeting);\ngreeting = "صباح الخير.";\nconsole.log(greeting);',
         isCodeOpts: false,
-        opts: ['مرحباً.\nصباح الخير.', 'مرحباً.\nمرحباً.', 'صباح الخير.\nصباح الخير.', 'صباح الخير.\nمرحباً.'],
+        opts: ['مرحباً.\nصباح الخير.', 'مرحباً.\nمرحباً.'],
         ans: 0,
         exp: 'في السطر الثاني تُطبع القيمة الأولى "مرحباً."، ثم تُحدّث قيمة المتغير إلى "صباح الخير." وتُطبع.'
       },
       {
-        n: 9,
-        cat: 'TOFAS • سؤال 9',
+        id: 't1-10', test: 1, n: 10,
+        cat: 'اختبار 1 • سؤال 10',
         q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
         code: 'let breakfast = "خبز";\n\nbreakfast = "وجبة أرز";\nconsole.log(breakfast);',
         isCodeOpts: false,
@@ -3227,8 +4087,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'تم تحديث قيمة المتغير breakfast إلى "وجبة أرز" قبل طباعته بـ console.log(breakfast).'
       },
       {
-        n: 10,
-        cat: 'TOFAS • سؤال 10',
+        id: 't1-11', test: 1, n: 11,
+        cat: 'اختبار 1 • سؤال 11',
         q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
         target: 'خصم 50% على المنتجات التي يزيد سعرها عن 1000 ين!\nلذلك، يصبح سعر هذا المنتج نصف القيمة!',
         isCodeOpts: true,
@@ -3242,8 +4102,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'تُطبع الجملة الأولى ثم تُكتب جملة if (productPrice > 1000) { ... } بالصيغة الصحيحة.'
       },
       {
-        n: 11,
-        cat: 'TOFAS • سؤال 11',
+        id: 't1-12', test: 1, n: 12,
+        cat: 'اختبار 1 • سؤال 12',
         q: 'حدد البرنامج الذي يقوم بإخراج "2"',
         isCodeOpts: true,
         opts: [
@@ -3256,9 +4116,9 @@ console.log("المجموع =", total);</textarea>
         exp: 'الكود الصحيح يبدأ بكلمة if والشرط (2 < 5) متحقق، وقسمة 4 / 2 تعطي 2.'
       },
       {
-        n: 12,
-        cat: 'TOFAS • سؤال 12',
-        q: 'حدد البرنامج الذي يقوم بإخراج "يوجد برتقال أكثر."',
+        id: 't1-13', test: 1, n: 13,
+        cat: 'اختبار 1 • سؤال 13',
+        q: 'حدد البرنامج الذي يقوم بإخراج "يوجد برتقال أكثر"',
         isCodeOpts: true,
         opts: [
           'let appleCount = 5;\nlet orangeCount = 7;\n\nif (appleCount > orangeCount) {\n  console.log("يوجد تفاح أكثر.");\n  else {\n    console.log("يوجد برتقال أكثر.");\n  }\n}',
@@ -3270,9 +4130,9 @@ console.log("المجموع =", total);</textarea>
         exp: 'الصياغة الصحيحة هي إغلاق قوس if ثم كتابة else { ... } بدون وضع شرط بعد else مباشرة إلا إذا كانت else if.'
       },
       {
-        n: 13,
-        cat: 'TOFAS • سؤال 13',
-        q: 'حدد البرنامج الذي يقوم بإخراج "استخدمتها كلها."',
+        id: 't1-14', test: 1, n: 14,
+        cat: 'اختبار 1 • سؤال 14',
+        q: 'حدد البرنامج الذي يقوم بإخراج "استخدمتها كلها"',
         isCodeOpts: true,
         opts: [
           'let apple = 200;\nlet num = 5;\nlet money = 1000;\n\nmoney = money - apple * num;\nif (money == 0) {\n  console.log("استخدمتها كلها.");\n} else {\n  console.log("لا يزال بإمكانك شراؤها.");\n}',
@@ -3284,13 +4144,13 @@ console.log("المجموع =", total);</textarea>
         exp: 'إجمالي ثمن التفاح هو apple * num (200 * 5 = 1000)، و1000 - 1000 = 0، والمقارنة في الشرط تستخدم == وليس =.'
       },
       {
-        n: 14,
-        cat: 'TOFAS • سؤال 14',
+        id: 't1-15', test: 1, n: 15,
+        cat: 'اختبار 1 • سؤال 15',
         q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
         target: 'صباح الخير.\nلن أتناول وجبة الإفطار\nسأذهب إلى المدرسة في الساعة 9.',
         isCodeOpts: true,
         opts: [
-          'let time = 8;\n\nif (time > 8) {\n  console.log("صباح الخير.");\n}\nif (time > 7) {\n  console.log("لن أتناول وجبة الإفطار");\n}\nconsole.log("سأذهب إلى المدرسة في الساعة 9.");\nconsole.log("سأتناول وجبة الإفطار");',
+          'let time = 8;\n\nif (time > 8) {\n  console.log("صباح الخير.");\n}\nif (time > 7) {\n  console.log("لن أتناول وجبة الإفطار");\n}\nconsole.log("سأتناول وجبة الإفطار");\nconsole.log("سأذهب إلى المدرسة في الساعة 9.");',
           'let time = 8;\n\nif (time > 8) {\n  console.log("صباح الخير.");\n}\nif (time > 7) {\n  console.log("لن أتناول وجبة الإفطار");\n} else {\n  console.log("سأتناول وجبة الإفطار");\n}\nconsole.log("سأذهب إلى المدرسة في الساعة 9.");',
           'let time = 8;\n\nif (time == 8) {\n  console.log("صباح الخير.");\n}\nif (time > 7) {\n  console.log("لن أتناول وجبة الإفطار");\n}\nconsole.log("سأتناول وجبة الإفطار");\nconsole.log("سأذهب إلى المدرسة في الساعة 9.");',
           'let time = 8;\n\nif (time == 8) {\n  console.log("صباح الخير.");\n}\nif (time > 7) {\n  console.log("لن أتناول وجبة الإفطار");\n} else {\n  console.log("سأتناول وجبة الإفطار");\n}\nconsole.log("سأذهب إلى المدرسة في الساعة 9.");'
@@ -3299,8 +4159,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'لأن time = 8 يتحقق الشرط (time == 8) فيطبع "صباح الخير." ثم يتحقق (time > 7) فيطبع "لن أتناول وجبة الإفطار" ويتجاهل else، وأخيراً يطبع سطر المدرسة.'
       },
       {
-        n: 15,
-        cat: 'TOFAS • سؤال 15',
+        id: 't1-16', test: 1, n: 16,
+        cat: 'اختبار 1 • سؤال 16',
         q: 'حدد البرنامج الذي يقوم بإخراج "التفاح أثقل وزناً"',
         isCodeOpts: true,
         opts: [
@@ -3313,22 +4173,22 @@ console.log("المجموع =", total);</textarea>
         exp: 'يجب تعريف المتغيرات باستخدام let و=، والمقارنة بـ (appleWeight > orangeWeight) لأن 400 أكبر من 300.'
       },
       {
-        n: 16,
-        cat: 'TOFAS • سؤال 16',
+        id: 't1-17', test: 1, n: 17,
+        cat: 'اختبار 1 • سؤال 17',
         q: 'حدد البرنامج الذي يقوم بإخراج "أحسنت!"',
         isCodeOpts: true,
         opts: [
-          'let score = 70;\nlet average = 65;\n\nif (score > average) {\n  console.log("حاول بذل جهد أكبر قليلاً");\n} else {\n  console.log("أحسنت!");\n}',
-          'let score = 70;\nlet average = 65;\n\nif (score < average) {\n  console.log("حاول بذل جهد أكبر قليلاً");\n  else {\n    console.log("أحسنت!");\n  }\n}',
-          'let score = 70;\nlet average = 65;\n\nif (score > average) {\n  console.log("حاول بذل جهد أكبر قليلاً");\n  else {\n    console.log("أحسنت!");\n  }\n}',
-          'let score = 70;\nlet average = 65;\n\nif (score < average) {\n  console.log("حاول بذل جهد أكبر قليلاً");\n} else {\n  console.log("أحسنت!");\n}'
+          'let score = 70;\nlet average = 65;\n\nif (score > average) {\n  console.log("لتحاول بذل جهد أكبر قليلاً");\n} else {\n  console.log("أحسنت!");\n}',
+          'let score = 70;\nlet average = 65;\n\nif (score < average) {\n  console.log("لتحاول بذل جهد أكبر قليلاً");\n  else {\n    console.log("أحسنت!");\n  }\n}',
+          'let score = 70;\nlet average = 65;\n\nif (score > average) {\n  console.log("لتحاول بذل جهد أكبر قليلاً");\n  else {\n    console.log("أحسنت!");\n  }\n}',
+          'let score = 70;\nlet average = 65;\n\nif (score < average) {\n  console.log("لتحاول بذل جهد أكبر قليلاً");\n} else {\n  console.log("أحسنت!");\n}'
         ],
         ans: 3,
         exp: 'بما أن score (70) ليست أصغر من average (65)، يتجه التنفيذ إلى فرع else في الاختيار 4 الصحيح نحوياً ويطبع "أحسنت!".'
       },
       {
-        n: 17,
-        cat: 'TOFAS • سؤال 17',
+        id: 't1-18', test: 1, n: 18,
+        cat: 'اختبار 1 • سؤال 18',
         q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
         code: 'let num1 = 1;\nlet num2 = 5;\nlet ans = 0;\n\nif (num1 > num2) {\n  ans = num1;\n} else if (num1 == num2) {\n  ans = num1 + num2;\n} else {\n  ans = num2;\n}\nconsole.log(ans);',
         isCodeOpts: false,
@@ -3337,8 +4197,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'بما أن 1 ليست أكبر من 5 ولا تساوي 5، ينتقل التنفيذ إلى else فتصبح ans = num2 أي 5.'
       },
       {
-        n: 18,
-        cat: 'TOFAS • سؤال 18',
+        id: 't1-19', test: 1, n: 19,
+        cat: 'اختبار 1 • سؤال 19',
         q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
         target: 'شرطة\nقسم الإطفاء / الدفاع المدني',
         isCodeOpts: true,
@@ -3352,8 +4212,8 @@ console.log("المجموع =", total);</textarea>
         exp: 'الاختيار 2 يتحقق أولاً من num == 110 ويطبع "شرطة" ثم يغير num إلى 119 ويتحقق من num == 119 ويطبع "قسم الإطفاء / الدفاع المدني".'
       },
       {
-        n: 19,
-        cat: 'TOFAS • سؤال 19',
+        id: 't1-20', test: 1, n: 20,
+        cat: 'اختبار 1 • سؤال 20',
         q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
         target: 'جبل\nبحر',
         isCodeOpts: true,
@@ -3365,6 +4225,1117 @@ console.log("المجموع =", total);</textarea>
         ],
         ans: 2,
         exp: 'نطبع "جبل" أولاً قبل تعديل المتغير، ثم نسند القيمة الجديدة "بحر" باستخدام = ثم نطبعها.'
+      },
+
+      // ==================== اختبار 2 (20 سؤال) ====================
+      {
+        id: 't2-1', test: 2, n: 1,
+        cat: 'اختبار 2 • سؤال 1',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'اشتريتُ المزيد من التفاح\n8',
+        isCodeOpts: true,
+        opts: [
+          'let apple = 3;\n\nconsole.log(apple);\nif {\n  apple = apple + 5;\n  console.log("اشتريتُ المزيد من التفاح");\n}',
+          'let apple = 3;\n\nif {\n  apple = apple + 5;\n  console.log("اشتريتُ المزيد من التفاح");\n}\nconsole.log(apple);',
+          'let apple = 3;\n\nif (apple < 5) {\n  apple = apple + 5;\n  console.log("اشتريتُ المزيد من التفاح");\n}\nconsole.log(apple);',
+          'let apple = 3;\n\nconsole.log(apple);\nif (apple < 5) {\n  apple = apple + 5;\n  console.log("اشتريتُ المزيد من التفاح");\n}'
+        ],
+        ans: 2,
+        exp: 'يتحقق الشرط (apple < 5) فتزداد apple لتصبح 8 وتُطبع الجملة ثم تُطبع قيمة apple في النهاية.'
+      },
+      {
+        id: 't2-2', test: 2, n: 2,
+        cat: 'اختبار 2 • سؤال 2',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'ليس لدينا ما يكفي.\n4',
+        isCodeOpts: true,
+        opts: [
+          'let piece = 3;\n\nif (piece == 3) {\n  console.log("لدينا ما يكفي.");\n} else {\n  console.log("ليس لدينا ما يكفي.");\n  piece = piece + 1;\n}\nconsole.log(piece);',
+          'let piece = 3;\n\nconsole.log(piece);\nif (piece == 3) {\n  console.log("لدينا ما يكفي.");\n} else {\n  console.log("ليس لدينا ما يكفي.");\n  piece = piece + 1;\n}',
+          'let piece = 3;\n\nconsole.log(piece);\nif (piece > 3) {\n  console.log("لدينا ما يكفي.");\n} else {\n  console.log("ليس لدينا ما يكفي.");\n  piece = piece + 1;\n}',
+          'let piece = 3;\n\nif (piece > 3) {\n  console.log("لدينا ما يكفي.");\n} else {\n  console.log("ليس لدينا ما يكفي.");\n  piece = piece + 1;\n}\nconsole.log(piece);'
+        ],
+        ans: 3,
+        exp: 'لأن piece = 3 ليست أكبر من 3، ينفّذ فرع else فيطبع "ليس لدينا ما يكفي." ويزيد piece بمقدار 1 لتصبح 4 ثم يطبعها.'
+      },
+      {
+        id: 't2-3', test: 2, n: 3,
+        cat: 'اختبار 2 • سؤال 3',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'سوف تمطر بعد ظهر اليوم.\nيجب أن تحضر مظلة.',
+        isCodeOpts: true,
+        opts: [
+          '"سوف تمطر بعد ظهر اليوم.";\n"يجب أن تحضر مظلة.";',
+          'console.log = "سوف تمطر بعد ظهر اليوم."\nconsole.log = "يجب أن تحضر مظلة."',
+          'console.log("سوف تمطر بعد ظهر اليوم.");\nconsole.log("يجب أن تحضر مظلة.");',
+          '("سوف تمطر بعد ظهر اليوم.");\n("يجب أن تحضر مظلة.");'
+        ],
+        ans: 2,
+        exp: 'الطباعة في JavaScript تتطلب استدعاء console.log(...) مع تمرير النص بين علامتي تنصيص.'
+      },
+      {
+        id: 't2-4', test: 2, n: 4,
+        cat: 'اختبار 2 • سؤال 4',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: '10\n24',
+        isCodeOpts: true,
+        opts: [
+          'let num1 = 6;\nlet num2 = 4;\n\nconsole.log(num1 + num2);\nconsole.log(num1 * num2);',
+          'let num1 = 6;\nlet num2 = 4;\n\nconsole.log(num1 + num2);\nconsole.log(num1 = num2);',
+          'let num1 = 6;\nlet num2 = 4;\n\nconsole.log(num1 - num2);\nconsole.log(num1 * num2);',
+          'let num1 = 6;\nlet num2 = 4;\n\nconsole.log(num1 - num2);\nconsole.log(num1 = num2);'
+        ],
+        ans: 0,
+        exp: 'جمع 6 + 4 يعطي 10، وضرب 6 * 4 يعطي 24.'
+      },
+      {
+        id: 't2-5', test: 2, n: 5,
+        cat: 'اختبار 2 • سؤال 5',
+        q: 'حدد البرنامج الذي يقوم بإخراج "تفاحة"',
+        isCodeOpts: true,
+        opts: [
+          'let apple = "تفاحة";\n\nconsole.log(apple);',
+          'let apple == "تفاحة";\n\nconsole.log.apple;',
+          'let apple = "تفاحة";\n\nconsole.log.apple;',
+          'let apple == "تفاحة";\n\nconsole.log(apple);'
+        ],
+        ans: 0,
+        exp: 'إسناد القيمة للمتغير يستخدم = وليس ==، والطباعة تستخدم console.log(apple).'
+      },
+      {
+        id: 't2-6', test: 2, n: 6,
+        cat: 'اختبار 2 • سؤال 6',
+        q: 'حدد البرنامج الذي يقوم بإخراج "18"',
+        isCodeOpts: true,
+        opts: [
+          'let num1 = 6;\nlet num2 = 12;\n\nnum1 + num2;\nconsole.log(num1);',
+          'let num1 = 6;\nlet num2 = 12;\n\nnum1(num1 + num2);\nconsole.log(num1);',
+          'let num1 = 6;\nlet num2 = 12;\n\nnum1 = num1 + num2;\nconsole.log(num1);',
+          'let num1 = 6;\nlet num2 = 12;\n\nnum1 + num2 = num1\nconsole.log(num1);'
+        ],
+        ans: 2,
+        exp: 'لتحديث قيمة num1 بناتج الجمع نكتب num1 = num1 + num2 فتصبح 18 ثم تُطبع.'
+      },
+      {
+        id: 't2-7', test: 2, n: 7,
+        cat: 'اختبار 2 • سؤال 7',
+        q: 'حدد البرنامج الذي يقوم بإخراج "800"',
+        isCodeOpts: true,
+        opts: [
+          'let wallet = 1000;\nlet cost = 200;\n\nwallet = wallet - cost;\nconsole.log(wallet);',
+          'let wallet = 1000;\nlet cost = 200;\n\nwallet = wallet + cost;\nconsole.log(wallet);',
+          'let wallet = 1000;\nlet cost = 200;\n\nwallet - cost;\nconsole.log(wallet);',
+          'let wallet = 1000;\nlet cost = 200;\n\nwallet + cost;\nconsole.log(wallet);'
+        ],
+        ans: 0,
+        exp: 'طرح 200 من 1000 وحفظ الناتج في wallet يجعل قيمتها 800.'
+      },
+      {
+        id: 't2-8', test: 2, n: 8,
+        cat: 'اختبار 2 • سؤال 8',
+        q: 'حدد البرنامج الذي يقوم بإخراج "حان وقت الاستيقاظ."',
+        isCodeOpts: true,
+        opts: [
+          'let time = "7:30";\nif (time == "7:30") {\n  console.log("حان وقت الاستيقاظ.");\n}',
+          'let time = "7:30";\nelse (time == "7:30") {\n  console.log("حان وقت الاستيقاظ.");\n}',
+          'let time = "7:30";\ntime == "7:30" {\n  console.log("حان وقت الاستيقاظ.");\n}',
+          'let time = "7:30";\nif {\n  console.log("حان وقت الاستيقاظ.");\n}'
+        ],
+        ans: 0,
+        exp: 'الصيغة الصحيحة للجملة الشرطية هي if (condition) { ... }.'
+      },
+      {
+        id: 't2-9', test: 2, n: 9,
+        cat: 'اختبار 2 • سؤال 9',
+        q: 'حدد البرنامج الذي يقوم بإخراج "أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين."',
+        isCodeOpts: true,
+        opts: [
+          'let ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee * people;\n\nif (total > 6000) {\n  console.log("أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.");\n}',
+          'let ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee / people;\n\nif (total > 6000) {\n  console.log("أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.");\n}',
+          'let ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee / people;\n\nelse (total > 6000) {\n  console.log("أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.");\n}',
+          'let ticketFee = 2500;\nlet people = 4;\nlet total = ticketFee * people;\n\nelse (total > 6000) {\n  console.log("أنت مؤهل للحصول على خصم لأن الإجمالي يتجاوز 6000 ين.");\n}'
+        ],
+        ans: 0,
+        exp: 'حساب الإجمالي بالضرب ticketFee * people (10000) مع جملة if (total > 6000) يحقق الشرط ويطبع الرسالة.'
+      },
+      {
+        id: 't2-10', test: 2, n: 10,
+        cat: 'اختبار 2 • سؤال 10',
+        q: 'حدد البرنامج الذي يقوم بإخراج "الشحن مجاني عند شراء أربعة عناصر أو أكثر."',
+        isCodeOpts: true,
+        opts: [
+          'let products = 3;\n\nif (products > 3) {\n  console.log("الشحن مجاني.");\n} if {\n  console.log("الشحن مجاني عند شراء أربعة عناصر أو أكثر.");\n}',
+          'let products = 3;\n\nif (products > 3) {\n  console.log("الشحن مجاني.");\n} else {\n  console.log("الشحن مجاني عند شراء أربعة عناصر أو أكثر.");\n}',
+          'let products 3;\n\nif (products > 3) {\n  console.log("الشحن مجاني.");\n} else {\n  console.log("الشحن مجاني عند شراء أربعة عناصر أو أكثر.");\n}',
+          'let products 3;\n\nif (products > 3) {\n  console.log("الشحن مجاني.");\n} if {\n  console.log("الشحن مجاني عند شراء أربعة عناصر أو أكثر.");\n}'
+        ],
+        ans: 1,
+        exp: 'تعريف المتغير بـ let products = 3 واستخدام } else { هو الشكل الصحيح نحوياً.'
+      },
+      {
+        id: 't2-11', test: 2, n: 11,
+        cat: 'اختبار 2 • سؤال 11',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.\n10',
+        isCodeOpts: true,
+        opts: [
+          'let dishes = 5;\nlet people = 10;\n\nif (dishes > people) {\n  console.log("هناك ما يكفي من الأطباق للجميع.");\n} else {\n  console.log("سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.");\n  dishes = dishes + 5;\n}\nconsole.log(dishes);',
+          'let dishes = 5;\nlet people = 10;\n\nif (dishes > people) {\n  console.log("هناك ما يكفي من الأطباق للجميع.");\n} else (dishes < people) {\n  console.log("سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.");\n  dishes = dishes + 5;\n}\nconsole.log(dishes);',
+          'let dishes = 5;\nlet people = 10;\n\nif (dishes > people) {\n  console.log("هناك ما يكفي من الأطباق للجميع.");\n} else {\n  console.log("سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.");\n}\nconsole.log(dishes);',
+          'let dishes = 5;\nlet people = 10;\n\nif (dishes > people) {\n  console.log("هناك ما يكفي من الأطباق للجميع.");\n} else (dishes < people) {\n  console.log("سنضيف المزيد من الأطباق لأنه لا يوجد ما يكفي.");\n}\nconsole.log(dishes);'
+        ],
+        ans: 0,
+        exp: 'يستخدم الاختيار 1 صيغة } else { الصحيحة ويضيف 5 إلى dishes لتصبح 10 ثم يطبعها.'
+      },
+      {
+        id: 't2-12', test: 2, n: 12,
+        cat: 'اختبار 2 • سؤال 12',
+        q: 'حدد البرنامج الذي يقوم بإخراج "فوز"',
+        isCodeOpts: true,
+        opts: [
+          'let num = 1234;\n\nif (num == 1234) {\n  console.log("فوز");\n} else {\n  console.log("خسارة");\n}',
+          'let num = 1234;\n\nif (num == 1234) {\n  "فوز";\n} else {\n  "خسارة"\n}',
+          'let num = 1234;\n\nif (num < 1234) {\n  console.log("فوز");\n} else {\n  console.log("خسارة");\n}',
+          'let num = 1234;\n\nif (num < 1234) {\n  "فوز"\n} else {\n  "خسارة"\n}'
+        ],
+        ans: 0,
+        exp: 'يتحقق الشرط (num == 1234) ويتم استدعاء console.log("فوز").'
+      },
+      {
+        id: 't2-13', test: 2, n: 13,
+        cat: 'اختبار 2 • سؤال 13',
+        q: 'حدد البرنامج الذي يقوم بإخراج "نحن في نفس العمر."',
+        isCodeOpts: true,
+        opts: [
+          'let age1 = 21;\nlet age2 = 21;\n\nif (age1 == age2) {\n  console.log("نحن في نفس العمر.");\n}',
+          'let age1 = 21;\nlet age2 = 21;\n\nif (age1 < age2) {\n  console.log("نحن في نفس العمر.");\n}',
+          'let age1 21;\nlet age2 21;\n\nif (age1 == age2) {\n  console.log("نحن في نفس العمر.");\n}',
+          'let age1 21;\nlet age2 21;\n\nif (age1 < age2) {\n  console.log("نحن في نفس العمر.");\n}'
+        ],
+        ans: 0,
+        exp: 'تُعرّف المتغيرات بـ =، وتتم المقارنة بـ == عندما يتساوى العمران.'
+      },
+      {
+        id: 't2-14', test: 2, n: 14,
+        cat: 'اختبار 2 • سؤال 14',
+        q: 'حدد البرنامج الذي يقوم بإخراج "أنت لا تحتاج إلى مظلة."',
+        isCodeOpts: true,
+        opts: [
+          'let weather = "مشمس";\nif (weather == "مطر") {\n  console.log("سوف تحتاج إلى مظلة.");\n} else {\n  console.log("أنت لا تحتاج إلى مظلة.");\n}',
+          'let weather = "مشمس";\nif (weather == "مطر") {\n  console.log("سوف تحتاج إلى مظلة.");\n} if {\n  console.log("أنت لا تحتاج إلى مظلة.");\n}',
+          'let weather = "مشمس";\nif (weather = "مطر") {\n  console.log("سوف تحتاج إلى مظلة.");\n} else {\n  console.log("أنت لا تحتاج إلى مظلة.");\n}',
+          'let weather = "مشمس";\nif (weather = "مطر") {\n  console.log("سوف تحتاج إلى مظلة.");\n} if {\n  console.log("أنت لا تحتاج إلى مظلة.");\n}'
+        ],
+        ans: 0,
+        exp: 'لأن القيمة "مشمس" لا تساوي "مطر" في الشرط (weather == "مطر")، ينفّذ فرع else.'
+      },
+      {
+        id: 't2-15', test: 2, n: 15,
+        cat: 'اختبار 2 • سؤال 15',
+        q: 'حدد البرنامج الذي يقوم بإخراج "أنت تجاوزت الحد الأقصى للسرعة."',
+        isCodeOpts: true,
+        opts: [
+          'let speed = 60;\nlet limit = 50;\n\nif (speed < limit) {\n  console.log("أنت تجاوزت الحد الأقصى للسرعة.");\n}',
+          'let speed = 60;\nlet limit = 50;\n\nif (speed > limit) {\n  console.log("أنت تجاوزت الحد الأقصى للسرعة.");\n}',
+          'let speed = 60;\nlet limit = 50;\n\nif (speed > limit) {\n  "أنت تجاوزت الحد الأقصى للسرعة.";\n}',
+          'let speed = 60;\nlet limit = 50;\n\nif (speed < limit) {\n  "أنت تجاوزت الحد الأقصى للسرعة.";\n}'
+        ],
+        ans: 1,
+        exp: 'بما أن speed (60) أكبر من limit (50)، يتحقق (speed > limit) ويُطبع النص بـ console.log.'
+      },
+      {
+        id: 't2-16', test: 2, n: 16,
+        cat: 'اختبار 2 • سؤال 16',
+        q: 'حدد البرنامج الذي يقوم بإخراج "يمكنك إتمام عملية الشراء."',
+        isCodeOpts: true,
+        opts: [
+          'let money = 5000;\nlet price = 4000;\n\nelse (price > money) {\n  console.log("يمكنك إتمام عملية الشراء.");\n}',
+          'let money = 5000;\nlet price = 4000;\n\nelse (price < money) {\n  console.log("يمكنك إتمام عملية الشراء.");\n}',
+          'let money = 5000;\nlet price = 4000;\n\nif (price < money) {\n  console.log("يمكنك إتمام عملية الشراء.");\n}',
+          'let money = 5000;\nlet price = 4000;\n\nif (price > money) {\n  console.log("يمكنك إتمام عملية الشراء.");\n}'
+        ],
+        ans: 2,
+        exp: 'السعر 4000 أصغر من المال 5000، لذا يتحقق الشرط if (price < money).'
+      },
+      {
+        id: 't2-17', test: 2, n: 17,
+        cat: 'اختبار 2 • سؤال 17',
+        q: 'حدد البرنامج الذي يقوم بإخراج "الحمولة ثقيلة جداً."',
+        isCodeOpts: true,
+        opts: [
+          'let weight = 200;\nlet limit = 100;\n\nif (limit > weight) {\n  console.log("الحمولة ضمن الحد المسموح به.");\n  else {\n    console.log("الحمولة ثقيلة جداً.");\n  }\n}',
+          'let weight = 200;\nlet limit = 100;\n\nif (limit < weight) {\n  console.log("الحمولة ضمن الحد المسموح به.");\n  else {\n    console.log("الحمولة ثقيلة جداً.");\n  }\n}',
+          'let weight = 200;\nlet limit = 100;\n\nif (limit > weight) {\n  console.log("الحمولة ضمن الحد المسموح به.");\n} else {\n  console.log("الحمولة ثقيلة جداً.");\n}',
+          'let weight = 200;\nlet limit = 100;\n\nif (limit < weight) {\n  console.log("الحمولة ضمن الحد المسموح به.");\n} else {\n  console.log("الحمولة ثقيلة جداً.");\n}'
+        ],
+        ans: 2,
+        exp: 'الحد (100) ليس أكبر من الوزن (200)، فيتجه التنفيذ لـ } else { بالصياغة السليمة.'
+      },
+      {
+        id: 't2-18', test: 2, n: 18,
+        cat: 'اختبار 2 • سؤال 18',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'أنا أكبر سناً.\nنحن في نفس السنة.',
+        isCodeOpts: true,
+        opts: [
+          'let myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\n\nif (myBirthYear > kenBirthYear) {\n  console.log("أنا أكبر سناً.");\n}\nif (myBirthYear == mikaBirthYear) {\n  console.log("نحن في نفس السنة.");\n}',
+          'let myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\n\nif (myBirthYear > kenBirthYear) {\n  console.log("أنا أكبر سناً.");\n}\nif (myBirthYear = mikaBirthYear) {\n  console.log("نحن في نفس السنة.");\n}',
+          'let myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\n\nif (myBirthYear < kenBirthYear) {\n  console.log("أنا أكبر سناً.");\n}\nif (myBirthYear == mikaBirthYear) {\n  console.log("نحن في نفس السنة.");\n}',
+          'let myBirthYear = 2000;\nlet kenBirthYear = 2010;\nlet mikaBirthYear = 2000;\n\nif (myBirthYear < kenBirthYear) {\n  console.log("أنا أكبر سناً.");\n}\nif (myBirthYear = mikaBirthYear) {\n  console.log("نحن في نفس السنة.");\n}'
+        ],
+        ans: 2,
+        exp: 'سنة الميلاد الأصغر (2000 < 2010) تعني أكبر سناً، وتستخدم == للمساواة في السنة.'
+      },
+      {
+        id: 't2-19', test: 2, n: 19,
+        cat: 'اختبار 2 • سؤال 19',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'اكتمل الشراء.\n100',
+        isCodeOpts: true,
+        opts: [
+          'let bank = 200;\nlet cost = 1000;\n\nbank = bank - cost;\nif (bank < cost) {\n  console.log("ليس هناك ما يكفي من المال.");\n} else {\n  console.log("اكتمل الشراء.");\n}\nbank = bank + 900;\nconsole.log(bank);',
+          'let bank = 200;\nlet cost = 1000;\n\nbank = bank - cost;\nif (bank < cost) {\n  console.log("ليس هناك ما يكفي من المال.");\n} else {\n  console.log("اكتمل الشراء.");\n}\nbank = bank - 900;\nconsole.log(bank);',
+          'let bank = 200;\nlet cost = 1000;\n\nbank = bank + 900;\nif (bank < cost) {\n  console.log("ليس هناك ما يكفي من المال.");\n} else {\n  console.log("اكتمل الشراء.");\n}\nbank = bank - cost;\nconsole.log(bank);',
+          'let bank = 200;\nlet cost = 1000;\n\nbank = bank - 900;\nif (bank < cost) {\n  console.log("ليس هناك ما يكفي من المال.");\n} else {\n  console.log("اكتمل الشراء.");\n}\nbank = bank - cost;\nconsole.log(bank);'
+        ],
+        ans: 2,
+        exp: 'إضافة 900 إلى 200 تصبح 1100 (كافية للشراء)، وبعد خصم 1000 يتبقى 100.'
+      },
+      {
+        id: 't2-20', test: 2, n: 20,
+        cat: 'اختبار 2 • سؤال 20',
+        q: 'حدد البرنامج الذي يقوم بإخراج "صباح الخير."',
+        isCodeOpts: true,
+        opts: [
+          'let text = "صباح الخير.";\nconsole.log(text);',
+          'let text < "صباح الخير.";\nconsole.log(text);',
+          'console.log(text);\nlet text < "صباح الخير.";',
+          'console.log(text);\nlet text = "صباح الخير.";'
+        ],
+        ans: 0,
+        exp: 'يجب تعريف المتغير وإسناد قيمته بـ = أولاً ثم طباعته بـ console.log(text).'
+      },
+
+      // ==================== اختبار 3 (20 سؤال) ====================
+      {
+        id: 't3-1', test: 3, n: 1,
+        cat: 'اختبار 3 • سؤال 1',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'صباح الخير.\nمرحباً.\nمساء الخير.',
+        isCodeOpts: true,
+        opts: [
+          'let greeting = "مساء الخير.";\n\nconsole.log(greeting);\ngreeting = "مرحباً.";\nconsole.log(greeting);\ngreeting = "صباح الخير.";\nconsole.log(greeting);',
+          'let greeting = "صباح الخير.";\n\nconsole.log(greeting);\ngreeting = "مرحباً.";\nconsole.log(greeting);\ngreeting = "مساء الخير.";\nconsole.log(greeting);',
+          'let greeting = "صباح الخير.";\n\nconsole.log(greeting);\ngreeting "مرحباً.";\nconsole.log(greeting);\ngreeting "مساء الخير.";\nconsole.log(greeting);',
+          'let greeting = "مساء الخير.";\n\nconsole.log(greeting);\ngreeting "مرحباً.";\nconsole.log(greeting);\ngreeting "صباح الخير.";\nconsole.log(greeting);'
+        ],
+        ans: 1,
+        exp: 'تبدأ القيمة بـ "صباح الخير." ثم تُحدث بـ = إلى "مرحباً." ثم "مساء الخير." بالترتيب الصحيح.'
+      },
+      {
+        id: 't3-2', test: 3, n: 2,
+        cat: 'اختبار 3 • سؤال 2',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.\nمبلغ الدفع:\n2000',
+        isCodeOpts: true,
+        opts: [
+          'let price = 2500;\nlet discount = 500;\n\nif (price >= 2500) {\n  console.log("تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.");\n  price = price - discount;\n}\nconsole.log("مبلغ الدفع:");\nconsole.log(price);',
+          'let price = 2500;\nlet discount = 500;\n\nprice >= 2500 {\n  console.log("تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.");\n  price = price - discount;\n}\nconsole.log("مبلغ الدفع:");\nconsole.log(price);',
+          'let price = 2500;\nlet discount = 500;\n\nprice = price - discount;\nprice >= 2500 {\n  console.log("تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.");\n}\nconsole.log("مبلغ الدفع:");\nconsole.log(price);',
+          'let price = 2500;\nlet discount = 500;\n\nprice = price - discount;\nif (price >= 2500) {\n  console.log("تحصل على خصم 500 ين لأن إجمالي مشترياتك يتجاوز 2500 ين.");\n}\nconsole.log("مبلغ الدفع:");\nconsole.log(price);'
+        ],
+        ans: 0,
+        exp: 'نختبر شرط if (price >= 2500) أولاً ثم نطبع رسالة الخصم ونخصم 500 لتصبح النتيجة النهائية 2000.'
+      },
+      {
+        id: 't3-3', test: 3, n: 3,
+        cat: 'اختبار 3 • سؤال 3',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'سعيد بلقائك، أنا كين.\nأتطلع إلى العمل معك.',
+        isCodeOpts: true,
+        opts: [
+          '"سعيد بلقائك، أنا كين.";\n"أتطلع إلى العمل معك.";',
+          'console.log;("سعيد بلقائك، أنا كين.")\nconsole.log;("أتطلع إلى العمل معك.")',
+          'console.log("سعيد بلقائك، أنا كين.");\nconsole.log("أتطلع إلى العمل معك.");'
+        ],
+        ans: 2,
+        exp: 'يجب كتابة console.log() متبوعة بأقواس النص و; في نهاية السطر بدون فاصلة منقوطة بعد log مباشرة.'
+      },
+      {
+        id: 't3-4', test: 3, n: 4,
+        cat: 'اختبار 3 • سؤال 4',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'console.log("دعنا نحسب.");\nconsole.log(10 * 5);',
+        isCodeOpts: false,
+        opts: ['دعنا نحسب.\n2', 'دعنا نحسب.\n50', 'دعنا نحسب.\n5', 'دعنا نحسب.\n15'],
+        ans: 1,
+        exp: 'يُطبع النص "دعنا نحسب." أولاً ثم ناتج ضرب 10 * 5 وهو 50.'
+      },
+      {
+        id: 't3-5', test: 3, n: 5,
+        cat: 'اختبار 3 • سؤال 5',
+        q: 'حدد البرنامج الذي يقوم بإخراج "سبتمبر"',
+        isCodeOpts: true,
+        opts: [
+          'let month = "سبتمبر";\n\nconsole.log(month);',
+          'let month "سبتمبر";\n\nconsole.log(month);',
+          'let month > "سبتمبر" ;\nconsole.log(month) ;'
+        ],
+        ans: 0,
+        exp: 'لإسناد قيمة نصية لمتغير نستخدم علامة =: let month = "سبتمبر";.'
+      },
+      {
+        id: 't3-6', test: 3, n: 6,
+        cat: 'اختبار 3 • سؤال 6',
+        q: 'حدد البرنامج الذي يقوم بإخراج "لا يزال حر الصيف مستمراً وشديداً."',
+        isCodeOpts: true,
+        opts: [
+          'let month = "سبتمبر";\n\nif {\n  console.log("لا يزال حر الصيف مستمراً وشديداً.");\n}',
+          'let month > "سبتمبر";\nif {\n  console.log("لا يزال حر الصيف مستمراً وشديداً.");\n}',
+          'let month = "سبتمبر";\n\nif (month == "سبتمبر") {\n  console.log("لا يزال حر الصيف مستمراً وشديداً.");\n}',
+          'let month > "سبتمبر";\n\nif (month == "سبتمبر") {\n  console.log("لا يزال حر الصيف مستمراً وشديداً.");\n}'
+        ],
+        ans: 2,
+        exp: 'يُعرّف المتغير بـ = ويكتب الشرط داخل قوسي if (month == "سبتمبر").'
+      },
+      {
+        id: 't3-7', test: 3, n: 7,
+        cat: 'اختبار 3 • سؤال 7',
+        q: 'حدد البرنامج الذي يقوم بإخراج "عشاء الليلة هو طعامي المفضل."',
+        isCodeOpts: true,
+        opts: [
+          'let favouriteFood = "أرز أومليت";\nlet todayDinner = "أرز أومليت";\n\nif (favouriteFood - todayDinner) {\n  console.log("عشاء الليلة هو طعامي المفضل.");\n}',
+          'let favouriteFood = "أرز أومليت";\nlet todayDinner = "أرز أومليت";\n\nif (favouriteFood == todayDinner) {\n  console.log("عشاء الليلة هو طعامي المفضل.");\n}',
+          'let favouriteFood = "أرز أومليت";\nlet todayDinner = "أرز أومليت";\n\nif (favouriteFood < todayDinner) {\n  console.log("عشاء الليلة هو طعامي المفضل.");\n}'
+        ],
+        ans: 1,
+        exp: 'المقارنة بين تساوي نصين تستخدم ==.'
+      },
+      {
+        id: 't3-8', test: 3, n: 8,
+        cat: 'اختبار 3 • سؤال 8',
+        q: 'حدد البرنامج الذي يقوم بإخراج "وصلت إلى المدرسة."',
+        isCodeOpts: true,
+        opts: [
+          'let destination = "مدرسة";\n\nif (destination == "موقف الحافلات.") {\n  console.log("وصلت إلى موقف الحافلات.");\n} else if (destination == "مدرسة") {\n  console.log("وصلت إلى المدرسة.");\n} else {\n  console.log("لا أعرف الوجهة.");\n}',
+          'let destination = "مدرسة";\n\nif (destination == "موقف الحافلات.") {\n  console.log("وصلت إلى موقف الحافلات.");\n} else (destination == "مدرسة") {\n  console.log("وصلت إلى المدرسة.");\n} else {\n  console.log("لا أعرف الوجهة.");\n}',
+          'let destination = "مدرسة";\n\nif (destination = "موقف الحافلات.") {\n  console.log("وصلت إلى موقف الحافلات.");\n} else if (destination = "مدرسة") {\n  console.log("وصلت إلى المدرسة.");\n} else {\n  console.log("لا أعرف الوجهة.");\n}',
+          'let destination = "مدرسة";\n\nif (destination = "موقف الحافلات.") {\n  console.log("وصلت إلى موقف الحافلات.");\n} else (destination = "مدرسة") {\n  console.log("وصلت إلى المدرسة.");\n} else {\n  console.log("لا أعرف الوجهة.");\n}'
+        ],
+        ans: 0,
+        exp: 'الشرط الإضافي الصحيح هو else if والمقارنة بالتساوي تستخدم ==.'
+      },
+      {
+        id: 't3-9', test: 3, n: 9,
+        cat: 'اختبار 3 • سؤال 9',
+        q: 'حدد البرنامج الذي يقوم بإخراج "سأتناول وجبة خفيفة."',
+        isCodeOpts: true,
+        opts: [
+          'let action = "يدرس";\nlet timeZone = 16;\n\nif (timeZone < 15) {\n  action = "سأتناول وجبة خفيفة.";\n}\nconsole.log(action);',
+          'let action = "يدرس";\nlet timeZone = 16;\n\nif (timeZone > 15) {\n  action("سأتناول وجبة خفيفة.");\n}\nconsole.log(action);',
+          'let action = "يدرس";\nlet timeZone = 16;\n\nif (timeZone > 15) {\n  action = "سأتناول وجبة خفيفة.";\n}\nconsole.log(action);',
+          'let action = "يدرس";\nlet timeZone = 16;\n\nif (timeZone < 15) {\n  action("سأتناول وجبة خفيفة.");\n}\nconsole.log(action);'
+        ],
+        ans: 2,
+        exp: 'بما أن timeZone = 16 أكبر من 15، يتحقق (timeZone > 15) فتُسند القيمة الجديدة إلى action بـ = وتُطبع.'
+      },
+      {
+        id: 't3-10', test: 3, n: 10,
+        cat: 'اختبار 3 • سؤال 10',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'num هو رقم لا يساوي 7 أو 9\nnum هو عدد أكبر من 10',
+        isCodeOpts: true,
+        opts: [
+          'let num = 15;\n\nif (num == 7) {\n  console.log("num يساوي 7");\n} else (num == 9) {\n  console.log("num يساوي 9");\n} else {\n  console.log("num هو رقم لا يساوي 7 أو 9");\n}\nif (num > 10) {\n  console.log("num هو عدد أكبر من 10");\n}',
+          'let num = 15;\n\nif (num == 7) {\n  console.log("num يساوي 7");\n} else if (num == 9) {\n  console.log("num يساوي 9");\n} else {\n  console.log("num هو رقم لا يساوي 7 أو 9");\n}\nif (num > 10) {\n  console.log("num هو عدد أكبر من 10");\n}',
+          'let num = 15;\n\nif (num == 7) {\n  console.log("num يساوي 7");\n} else (num == 9) {\n  console.log("num يساوي 9");\n} else {\n  console.log("num هو رقم لا يساوي 7 أو 9");\n}\nif (num < 10) {\n  console.log("num هو عدد أكبر من 10");\n}',
+          'let num = 15;\n\nif (num == 7) {\n  console.log("num يساوي 7");\n} else if (num == 9) {\n  console.log("num يساوي 9");\n} else {\n  console.log("num هو رقم لا يساوي 7 أو 9");\n}\nif (num < 10) {\n  console.log("num هو عدد أكبر من 10");\n}'
+        ],
+        ans: 1,
+        exp: 'الشرط الثاني يجب أن يُكتب else if (num == 9) ثم يتحقق if (num > 10) لأن 15 أكبر من 10.'
+      },
+      {
+        id: 't3-11', test: 3, n: 11,
+        cat: 'اختبار 3 • سؤال 11',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'هيا نأكل.\nشكراً على الوجبة.',
+        isCodeOpts: true,
+        opts: [
+          'let greeting = "هيا نأكل.";\n\nconsole.log(greeting);\ngreeting("شكراً على الوجبة.");\nconsole.log(greeting);',
+          'let greeting = "هيا نأكل.";\n\ngreeting("شكراً على الوجبة.");\nconsole.log(greeting);\nconsole.log(greeting);',
+          'let greeting = "هيا نأكل.";\n\ngreeting = "شكراً على الوجبة.";\nconsole.log(greeting);\nconsole.log(greeting);',
+          'let greeting = "هيا نأكل.";\n\nconsole.log(greeting);\ngreeting = "شكراً على الوجبة.";\nconsole.log(greeting);'
+        ],
+        ans: 3,
+        exp: 'يُطبع greeting أولاً ("هيا نأكل.") ثم يُحدث بـ = إلى "شكراً على الوجبة." ويُطبع مرة أخرى.'
+      },
+      {
+        id: 't3-12', test: 3, n: 12,
+        cat: 'اختبار 3 • سؤال 12',
+        q: 'حدد البرنامج الذي يقوم بإخراج "وزني أقل من 60 كجم."',
+        isCodeOpts: true,
+        opts: [
+          'if (weight >= 60) {\n  console.log("وزني 60 كجم أو أكثر.");\n} else {\n  console.log("وزني أقل من 60 كجم.");\n}\nlet weight = 40;',
+          'let weight = 40;\n\nif (weight >= 60) {\n  console.log("وزني 60 كجم أو أكثر.");\n} else {\n  console.log("وزني أقل من 60 كجم.");\n}',
+          'let weight = 40;\n\nif (weight >= 60) {\n  console.log("وزني 60 كجم أو أكثر.");\n} if {\n  console.log("وزني أقل من 60 كجم.");\n}',
+          'if (weight >= 60) {\n  console.log("وزني 60 كجم أو أكثر.");\n} if {\n  console.log("وزني أقل من 60 كجم.");\n}\nlet weight = 40;'
+        ],
+        ans: 1,
+        exp: 'يجب تعريف المتغير weight = 40 قبل فحصه بجملة if / else.'
+      },
+      {
+        id: 't3-13', test: 3, n: 13,
+        cat: 'اختبار 3 • سؤال 13',
+        q: 'حدد البرنامج الذي يقوم بإخراج "كرة القدم."',
+        isCodeOpts: true,
+        opts: [
+          'let sport "كرة القدم.";\n\nsport;',
+          'let sport = "كرة القدم.";\n\nconsole.log(sport);',
+          'let sport "كرة القدم.";\n\nconsole.log(sport);',
+          'let sport = "كرة القدم.";\n\nsport;'
+        ],
+        ans: 1,
+        exp: 'التعريف الصحيح يستخدم =، والطباعة تتطلب console.log(sport).'
+      },
+      {
+        id: 't3-14', test: 3, n: 14,
+        cat: 'اختبار 3 • سؤال 14',
+        q: 'حدد البرنامج الذي يقوم بإخراج "البطارية منخفضة."',
+        isCodeOpts: true,
+        opts: [
+          'let batteryResidual = 20;\n\nif (batteryResidual < 10) {\n  console.log("يوصى بالشحن.");\n} else (batteryResidual < 30) {\n  console.log("البطارية منخفضة.");\n} else {\n  console.log("مستوى البطارية جيد.");\n}',
+          'let batteryResidual = 20;\n\nif (batteryResidual < 10) {\n  console.log("يوصى بالشحن.");\n} else if (batteryResidual < 30) {\n  console.log("البطارية منخفضة.");\n} else {\n  console.log("مستوى البطارية جيد.");\n}'
+        ],
+        ans: 1,
+        exp: 'لإضافة شرط جديد بعد if نستخدم else if وليس else وحدها.'
+      },
+      {
+        id: 't3-15', test: 3, n: 15,
+        cat: 'اختبار 3 • سؤال 15',
+        q: 'حدد البرنامج الذي يقوم بإخراج "أنت على الخطة العادية."',
+        isCodeOpts: true,
+        opts: [
+          'let plan = "B";\n\nif (plan == "A") {\n  console.log("أنت على الخطة الممتازة.");\n} else if (plan = "B") {\n  console.log("أنت على الخطة العادية.");\n} else {\n  console.log("أنت على الخطة الخفيفة.");\n}',
+          'let plan = "B";\n\nif (plan == "A") {\n  console.log("أنت على الخطة الممتازة.");\n} (plan = "B") {\n  console.log("أنت على الخطة العادية.");\n} else {\n  console.log("أنت على الخطة الخفيفة.");\n}',
+          'let plan = "B";\n\nif (plan == "A") {\n  console.log("أنت على الخطة الممتازة.");\n} (plan == "B") {\n  console.log("أنت على الخطة العادية.");\n} else {\n  console.log("أنت على الخطة الخفيفة.");\n}',
+          'let plan = "B";\n\nif (plan == "A") {\n  console.log("أنت على الخطة الممتازة.");\n} else if (plan == "B") {\n  console.log("أنت على الخطة العادية.");\n} else {\n  console.log("أنت على الخطة الخفيفة.");\n}'
+        ],
+        ans: 3,
+        exp: 'الاختيار 4 يجمع بين الصيغة الصحيحة else if ومقارنة التساوي ==.'
+      },
+      {
+        id: 't3-16', test: 3, n: 16,
+        cat: 'اختبار 3 • سؤال 16',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'الفريق الأبيض.\nالمجموعة B.',
+        isCodeOpts: true,
+        opts: [
+          'let group = "أبيض";\nlet num = 15;\n\nif (group == "أبيض") {\n  console.log("الفريق الأبيض.");\n} else {\n  console.log("الفريق الأحمر.");\n}\nif (num < 10) {\n  console.log("المجموعة A.");\n} else (num < 20) {\n  console.log("المجموعة B.");\n} else {\n  console.log("المجموعة C.");\n}',
+          'let group = "أبيض";\nlet num = 15;\n\nif (group == "أبيض") {\n  console.log("الفريق الأبيض.");\n}\nconsole.log("الفريق الأحمر.");\nif (num < 10) {\n  console.log("المجموعة A.");\n} else (num < 20) {\n  console.log("المجموعة B.");\n} else {\n  console.log("المجموعة C.");\n}',
+          'let group = "أبيض";\nlet num = 15;\n\nif (group == "أبيض") {\n  console.log("الفريق الأبيض.");\n} else {\n  console.log("الفريق الأحمر.");\n}\nif (num < 10) {\n  console.log("المجموعة A.");\n} else if (num < 20) {\n  console.log("المجموعة B.");\n} else {\n  console.log("المجموعة C.");\n}',
+          'let group = "أبيض";\nlet num = 15;\n\nif (group == "أبيض") {\n  console.log("الفريق الأبيض.");\n}\nconsole.log("الفريق الأحمر.");\nif (num < 10) {\n  console.log("المجموعة A.");\n} else if (num < 20) {\n  console.log("المجموعة B.");\n} else {\n  console.log("المجموعة C.");\n}'
+        ],
+        ans: 2,
+        exp: 'يتحقق الاختيار 3 من وجود else للشرط الأول ومن صياغة else if الصحيحة للشرط الثاني.'
+      },
+      {
+        id: 't3-17', test: 3, n: 17,
+        cat: 'اختبار 3 • سؤال 17',
+        q: 'حدد البرنامج الذي يقوم بإخراج "فتح القفل."',
+        isCodeOpts: true,
+        opts: [
+          'let password = "123456";\n\nif (password "123456") {\n  console.log("فتح القفل.");\n} if {\n  console.log("كلمة مرور غير صحيحة.");\n}',
+          'let password = "123456";\n\nif (password "123456") {\n  console.log("فتح القفل.");\n} else {\n  console.log("كلمة مرور غير صحيحة.");\n}',
+          'let password = "123456";\n\nif (password == "123456") {\n  console.log("فتح القفل.");\n} else {\n  console.log("كلمة مرور غير صحيحة.");\n}',
+          'let password = "123456";\n\nif (password == "123456") {\n  console.log("فتح القفل.");\n} if {\n  console.log("كلمة مرور غير صحيحة.");\n}'
+        ],
+        ans: 2,
+        exp: 'تستخدم علامة == للمقارنة في الشرط وتُغلق جملة if بفرع } else {.'
+      },
+      {
+        id: 't3-18', test: 3, n: 18,
+        cat: 'اختبار 3 • سؤال 18',
+        q: 'حدد البرنامج الذي يقوم بإخراج "كانت درجة اختباري أقل من متوسط الصف."',
+        isCodeOpts: true,
+        opts: [
+          'let myTestScore = 70;\nlet classAverage = 80;\n\nif (myTestScore > classAverage) {\n  console.log("كانت درجة اختباري أقل من متوسط الصف.");\n} else {\n  console.log("كانت درجة اختباري أعلى من متوسط الصف.");\n}',
+          'let myTestScore = 70;\nlet classAverage = 80;\n\nif (myTestScore < classAverage) {\n  console.log("كانت درجة اختباري أقل من متوسط الصف.");\n} else {\n  console.log("كانت درجة اختباري أعلى من متوسط الصف.");\n}',
+          'let myTestScore = 70;\nlet classAverage = 80;\n\nelse (myTestScore > classAverage) {\n  console.log("كانت درجة اختباري أقل من متوسط الصف.");\n} else {\n  console.log("كانت درجة اختباري أعلى من متوسط الصف.");\n}',
+          'let myTestScore = 70;\nlet classAverage = 80;\n\nelse (myTestScore < classAverage) {\n  console.log("كانت درجة اختباري أقل من متوسط الصف.");\n} else {\n  console.log("كانت درجة اختباري أعلى من متوسط الصف.");\n}'
+        ],
+        ans: 1,
+        exp: 'بما أن 70 أقل من 80، فإن الشرط (myTestScore < classAverage) هو الصحيح.'
+      },
+      {
+        id: 't3-19', test: 3, n: 19,
+        cat: 'اختبار 3 • سؤال 19',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'سأقوم بالشراء.\nهذا هو مقدار المال الذي لديك.\n2000',
+        isCodeOpts: true,
+        opts: [
+          'let price = 3000;\nlet wallet = 5000;\n\nif (price < wallet) {\n  console.log("سأقوم بالشراء.");\n  wallet = wallet - price;\n}\nif (wallet == 0) {\n  console.log("ليس لديك ما يكفي من المال.");\n} else {\n  console.log("هذا هو مقدار المال الذي لديك.");\n  console.log(wallet);\n}',
+          'let price = 3000;\nlet wallet = 5000;\n\nif (price > wallet) {\n  console.log("سأقوم بالشراء.");\n  wallet = wallet - price;\n}\nif (wallet = 0) {\n  console.log("ليس لديك ما يكفي من المال.");\n} else {\n  console.log("هذا هو مقدار المال الذي لديك.");\n  console.log(wallet);\n}',
+          'let price = 3000;\nlet wallet = 5000;\n\nif (price > wallet) {\n  console.log("سأقوم بالشراء.");\n  wallet = wallet - price;\n}\nif (wallet == 0) {\n  console.log("ليس لديك ما يكفي من المال.");\n} else {\n  console.log("هذا هو مقدار المال الذي لديك.");\n  console.log(wallet);\n}',
+          'let price = 3000;\nlet wallet = 5000;\n\nif (price < wallet) {\n  console.log("سأقوم بالشراء.");\n  wallet = wallet - price;\n}\nif (wallet = 0) {\n  console.log("ليس لديك ما يكفي من المال.");\n} else {\n  console.log("هذا هو مقدار المال الذي لديك.");\n  console.log(wallet);\n}'
+        ],
+        ans: 0,
+        exp: 'يتحقق (price < wallet) فيخصم 3000 من 5000 ويتبقى 2000، ثم نختبر (wallet == 0) باستخدام == وليس =.'
+      },
+      {
+        id: 't3-20', test: 3, n: 20,
+        cat: 'اختبار 3 • سؤال 20',
+        q: 'حدد البرنامج الذي يقوم بإخراج "إنه يوم حار."',
+        isCodeOpts: true,
+        opts: [
+          '("إنه يوم حار.");',
+          'console.log("إنه يوم حار.");'
+        ],
+        ans: 1,
+        exp: 'لإخراج أي نص نستخدم أمر console.log().'
+      },
+
+      // ==================== اختبار 4 (20 سؤال) ====================
+      {
+        id: 't4-1', test: 4, n: 1,
+        cat: 'اختبار 4 • سؤال 1',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'let num1 = 100;\nlet num2 = 50;\n\nconsole.log(num1 - num2);',
+        isCodeOpts: false,
+        opts: ['150', '50', '5000', '2'],
+        ans: 1,
+        exp: 'ناتج طرح 100 - 50 هو 50.'
+      },
+      {
+        id: 't4-2', test: 4, n: 2,
+        cat: 'اختبار 4 • سؤال 2',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'سأبدأ الدراسة الذاتية.\nهذه هي المدة التي درستها.\n3',
+        isCodeOpts: true,
+        opts: [
+          'let studyHour = 0;\n\nconsole.log("سأبدأ الدراسة الذاتية.");\nstudyHour - studyHour + 3;\nconsole.log("هذه هي المدة التي درستها.");\nconsole.log(studyHour);',
+          'let studyHour = 0;\n\nconsole.log("سأبدأ الدراسة الذاتية.");\nstudyHour = studyHour + 3;\nconsole.log("هذه هي المدة التي درستها.");\nconsole.log(studyHour);'
+        ],
+        ans: 1,
+        exp: 'لتحديث قيمة المتغير نستخدم علامة = وليس علامة الطرح -.'
+      },
+      {
+        id: 't4-3', test: 4, n: 3,
+        cat: 'اختبار 4 • سؤال 3',
+        q: 'حدد البرنامج الذي يقوم بإخراج "أنا متاح."',
+        isCodeOpts: true,
+        opts: [
+          'let schedule - "o";\n\nif (schedule == "o") {\n  console.log("أنا متاح.");\n} else if (schedule == "△") {\n  console.log("لست متأكداً من جدولي بعد.");\n} else if (schedule == "x") {\n  console.log("أنا غير متاح.");\n}',
+          'let schedule - "o";\n\nelse (schedule == "o") {\n  console.log("أنا متاح.");\n} else if (schedule == "△") {\n  console.log("لست متأكداً من جدولي بعد.");\n} else if (schedule == "x") {\n  console.log("أنا غير متاح.");\n}',
+          'let schedule = "o";\n\nelse (schedule == "o") {\n  console.log("أنا متاح.");\n} else if (schedule == "△") {\n  console.log("لست متأكداً من جدولي بعد.");\n} else if (schedule == "x") {\n  console.log("أنا غير متاح.");\n}',
+          'let schedule = "o";\n\nif (schedule == "o") {\n  console.log("أنا متاح.");\n} else if (schedule == "△") {\n  console.log("لست متأكداً من جدولي بعد.");\n} else if (schedule == "x") {\n  console.log("أنا غير متاح.");\n}'
+        ],
+        ans: 3,
+        exp: 'يُعرّف المتغير بـ = وتبدأ الجملة الشرطية بكلمة if.'
+      },
+      {
+        id: 't4-4', test: 4, n: 4,
+        cat: 'اختبار 4 • سؤال 4',
+        q: 'حدد البرنامج الذي يقوم بإخراج "لا داعي للقلق بشأن المطر."',
+        isCodeOpts: true,
+        opts: [
+          'let precipitationProbability = 0;\n\nif (precipitationProbability > 60) {\n  console.log("الرجاء أخذ مظلة معك.");\n} else (precipitationProbability > 30) {\n  console.log("من الجيد إحضار مظلة قابلة للطي.");\n} else {\n  console.log("لا داعي للقلق بشأن المطر.");\n}',
+          'let precipitationProbability = 0;\n\nif (precipitationProbability > 60) {\n  console.log("الرجاء أخذ مظلة معك.");\n} if else (precipitationProbability > 30) {\n  console.log("من الجيد إحضار مظلة قابلة للطي.");\n} else {\n  console.log("لا داعي للقلق بشأن المطر.");\n}',
+          'let precipitationProbability = 0;\n\nif (precipitationProbability > 60) {\n  console.log("الرجاء أخذ مظلة معك.");\n} else if (precipitationProbability > 30) {\n  console.log("من الجيد إحضار مظلة قابلة للطي.");\n} else {\n  console.log("لا داعي للقلق بشأن المطر.");\n}'
+        ],
+        ans: 2,
+        exp: 'الصيغة الصحيحة للشرط الإضافي هي else if وليس else وحدها أو if else.'
+      },
+      {
+        id: 't4-5', test: 4, n: 5,
+        cat: 'اختبار 4 • سؤال 5',
+        q: 'حدد البرنامج الذي يقوم بإخراج "خارج ساعات العمل."',
+        isCodeOpts: true,
+        opts: [
+          'let time = 10;\n\ntime = 23;\nif (time < 9) {\n  console.log("خارج ساعات العمل.");\n} else if (time > 21) {\n  console.log("خارج ساعات العمل.");\n} else {\n  console.log("خلال ساعات العمل");\n}',
+          'let time = 10;\n\ntime = 23;\nif (time < 9) {\n  console.log("خارج ساعات العمل.");\n} else (time > 21) {\n  console.log("خارج ساعات العمل.");\n} else {\n  console.log("خلال ساعات العمل");\n}',
+          'let time = 10;\n\ntime <= 23;\nif (time < 9) {\n  console.log("خارج ساعات العمل.");\n} else if (time > 21) {\n  console.log("خارج ساعات العمل.");\n} else {\n  console.log("خلال ساعات العمل");\n}',
+          'let time = 10;\n\ntime <= 23;\nif (time < 9) {\n  console.log("خارج ساعات العمل.");\n} else (time > 21) {\n  console.log("خارج ساعات العمل.");\n} else {\n  console.log("خلال ساعات العمل");\n}'
+        ],
+        ans: 0,
+        exp: 'نسند 23 بـ time = 23، وبما أن 23 > 21 يتحقق فرع else if.'
+      },
+      {
+        id: 't4-6', test: 4, n: 6,
+        cat: 'اختبار 4 • سؤال 6',
+        q: 'حدد البرنامج الذي يقوم بإخراج "أنا بالخارج."',
+        isCodeOpts: true,
+        opts: [
+          'let myLocation = "مدرسة";\n\nif (myLocation == "منزل") {\n  console.log("أنا في المنزل.");\n} if {\n  console.log("أنا بالخارج.");\n}',
+          'let myLocation = "مدرسة";\n\nif (myLocation < "منزل") {\n  console.log("أنا في المنزل.");\n} if {\n  console.log("أنا بالخارج.");\n}',
+          'let myLocation = "مدرسة";\n\nif (myLocation < "منزل") {\n  console.log("أنا في المنزل.");\n} else {\n  console.log("أنا بالخارج.");\n}',
+          'let myLocation = "مدرسة";\n\nif (myLocation == "منزل") {\n  console.log("أنا في المنزل.");\n} else {\n  console.log("أنا بالخارج.");\n}'
+        ],
+        ans: 3,
+        exp: 'نستخدم == للمساواة و} else { عند عدم تحقق الشرط.'
+      },
+      {
+        id: 't4-7', test: 4, n: 7,
+        cat: 'اختبار 4 • سؤال 7',
+        q: 'حدد البرنامج الذي يقوم بإخراج "نسبة النجاح في هذا الاختبار أعلى من 50%."',
+        isCodeOpts: true,
+        opts: [
+          'let passedNum = 40;\nlet failedNum = 3;\n\nif (passedNum == failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار هي 50% بالضبط.");\n} else (passedNum > failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار أقل من 50%.");\n} else {\n  console.log("نسبة النجاح في هذا الاختبار أعلى من 50%.");\n}',
+          'let passedNum = 40;\nlet failedNum = 3;\n\nif (passedNum == failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار هي 50% بالضبط.");\n} else if (passedNum > failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار أقل من 50%.");\n} else {\n  console.log("نسبة النجاح في هذا الاختبار أعلى من 50%.");\n}',
+          'let passedNum = 40;\nlet failedNum = 3;\n\nif (passedNum == failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار هي 50% بالضبط.");\n} else if (passedNum < failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار أقل من 50%.");\n} else {\n  console.log("نسبة النجاح في هذا الاختبار أعلى من 50%.");\n}',
+          'let passedNum = 40;\nlet failedNum = 3;\n\nif (passedNum == failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار هي 50% بالضبط.");\n} else (passedNum < failedNum) {\n  console.log("نسبة النجاح في هذا الاختبار أقل من 50%.");\n} else {\n  console.log("نسبة النجاح في هذا الاختبار أعلى من 50%.");\n}'
+        ],
+        ans: 2,
+        exp: 'عندما يكون passedNum < failedNum تكون النسبة أقل من 50%، وبخلاف ذلك (40 > 3) يتجه لـ else ويطبع أعلى من 50%.'
+      },
+      {
+        id: 't4-8', test: 4, n: 8,
+        cat: 'اختبار 4 • سؤال 8',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'مطر\nغائم',
+        isCodeOpts: true,
+        opts: [
+          'let weather = "مطر";\n\nconsole.log(weather);\nweather = "غائم";\nconsole.log(weather);',
+          'let weather = "مطر";\n\nweather = "غائم";\nconsole.log(weather);\nconsole.log(weather);',
+          'let weather = "مطر";\n\nconsole.log(weather);\nconsole.log(weather);\nweather = "غائم";'
+        ],
+        ans: 0,
+        exp: 'نطبع "مطر" أولاً، ثم نغير قيمة المتغير إلى "غائم" ونطبعه.'
+      },
+      {
+        id: 't4-9', test: 4, n: 9,
+        cat: 'اختبار 4 • سؤال 9',
+        q: 'حدد البرنامج الذي يقوم بإخراج "مفتوح"',
+        isCodeOpts: true,
+        opts: [
+          'let time = 6;\n\ntime = time + 5;\nif (time < 7) {\n  console.log("تحضير");\n} else if (time > 20) {\n  console.log("تحضير");\n} else if {\n  console.log("مفتوح");\n}',
+          'let time = 6;\n\nif (time < 7) {\n  console.log("تحضير");\n} else if (time > 20) {\n  console.log("تحضير");\n} else if {\n  console.log("مفتوح");\n}\ntime = time + 5;',
+          'let time = 6;\n\nif (time < 7) {\n  console.log("تحضير");\n} else if (time > 20) {\n  console.log("تحضير");\n} else {\n  console.log("مفتوح");\n}\ntime = time + 5;',
+          'let time = 6;\n\ntime = time + 5;\nif (time < 7) {\n  console.log("تحضير");\n} else if (time > 20) {\n  console.log("تحضير");\n} else {\n  console.log("مفتوح");\n}'
+        ],
+        ans: 3,
+        exp: 'نزيد time بمقدار 5 أولاً لتصبح 11 ثم يتحقق else الأخير ويطبع "مفتوح".'
+      },
+      {
+        id: 't4-10', test: 4, n: 10,
+        cat: 'اختبار 4 • سؤال 10',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'صباح الخير.',
+        isCodeOpts: true,
+        opts: [
+          'console.log("صباح الخير.");',
+          'صباح الخير..log();',
+          'صباح الخير.;'
+        ],
+        ans: 0,
+        exp: 'الطباعة في وحدة التحكم تكون عبر console.log("صباح الخير.");.'
+      },
+      {
+        id: 't4-11', test: 4, n: 11,
+        cat: 'اختبار 4 • سؤال 11',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'let num1 = 10;\nlet num2 = 2;\n\nconsole.log(num1 * num2);\nconsole.log(num1 + num2);',
+        isCodeOpts: false,
+        opts: ['5\n12', '20\n8', '5\n8', '20\n12'],
+        ans: 3,
+        exp: 'ضرب 10 * 2 يساوي 20، وجمع 10 + 2 يساوي 12.'
+      },
+      {
+        id: 't4-12', test: 4, n: 12,
+        cat: 'اختبار 4 • سؤال 12',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'قطة',
+        isCodeOpts: true,
+        opts: [
+          'let animal "قطة";\n\nconsole.log(animal);',
+          'let animal / "قطة";\n\nconsole.log(animal);',
+          'let animal = "قطة";\n\nconsole.log(animal);',
+          'let animal + "قطة";\n\nconsole.log(animal);'
+        ],
+        ans: 2,
+        exp: 'تُستخدم علامة = لإسناد قيمة للمتغير عند إعلانه.'
+      },
+      {
+        id: 't4-13', test: 4, n: 13,
+        cat: 'اختبار 4 • سؤال 13',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'بدء الإجابة.\nنهاية الإجابة.',
+        isCodeOpts: true,
+        opts: [
+          'let message = "بدء الإجابة.";\n\nconsole.log(message);\nmessage < "نهاية الإجابة.";\nconsole.log(message);',
+          'let message = "بدء الإجابة.";\n\nconsole.log(message);\nmessage = "نهاية الإجابة.";\nconsole.log(message);',
+          'let message = "بدء الإجابة.";\n\nconsole.log(message);\nmessage("نهاية الإجابة.");\nconsole.log(message);'
+        ],
+        ans: 1,
+        exp: 'إعادة إسناد قيمة جديدة للمتغير message تتم باستخدام علامة =.'
+      },
+      {
+        id: 't4-14', test: 4, n: 14,
+        cat: 'اختبار 4 • سؤال 14',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'كمية غير كافية.',
+        isCodeOpts: true,
+        opts: [
+          'let requiredAmount = 300;\nlet milkAmount = 200;\n\nelse (requiredAmount > milkAmount) {\n  console.log("كمية غير كافية.");\n}',
+          'let requiredAmount = 300;\nlet milkAmount = 200;\n\nelse if (requiredAmount > milkAmount) {\n  console.log("كمية غير كافية.");\n}',
+          'let requiredAmount = 300;\nlet milkAmount = 200;\n\nif (requiredAmount > milkAmount) {\n  console.log("كمية غير كافية.");\n}'
+        ],
+        ans: 2,
+        exp: 'أي جملة شرطية جديدة يجب أن تبدأ بكلمة if وليس else.'
+      },
+      {
+        id: 't4-15', test: 4, n: 15,
+        cat: 'اختبار 4 • سؤال 15',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'لا يمكن الإجابة أثناء المكالمة.',
+        isCodeOpts: true,
+        opts: [
+          'let state = "أجري مكالمة حالياً.";\n\nif (state == "متاح") {\n  console.log("بدء المكالمة.");\n} else (state == "أجري مكالمة حالياً.") {\n  console.log("لا يمكن الإجابة أثناء المكالمة.");\n}',
+          'let state = "أجري مكالمة حالياً.";\n\nif (state == "متاح") {\n  console.log("بدء المكالمة.");\n} else {\n  console.log("لا يمكن الإجابة أثناء المكالمة.");\n}',
+          'let state = "أجري مكالمة حالياً.";\n\nif (state == "متاح") {\n  console.log("بدء المكالمة.");\n} if {\n  console.log("لا يمكن الإجابة أثناء المكالمة.");\n}'
+        ],
+        ans: 1,
+        exp: 'فرع البديل يُكتب } else { بدون شرط بعده.'
+      },
+      {
+        id: 't4-16', test: 4, n: 16,
+        cat: 'اختبار 4 • سؤال 16',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'تشغيل المدفأة.',
+        isCodeOpts: true,
+        opts: [
+          'let roomTemperature = 5;\n\nif (roomTemperature > 30) {\n  console.log("تشغيل مكيف الهواء.");\n} else (roomTemperature < 10) {\n  console.log("تشغيل المدفأة.");\n} else {\n  console.log("درجة الحرارة معتدلة.");\n}',
+          'let roomTemperature = 5;\n\nif (roomTemperature > 30) {\n  console.log("تشغيل مكيف الهواء.");\n} else if (roomTemperature < 10) {\n  console.log("تشغيل المدفأة.");\n} else {\n  console.log("درجة الحرارة معتدلة.");\n}'
+        ],
+        ans: 1,
+        exp: 'عند إضافة شرط بديل نستخدم else if (roomTemperature < 10).'
+      },
+      {
+        id: 't4-17', test: 4, n: 17,
+        cat: 'اختبار 4 • سؤال 17',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج إذا لم يتم إخراج أي شيء، فإن النتيجة هي "لا يوجد إخراج"',
+        code: 'let participantNum = 20;\nlet totalPeople = 20;\n\nif (participantNum == totalPeople) {\n  console.log("تم تأكيد الجميع.");\n}',
+        isCodeOpts: false,
+        opts: ['لا يوجد إخراج', 'تم تأكيد الجميع.'],
+        ans: 1,
+        exp: 'القيمتان متساويتان (20 == 20)، لذا يتحقق الشرط ويُطبع "تم تأكيد الجميع.".'
+      },
+      {
+        id: 't4-18', test: 4, n: 18,
+        cat: 'اختبار 4 • سؤال 18',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'مشحون بالكامل.',
+        isCodeOpts: true,
+        opts: [
+          'let battery = 100;\n\nif (battery == 100) {\n  console.log("مشحون بالكامل.");\n}',
+          'let battery = 100;\n\nif (battery < 100) {\n  console.log("مشحون بالكامل.");\n}',
+          'let battery 100;\n\nif (battery < 100) {\n  console.log("مشحون بالكامل.");\n}',
+          'let battery 100;\n\nif (battery == 100) {\n  console.log("مشحون بالكامل.");\n}'
+        ],
+        ans: 0,
+        exp: 'تُعرف battery بـ = 100 وتُقارن بـ battery == 100.'
+      },
+      {
+        id: 't4-19', test: 4, n: 19,
+        cat: 'اختبار 4 • سؤال 19',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'هذا هو طولك.\n185\nطولك أعلى من المتوسط لعمرك.',
+        isCodeOpts: true,
+        opts: [
+          'let height = 185;\n\nconsole.log("هذا هو طولك.");\nconsole.log(height);\nif (height == 180) {\n  console.log("طولك أعلى من المتوسط لعمرك.");\n}',
+          'let height = 185;\n\nconsole.log("هذا هو طولك.");\nconsole.log(height);\nif (height > 180) {\n  console.log("طولك أعلى من المتوسط لعمرك.");\n}',
+          'let height = 185;\n\nconsole.log("هذا هو طولك.");\nconsole.log(height);\nif (height < 180) {\n  console.log("طولك أعلى من المتوسط لعمرك.");\n}'
+        ],
+        ans: 1,
+        exp: 'بما أن الطول 185 أعلى من 180، يتحقق الشرط (height > 180).'
+      },
+      {
+        id: 't4-20', test: 4, n: 20,
+        cat: 'اختبار 4 • سؤال 20',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'مفتوح',
+        isCodeOpts: true,
+        opts: [
+          'let time 12;\nif (time > 10) {\n  console.log("تحضير");\n} else {\n  console.log("مفتوح");\n}',
+          'let time = 12;\nif (time < 10) {\n  console.log("تحضير");\n} else {\n  console.log("مفتوح");\n}',
+          'let time = 12;\nif (time > 10) {\n  console.log("تحضير");\n} else {\n  console.log("مفتوح");\n}',
+          'let time 12;\nif (time < 10) {\n  console.log("تحضير");\n} else {\n  console.log("مفتوح");\n}'
+        ],
+        ans: 1,
+        exp: 'عندما يكون time = 12 لا يتحقق (time < 10)، فينتقل لـ else ويطبع "مفتوح".'
+      },
+
+      // ==================== اختبار 5 (20 سؤال) ====================
+      {
+        id: 't5-1', test: 5, n: 1,
+        cat: 'اختبار 5 • سؤال 1',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: '120 ين\nتم تطبيق الخصم.\n90 ين',
+        isCodeOpts: true,
+        opts: [
+          'let breadPrice = "120 ين";\n\nbreadPrice = "90 ين";\nconsole.log(breadPrice);\nconsole.log("تم تطبيق الخصم.");\nconsole.log(breadPrice);',
+          'console.log(breadPrice);\nconsole.log("تم تطبيق الخصم.");\nbreadPrice = "90 ين";\nconsole.log(breadPrice);\n\nlet breadPrice = "120 ين";',
+          'let breadPrice = "120 ين";\n\nconsole.log(breadPrice);\nconsole.log("تم تطبيق الخصم.");\nbreadPrice = "90 ين";\nconsole.log(breadPrice);',
+          'breadPrice = "90 ين";\nconsole.log(breadPrice);\nconsole.log("تم تطبيق الخصم.");\nconsole.log(breadPrice);\n\nlet breadPrice = "120 ين";'
+        ],
+        ans: 2,
+        exp: 'تُطبع القيمة الأولى "120 ين" ثم رسالة الخصم ثم تُحدث القيمة إلى "90 ين" وتُطبع.'
+      },
+      {
+        id: 't5-2', test: 5, n: 2,
+        cat: 'اختبار 5 • سؤال 2',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'أكملت 25 عاماً اليوم.',
+        isCodeOpts: true,
+        opts: [
+          'if (today > myBirthday) {\n  console.log("أكملت 25 عاماً اليوم.");\n}\nlet today = "27 سبتمبر";\nlet myBirthday = "27 سبتمبر";',
+          'let today = "27 سبتمبر";\nlet myBirthday = "27 سبتمبر";\n\nif (today == myBirthday) {\n  console.log("أكملت 25 عاماً اليوم.");\n}',
+          'let today = "27 سبتمبر";\nlet myBirthday = "27 سبتمبر";\n\nif (today > myBirthday) {\n  console.log("أكملت 25 عاماً اليوم.");\n}',
+          'if (today == myBirthday) {\n  console.log("أكملت 25 عاماً اليوم.");\n}\nlet today = "27 سبتمبر";\nlet myBirthday = "27 سبتمبر";'
+        ],
+        ans: 1,
+        exp: 'يجب تعريف المتغيرين أولاً ثم التحقق من تساويهما باستخدام ==.'
+      },
+      {
+        id: 't5-3', test: 5, n: 3,
+        cat: 'اختبار 5 • سؤال 3',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'اسمي كومي.\nشكراً لاستضافتي اليوم.',
+        isCodeOpts: true,
+        opts: [
+          'console.log("اسمي كومي.");\nconsole.log("شكراً لاستضافتي اليوم.");',
+          '"اسمي كومي.";\n"شكراً لاستضافتي اليوم.";',
+          'console.log;("اسمي كومي.")\nconsole.log;("شكراً لاستضافتي اليوم.")'
+        ],
+        ans: 0,
+        exp: 'الطباعة في وحدة التحكم تتطلب استدعاء console.log().'
+      },
+      {
+        id: 't5-4', test: 5, n: 4,
+        cat: 'اختبار 5 • سؤال 4',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'console.log("دعنا نحسب.");\nconsole.log(8 + 2);',
+        isCodeOpts: false,
+        opts: ['دعنا نحسب.\n6', 'دعنا نحسب.\n16', 'دعنا نحسب.\n10', 'دعنا نحسب.\n4'],
+        ans: 2,
+        exp: 'يطبع "دعنا نحسب." ثم ناتج جمع 8 + 2 وهو 10.'
+      },
+      {
+        id: 't5-5', test: 5, n: 5,
+        cat: 'اختبار 5 • سؤال 5',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'صيف',
+        isCodeOpts: true,
+        opts: [
+          '"صيف" = let season;\n\nconsole.log(season);',
+          'let season = "صيف";\n\nconsole.log(season);',
+          'let season "صيف";\n\nconsole.log(season);'
+        ],
+        ans: 1,
+        exp: 'الصيغة الصحيحة لتعريف متغير هي let ثم الاسم ثم = ثم القيمة.'
+      },
+      {
+        id: 't5-6', test: 5, n: 6,
+        cat: 'اختبار 5 • سؤال 6',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'let nextStation = "المحطة A.";\n\nconsole.log("المحطة التالية:");\nconsole.log(nextStation);\nnextStation = "المحطة B.";\nconsole.log("المحطة التالية:");\nconsole.log(nextStation);',
+        isCodeOpts: false,
+        opts: [
+          'المحطة التالية:\nالمحطة A.\nالمحطة التالية:\nالمحطة A.',
+          'المحطة التالية:\nالمحطة A.\nالمحطة التالية:\nالمحطة B.',
+          'المحطة التالية:\nالمحطة A.\nالمحطة التالية:\nالمحطة B. المحطة A.'
+        ],
+        ans: 1,
+        exp: 'يُطبع "المحطة A." أولاً ثم بعد تحديث المتغير يُطبع "المحطة B.".'
+      },
+      {
+        id: 't5-7', test: 5, n: 7,
+        cat: 'اختبار 5 • سؤال 7',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'ضمن نطاق التحميل.',
+        isCodeOpts: true,
+        opts: [
+          'let weight = 50;\nlet weightLimit = 100;\n\nif (weight >= weightLimit) {\n  console.log("تم تجاوز حد الوزن.");\n} if {\n  console.log("ضمن نطاق التحميل.");\n}',
+          'let weight 50;\nlet weightLimit 100;\n\nif (weight >= weightLimit) {\n  console.log("تم تجاوز حد الوزن.");\n} if {\n  console.log("ضمن نطاق التحميل.");\n}',
+          'let weight = 50;\nlet weightLimit = 100;\n\nif (weight >= weightLimit) {\n  console.log("تم تجاوز حد الوزن.");\n} else {\n  console.log("ضمن نطاق التحميل.");\n}',
+          'let weight 50;\nlet weightLimit 100;\n\nif (weight >= weightLimit) {\n  console.log("تم تجاوز حد الوزن.");\n} else {\n  console.log("ضمن نطاق التحميل.");\n}'
+        ],
+        ans: 2,
+        exp: 'تعريف المتغيرات بـ = واستخدام } else { ينفّذ الفرع البديل عندما يكون الوزن 50 أقل من الحد 100.'
+      },
+      {
+        id: 't5-8', test: 5, n: 8,
+        cat: 'اختبار 5 • سؤال 8',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'تشغيل المدفأة.',
+        isCodeOpts: true,
+        opts: [
+          'let currentRoomTemperature = 14;\nlet heatingActivationTemperature = 16;\nlet coolingActivationTemperature = 30;\n\nelse (currentRoomTemperature > coolingActivationTemperature) {\n  console.log("سأشغل مكيف الهواء.");\n} else if {\n  console.log("تشغيل المدفأة.");\n} else {\n  console.log("درجة الحرارة معتدلة.");\n}',
+          'let currentRoomTemperature = 14;\nlet heatingActivationTemperature = 16;\nlet coolingActivationTemperature = 30;\n\nif (currentRoomTemperature > coolingActivationTemperature) {\n  console.log("سأشغل مكيف الهواء.");\n} else if {\n  console.log("تشغيل المدفأة.");\n} else {\n  console.log("درجة الحرارة معتدلة.");\n}',
+          'let currentRoomTemperature = 14;\nlet heatingActivationTemperature = 16;\nlet coolingActivationTemperature = 30;\n\nelse (currentRoomTemperature > coolingActivationTemperature) {\n  console.log("سأشغل مكيف الهواء.");\n} else if (currentRoomTemperature < heatingActivationTemperature) {\n  console.log("تشغيل المدفأة.");\n} else {\n  console.log("درجة الحرارة معتدلة.");\n}',
+          'let currentRoomTemperature = 14;\nlet heatingActivationTemperature = 16;\nlet coolingActivationTemperature = 30;\n\nif (currentRoomTemperature > coolingActivationTemperature) {\n  console.log("سأشغل مكيف الهواء.");\n} else if (currentRoomTemperature < heatingActivationTemperature) {\n  console.log("تشغيل المدفأة.");\n} else {\n  console.log("درجة الحرارة معتدلة.");\n}'
+        ],
+        ans: 3,
+        exp: 'تبدأ الجملة بـ if ثم else if مع شرط (currentRoomTemperature < heatingActivationTemperature) لأن 14 < 16.'
+      },
+      {
+        id: 't5-9', test: 5, n: 9,
+        cat: 'اختبار 5 • سؤال 9',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'عالي\nتوقف',
+        isCodeOpts: true,
+        opts: [
+          'let fanStatus = "عالي";\n\nconsole.log(fanStatus);\nfanStatus = "توقف";\nconsole.log(fanStatus);',
+          'let fanStatus = "عالي";\n\nfanStatus = "توقف";\nconsole.log(fanStatus);\nconsole.log(fanStatus);',
+          'let fanStatus = "عالي";\n\nconsole.log(fanStatus);\nconsole.log(fanStatus);\nfanStatus = "توقف";'
+        ],
+        ans: 0,
+        exp: 'نطبع الحالة الأولى "عالي" قبل تعديلها ثم نغيرها إلى "توقف" ونطبعها.'
+      },
+      {
+        id: 't5-10', test: 5, n: 10,
+        cat: 'اختبار 5 • سؤال 10',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'فوق السعة.',
+        isCodeOpts: true,
+        opts: [
+          'if (peopleNum > venueCapacity) {\n  console.log("فوق السعة.");\n} else if (peopleNum < venueCapacity) {\n  console.log("يمكن للجميع الدخول.");\n} else {\n  console.log("بكامل الطاقة.");\n}\n\nlet peopleNum = 1200;\nlet venueCapacity = 1000;',
+          'let peopleNum = 1200;\nlet venueCapacity = 1000;\n\nif (peopleNum > venueCapacity) {\n  console.log("فوق السعة.");\n} else if (peopleNum < venueCapacity) {\n  console.log("يمكن للجميع الدخول.");\n} else {\n  console.log("بكامل الطاقة.");\n}',
+          'let peopleNum = 1200;\nlet venueCapacity = 1000;\n\nif (peopleNum > venueCapacity) {\n  console.log("فوق السعة.");\n} else (peopleNum < venueCapacity) {\n  console.log("يمكن للجميع الدخول.");\n} else {\n  console.log("بكامل الطاقة.");\n}',
+          'if (peopleNum > venueCapacity) {\n  console.log("فوق السعة.");\n} else (peopleNum < venueCapacity) {\n  console.log("يمكن للجميع الدخول.");\n} else {\n  console.log("بكامل الطاقة.");\n}\n\nlet peopleNum = 1200;\nlet venueCapacity = 1000;'
+        ],
+        ans: 1,
+        exp: 'يجب إعلان المتغيرات قبل استخدامها في الشروط مع كتابة else if بصيغة سليمة.'
+      },
+      {
+        id: 't5-11', test: 5, n: 11,
+        cat: 'اختبار 5 • سؤال 11',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'الجو مشمس اليوم.',
+        isCodeOpts: true,
+        opts: [
+          'console.log("الجو مشمس اليوم.");',
+          'الجو مشمس اليوم.;'
+        ],
+        ans: 0,
+        exp: 'استدعاء console.log() هو الأمر الصحيح للطباعة.'
+      },
+      {
+        id: 't5-12', test: 5, n: 12,
+        cat: 'اختبار 5 • سؤال 12',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'let num1 = 7;\nlet num2 = 2;\n\nconsole.log(num1 * num2);\nconsole.log(num1 - num2);',
+        isCodeOpts: false,
+        opts: ['9\n5', '14\n5'],
+        ans: 1,
+        exp: 'ضرب 7 * 2 يساوي 14، وطرح 7 - 2 يساوي 5.'
+      },
+      {
+        id: 't5-13', test: 5, n: 13,
+        cat: 'اختبار 5 • سؤال 13',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: '8',
+        isCodeOpts: true,
+        opts: [
+          'let num = 9;\n\nnum = num - 1;\nconsole.log(num);',
+          'let num = 9;\n\nnum - 1 = num;\nconsole.log(num);'
+        ],
+        ans: 0,
+        exp: 'المتغير المراد تحديثه يوضع على يسار علامة =: num = num - 1.'
+      },
+      {
+        id: 't5-14', test: 5, n: 14,
+        cat: 'اختبار 5 • سؤال 14',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'تطبيق خصم الأطفال.',
+        isCodeOpts: true,
+        opts: [
+          'let currentAge = 4;\nlet childAge = 6;\n\nif (currentAge <= childAge) {\n  console.log("تطبيق خصم الأطفال.");\n} else {\n  console.log("الأجرة العادية.");\n}',
+          'let currentAge = 4;\nlet childAge = 6;\n\nif (currentAge <= childAge) {\n  console.log("تطبيق خصم الأطفال.");\n} else (currentAge > childAge) {\n  console.log("الأجرة العادية.");\n}'
+        ],
+        ans: 0,
+        exp: 'يتحقق الشرط (4 <= 6) ويستخدم فرع else الصحيح بدون شرط إضافي.'
+      },
+      {
+        id: 't5-15', test: 5, n: 15,
+        cat: 'اختبار 5 • سؤال 15',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'سوف تحصل على مكافآت نقاط.',
+        isCodeOpts: true,
+        opts: [
+          'let myPaymentMethod = "الدفع الرقمي.";\nlet paymentMethodWithCampaign = "بطاقة الائتمان.";\nlet paymentMethodWithRewardPoint = "الدفع الرقمي.";\n\nif (myPaymentMethod == paymentMethodWithCampaign) {\n  console.log("يمكنك المشاركة في العروض الترويجية الخاصة");\n} else (myPaymentMethod == paymentMethodWithRewardPoint) {\n  console.log("سوف تحصل على مكافآت نقاط.");\n} else {\n  console.log("لا توجد مزايا خاصة.");\n}',
+          'let myPaymentMethod = "الدفع الرقمي.";\nlet paymentMethodWithCampaign = "بطاقة الائتمان.";\nlet paymentMethodWithRewardPoint = "الدفع الرقمي.";\n\nif (myPaymentMethod == paymentMethodWithCampaign) {\n  console.log("يمكنك المشاركة في العروض الترويجية الخاصة");\n} if else (myPaymentMethod == paymentMethodWithRewardPoint) {\n  console.log("سوف تحصل على مكافآت نقاط.");\n} else {\n  console.log("لا توجد مزايا خاصة.");\n}',
+          'let myPaymentMethod = "الدفع الرقمي.";\nlet paymentMethodWithCampaign = "بطاقة الائتمان.";\nlet paymentMethodWithRewardPoint = "الدفع الرقمي.";\n\nif (myPaymentMethod == paymentMethodWithCampaign) {\n  console.log("يمكنك المشاركة في العروض الترويجية الخاصة");\n} else if (myPaymentMethod == paymentMethodWithRewardPoint) {\n  console.log("سوف تحصل على مكافآت نقاط.");\n} else {\n  console.log("لا توجد مزايا خاصة.");\n}'
+        ],
+        ans: 2,
+        exp: 'الكلمة المحجوزة الصحيحة للشرط الثاني هي else if وليس else أو if else.'
+      },
+      {
+        id: 't5-16', test: 5, n: 16,
+        cat: 'اختبار 5 • سؤال 16',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'تبقى القليل من الاستخدامات.',
+        isCodeOpts: true,
+        opts: [
+          'let useCount = 10;\nlet limitUseCount = 12;\n\nif (useCount == limitUseCount) {\n  console.log("تم الوصول إلى حد الاستخدام.");\n} else (useCount >= 8) {\n  console.log("تبقى القليل من الاستخدامات.");\n}',
+          'let useCount > 10;\nlet limitUseCount > 12;\n\nif (useCount == limitUseCount) {\n  console.log("تم الوصول إلى حد الاستخدام.");\n} else (useCount >= 8) {\n  console.log("تبقى القليل من الاستخدامات.");\n}',
+          'let useCount > 10;\nlet limitUseCount > 12;\n\nif (useCount == limitUseCount) {\n  console.log("تم الوصول إلى حد الاستخدام.");\n} else if (useCount >= 8) {\n  console.log("تبقى القليل من الاستخدامات.");\n}',
+          'let useCount = 10;\nlet limitUseCount = 12;\n\nif (useCount == limitUseCount) {\n  console.log("تم الوصول إلى حد الاستخدام.");\n} else if (useCount >= 8) {\n  console.log("تبقى القليل من الاستخدامات.");\n}'
+        ],
+        ans: 3,
+        exp: 'يُعرّف المتغير بـ = ويكتب الشرط البديل بـ else if (useCount >= 8).'
+      },
+      {
+        id: 't5-17', test: 5, n: 17,
+        cat: 'اختبار 5 • سؤال 17',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'لنجففه في الداخل.',
+        isCodeOpts: true,
+        opts: [
+          'let weather = "مطر";\nif (weather("مطر")) {\n  console.log("لنجففه في الداخل.");\n} else {\n  console.log("لنجففه تحت الشمس.");\n}',
+          'let weather = "مطر";\nif (weather < "مطر") {\n  console.log("لنجففه في الداخل.");\n} else {\n  console.log("لنجففه تحت الشمس.");\n}',
+          'let weather = "مطر";\nif (weather "مطر") {\n  console.log("لنجففه في الداخل.");\n} else {\n  console.log("لنجففه تحت الشمس.");\n}',
+          'let weather = "مطر";\nif (weather == "مطر") {\n  console.log("لنجففه في الداخل.");\n} else {\n  console.log("لنجففه تحت الشمس.");\n}'
+        ],
+        ans: 3,
+        exp: 'للمقارنة بالتساوي بين النصوص نستخدم ==.'
+      },
+      {
+        id: 't5-18', test: 5, n: 18,
+        cat: 'اختبار 5 • سؤال 18',
+        q: 'حدد النتيجة التي سيتم إخراجها عند تنفيذ هذا البرنامج',
+        code: 'let purchaseAmount = 2200;\nlet freeShippingAmount = 2000;\n\nif (purchaseAmount > freeShippingAmount) {\n  console.log("سيكون الشحن مجانياً.");\n} else {\n  console.log("سيتم تطبيق رسوم الشحن.");\n}',
+        isCodeOpts: false,
+        opts: ['سيتم تطبيق رسوم الشحن.', 'سيكون الشحن مجانياً.'],
+        ans: 1,
+        exp: 'لأن 2200 > 2000 يتحقق الشرط الأول ويُطبع "سيكون الشحن مجانياً.".'
+      },
+      {
+        id: 't5-19', test: 5, n: 19,
+        cat: 'اختبار 5 • سؤال 19',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'فوق الميزانية.',
+        isCodeOpts: true,
+        opts: [
+          'let purchasePrice = 4000;\nlet additionalPurchasePrice = 2000;\nlet budget = 5000;\n\nif (purchasePrice > budget) {\n  console.log("فوق الميزانية.");\n} else {\n  console.log("ضمن الميزانية.");\n}\npurchasePrice = purchasePrice + additionalPurchasePrice;',
+          'let purchasePrice = 4000;\nlet additionalPurchasePrice = 2000;\nlet budget = 5000;\n\npurchasePrice = purchasePrice + additionalPurchasePrice;\nif (purchasePrice > budget) {\n  console.log("فوق الميزانية.");\n} else {\n  console.log("ضمن الميزانية.");\n}'
+        ],
+        ans: 1,
+        exp: 'يجب جمع المبلغ الإضافي قبل التحقق من الميزانية في جملة if ليصبح 6000 > 5000.'
+      },
+      {
+        id: 't5-20', test: 5, n: 20,
+        cat: 'اختبار 5 • سؤال 20',
+        q: 'حدد البرنامج الذي يقوم بإخراج ما يلي:',
+        target: 'ليس لديك ما يكفي من المال.',
+        isCodeOpts: true,
+        opts: [
+          'if (myWallet > bookPrice) {\n  console.log("يمكنك شراء الكتاب.");\n} else {\n  console.log("ليس لديك ما يكفي من المال.");\n}\n\nlet bookPrice = 1500;\nlet myWallet = 1000;',
+          'let bookPrice = 1500;\nlet myWallet = 1000;\n\nif (myWallet < bookPrice) {\n  console.log("يمكنك شراء الكتاب.");\n} else {\n  console.log("ليس لديك ما يكفي من المال.");\n}',
+          'if (myWallet < bookPrice) {\n  console.log("يمكنك شراء الكتاب.");\n} else {\n  console.log("ليس لديك ما يكفي من المال.");\n}\n\nlet bookPrice = 1500;\nlet myWallet = 1000;',
+          'let bookPrice = 1500;\nlet myWallet = 1000;\n\nif (myWallet > bookPrice) {\n  console.log("يمكنك شراء الكتاب.");\n} else {\n  console.log("ليس لديك ما يكفي من المال.");\n}'
+        ],
+        ans: 3,
+        exp: 'تُعرف المتغيرات أولاً، ولأن myWallet (1000) ليست أكبر من bookPrice (1500) ينتقل التنفيذ لـ else.'
       }
     ];
 
@@ -3476,7 +5447,7 @@ console.log("المجموع =", total);</textarea>
 
     var practiceState = {
       sub: 'tofas',
-      filter: 'all',
+      filter: 't1',
       viewMode: 'single',
       currentIndex: 0,
       rendered: false,
@@ -3485,6 +5456,10 @@ console.log("المجموع =", total);</textarea>
       selected: { tofas: {}, mcq: {}, fill: {} },
       answered: { tofas: {}, mcq: {}, fill: {} }
     };
+
+    function getItemKey(item) {
+      return item && item.id ? String(item.id) : String(item.n);
+    }
 
     function escHtml(s) {
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -3502,7 +5477,11 @@ console.log("المجموع =", total);</textarea>
     }
 
     function getActivePracticeItems() {
-      if (practiceState.sub === 'tofas') return TOFAS_QUESTIONS;
+      if (practiceState.sub === 'tofas') {
+        if (practiceState.filter === 'all') return TOFAS_QUESTIONS;
+        var tNum = Number(String(practiceState.filter).replace('t', ''));
+        return TOFAS_QUESTIONS.filter(function (x) { return x.test === tNum; });
+      }
       if (practiceState.sub === 'mcq') {
         return practiceState.filter === 'all'
           ? QUREO_MCQ
@@ -3515,7 +5494,7 @@ console.log("المجموع =", total);</textarea>
 
     function switchPracticeSub(sub, btn) {
       practiceState.sub = sub;
-      practiceState.filter = 'all';
+      practiceState.filter = (sub === 'tofas') ? 't1' : 'all';
       practiceState.currentIndex = 0;
       practiceState.showResults = false;
       document.querySelectorAll('.p-sub-btn').forEach(function (b) { b.classList.remove('active'); });
@@ -3541,13 +5520,13 @@ console.log("المجموع =", total);</textarea>
     function updatePracticeScoreUI() {
       var pill = document.getElementById('practiceScorePill');
       if (pill) {
-        if (practiceState.sub === 'tofas') {
-          pill.innerHTML = vIcon('target') + ' النتيجة: ' + practiceState.scores.tofas + ' / ' + TOFAS_QUESTIONS.length;
-        } else if (practiceState.sub === 'mcq') {
-          pill.innerHTML = vIcon('target') + ' النتيجة: ' + practiceState.scores.mcq + ' / ' + QUREO_MCQ.length;
-        } else {
-          pill.innerHTML = vIcon('target') + ' النتيجة: ' + practiceState.scores.fill + ' / ' + QUREO_FILL.length;
-        }
+        var items = getActivePracticeItems();
+        var sub = practiceState.sub;
+        var sc = 0;
+        items.forEach(function (it) {
+          if (practiceState.answered[sub][getItemKey(it)] === 'correct') sc += 1;
+        });
+        pill.innerHTML = vIcon('target') + ' النتيجة: ' + sc + ' / ' + items.length;
       }
       var vBtn = document.getElementById('practiceViewToggleBtn');
       if (vBtn) {
@@ -3559,9 +5538,17 @@ console.log("المجموع =", total);</textarea>
 
     function resetCurrentPractice() {
       var sub = practiceState.sub;
-      practiceState.scores[sub] = 0;
-      practiceState.selected[sub] = {};
-      practiceState.answered[sub] = {};
+      var items = getActivePracticeItems();
+      items.forEach(function (it) {
+        var k = getItemKey(it);
+        delete practiceState.selected[sub][k];
+        delete practiceState.answered[sub][k];
+      });
+      var totalScore = 0;
+      Object.keys(practiceState.answered[sub]).forEach(function (k) {
+        if (practiceState.answered[sub][k] === 'correct') totalScore += 1;
+      });
+      practiceState.scores[sub] = totalScore;
       practiceState.currentIndex = 0;
       practiceState.showResults = false;
       renderPracticeUI();
@@ -3594,8 +5581,9 @@ console.log("المجموع =", total);</textarea>
 
     function buildRightColumnHtml(item, subType) {
       var prefix = subType;
-      var selIdx = practiceState.selected[prefix][item.n];
-      var graded = practiceState.answered[prefix][item.n];
+      var qKey = getItemKey(item);
+      var selIdx = practiceState.selected[prefix][qKey];
+      var graded = practiceState.answered[prefix][qKey];
       var useCodeOpts = (prefix === 'tofas') ? item.isCodeOpts : item.isCode;
       var letters = ['أ', 'ب', 'ج', 'د'];
 
@@ -3619,7 +5607,7 @@ console.log("المجموع =", total);</textarea>
           ? '<span class="tofas-opt-code">' + escHtml(opt) + '</span>'
           : '<span class="tofas-opt-text" style="direction:' + (isLtrText(opt) ? 'ltr' : 'rtl') + '; text-align:' + (isLtrText(opt) ? 'left' : 'right') + ';">' + escHtml(opt) + '</span>';
 
-        html += '<button type="button" class="' + cls + '" ' + (graded ? 'disabled' : '') + ' onclick="selectTofasOption(\'' + prefix + '\',' + item.n + ',' + idx + ')">' +
+        html += '<button type="button" class="' + cls + '" ' + (graded ? 'disabled' : '') + ' onclick="selectTofasOption(\'' + prefix + '\',\'' + qKey + '\',' + idx + ')">' +
           '<span class="tofas-opt-num">' + (prefix === 'tofas' ? String(idx + 1) : letters[idx]) + '</span>' +
           '<span class="tofas-opt-check">' + markHtml + '</span>' +
           inner +
@@ -3648,8 +5636,20 @@ console.log("المجموع =", total);</textarea>
       if (!qStrip || !singleWrap || !listEl) return;
 
       if (practiceState.sub === 'tofas') {
-        filterRow.style.display = 'none';
-        courseLabel.textContent = 'اختبار 1 • JavaScript • TOFAS Official Mock';
+        filterRow.style.display = 'flex';
+        if (practiceState.filter === 'all') {
+          courseLabel.textContent = 'جميع اختبارات TOFAS (1 - 5) • JavaScript • المستوى 1';
+        } else {
+          var tNum = practiceState.filter.replace('t', '');
+          courseLabel.textContent = 'اختبار ' + tNum + ' • JavaScript • المستوى 1';
+        }
+        filterRow.innerHTML =
+          '<button type="button" class="p-filter-pill ' + (practiceState.filter === 't1' ? 'active' : '') + '" onclick="setPracticeFilter(\'t1\', this)">اختبار 1 (20)</button>' +
+          '<button type="button" class="p-filter-pill ' + (practiceState.filter === 't2' ? 'active' : '') + '" onclick="setPracticeFilter(\'t2\', this)">اختبار 2 (20)</button>' +
+          '<button type="button" class="p-filter-pill ' + (practiceState.filter === 't3' ? 'active' : '') + '" onclick="setPracticeFilter(\'t3\', this)">اختبار 3 (20)</button>' +
+          '<button type="button" class="p-filter-pill ' + (practiceState.filter === 't4' ? 'active' : '') + '" onclick="setPracticeFilter(\'t4\', this)">اختبار 4 (20)</button>' +
+          '<button type="button" class="p-filter-pill ' + (practiceState.filter === 't5' ? 'active' : '') + '" onclick="setPracticeFilter(\'t5\', this)">اختبار 5 (20)</button>' +
+          '<button type="button" class="p-filter-pill ' + (practiceState.filter === 'all' ? 'active' : '') + '" onclick="setPracticeFilter(\'all\', this)">الكل (100)</button>';
       } else if (practiceState.sub === 'mcq') {
         filterRow.style.display = 'flex';
         courseLabel.textContent = 'منصة Qureo • اختر الإجابة الصحيحة';
@@ -3674,15 +5674,17 @@ console.log("المجموع =", total);</textarea>
         qStrip.style.display = 'flex';
         var stripHtml = '';
         items.forEach(function (it, idx) {
+          var qKey = getItemKey(it);
           var cls = 'tofas-qdot';
           if (idx === practiceState.currentIndex) cls += ' current';
           else {
-            var st = practiceState.answered[practiceState.sub][it.n];
+            var st = practiceState.answered[practiceState.sub][qKey];
             if (st === 'correct') cls += ' q-correct';
             else if (st === 'wrong') cls += ' q-wrong';
-            else if (typeof practiceState.selected[practiceState.sub][it.n] === 'number') cls += ' selected-pending';
+            else if (typeof practiceState.selected[practiceState.sub][qKey] === 'number') cls += ' selected-pending';
           }
-          stripHtml += '<button type="button" class="' + cls + '" onclick="jumpPracticeQuestion(' + idx + ')">' + it.n + '</button>';
+          var dotLabel = (practiceState.sub === 'tofas' && practiceState.filter === 'all') ? (idx + 1) : it.n;
+          stripHtml += '<button type="button" class="' + cls + '" onclick="jumpPracticeQuestion(' + idx + ')">' + dotLabel + '</button>';
         });
         qStrip.innerHTML = stripHtml;
       } else {
@@ -3714,15 +5716,16 @@ console.log("المجموع =", total);</textarea>
 
         var listHtml = '';
         items.forEach(function (item) {
-          listHtml += '<article class="pq-list-item" id="pq-list-' + practiceState.sub + '-' + item.n + '">';
+          var qKey = getItemKey(item);
+          listHtml += '<article class="pq-list-item" id="pq-list-' + practiceState.sub + '-' + qKey + '">';
           listHtml += '<div style="padding:10px 18px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; direction:rtl;">' +
-            '<strong style="color:#001a72; font-size:13.5px;">' + (practiceState.sub === 'tofas' ? 'TOFAS سؤال #' + item.n : 'سؤال رقم ' + item.n) + '</strong>' +
+            '<strong style="color:#001a72; font-size:13.5px;">' + (practiceState.sub === 'tofas' ? escHtml(item.cat) : 'سؤال رقم ' + item.n) + '</strong>' +
             '<span style="font-size:12px; color:#475569; font-weight:700;">' + (item.lang === 'web' ? 'HTML & CSS' : 'JavaScript') + '</span>' +
             '</div>';
           listHtml += '<div class="tofas-workspace" style="padding:16px;">' +
             buildPromptCardHtml(item, practiceState.sub) + buildRightColumnHtml(item, practiceState.sub) +
             '</div>';
-          var st = practiceState.answered[practiceState.sub][item.n];
+          var st = practiceState.answered[practiceState.sub][qKey];
           var fbCls = 'tofas-feedback-strip' + (st ? ' show ' + st : '');
           var fbTxt = '';
           if (st === 'correct') fbTxt = vIcon('checkCircle') + ' إجابة صحيحة!' + (item.exp ? ' — ' + escHtml(item.exp) : '');
@@ -3739,7 +5742,7 @@ console.log("المجموع =", total);</textarea>
     function renderSingleFeedback(item) {
       var fb = document.getElementById('tofasSingleFeedback');
       if (!fb) return;
-      var st = practiceState.answered[practiceState.sub][item.n];
+      var st = practiceState.answered[practiceState.sub][getItemKey(item)];
       if (!st) {
         fb.className = 'tofas-feedback-strip';
         fb.innerHTML = '';
@@ -3752,12 +5755,13 @@ console.log("المجموع =", total);</textarea>
       }
     }
 
-    function selectTofasOption(prefix, qNum, optIdx) {
-      if (practiceState.answered[prefix][qNum]) return;
-      practiceState.selected[prefix][qNum] = optIdx;
+    function selectTofasOption(prefix, qKey, optIdx) {
+      var key = String(qKey);
+      if (practiceState.answered[prefix][key]) return;
+      practiceState.selected[prefix][key] = optIdx;
       if (practiceState.viewMode === 'list') {
         // In list mode, grade immediately on click for fast practice
-        gradePracticeQuestion(prefix, qNum);
+        gradePracticeQuestion(prefix, key);
       } else {
         // In official exam mode, highlight selection cleanly like the TOFAS platform screenshot
         renderPracticeUI();
@@ -3769,26 +5773,28 @@ console.log("المجموع =", total);</textarea>
       var item = items[practiceState.currentIndex];
       if (!item) return;
       var prefix = practiceState.sub;
-      if (typeof practiceState.selected[prefix][item.n] !== 'number') {
+      var qKey = getItemKey(item);
+      if (typeof practiceState.selected[prefix][qKey] !== 'number') {
         var fb = document.getElementById('tofasSingleFeedback');
         fb.className = 'tofas-feedback-strip show wrong';
         fb.innerHTML = vIcon('alert') + ' اختر أحد الاختيارات أولاً ثم اضغط <b>Check Answer (تحقق)</b>.';
         return;
       }
-      gradePracticeQuestion(prefix, item.n);
+      gradePracticeQuestion(prefix, qKey);
     }
 
-    function gradePracticeQuestion(prefix, qNum) {
-      if (practiceState.answered[prefix][qNum]) return;
+    function gradePracticeQuestion(prefix, qKey) {
+      var key = String(qKey);
+      if (practiceState.answered[prefix][key]) return;
       var data = (prefix === 'tofas') ? TOFAS_QUESTIONS : (prefix === 'mcq' ? QUREO_MCQ : QUREO_FILL);
-      var item = data.find(function (x) { return x.n === qNum; });
+      var item = data.find(function (x) { return getItemKey(x) === key; });
       if (!item) return;
-      var chosen = practiceState.selected[prefix][qNum];
+      var chosen = practiceState.selected[prefix][key];
       if (chosen === item.ans) {
         practiceState.scores[prefix] += 1;
-        practiceState.answered[prefix][qNum] = 'correct';
+        practiceState.answered[prefix][key] = 'correct';
       } else {
-        practiceState.answered[prefix][qNum] = 'wrong';
+        practiceState.answered[prefix][key] = 'wrong';
       }
       renderPracticeUI();
     }
@@ -3829,21 +5835,154 @@ console.log("المجموع =", total);</textarea>
       var correctCount = 0;
       var wrongNums = [];
       items.forEach(function (it, idx) {
-        var st = practiceState.answered[prefix][it.n];
+        var st = practiceState.answered[prefix][getItemKey(it)];
         if (st) answeredCount++;
         if (st === 'correct') correctCount++;
-        if (st === 'wrong') wrongNums.push({ n: it.n, idx: idx });
+        if (st === 'wrong') wrongNums.push({ label: (prefix === 'tofas' && practiceState.filter === 'all') ? ('اختبار ' + it.test + ' س' + it.n) : ('س' + it.n), idx: idx });
       });
       var pct = total ? Math.round((correctCount / total) * 100) : 0;
       var html = '<strong>' + vIcon('chart') + ' ملخص النتيجة الحالية:</strong> تم تصحيح <b>' + answeredCount + '</b> من أصل <b>' + total + '</b> — الإجابات الصحيحة: <b>' + correctCount + '</b> (' + pct + '%)';
       if (wrongNums.length > 0) {
         html += '<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center;"><span>أسئلة تحتاج لمراجعة:</span>';
         wrongNums.forEach(function (w) {
-          html += '<button type="button" class="tofas-qdot q-wrong" onclick="jumpPracticeQuestion(' + w.idx + ')">س' + w.n + '</button>';
+          html += '<button type="button" class="tofas-qdot q-wrong" onclick="jumpPracticeQuestion(' + w.idx + ')">' + w.label + '</button>';
         });
         html += '</div>';
       }
       panel.innerHTML = html;
+    }
+
+    // ================= TOFAS Elimination Tricks & Speed Drill =================
+    var TRICKS_DRILL = [
+      {
+        code: 'let appleCount = 5;\nlet orangeCount = 7;\nif (appleCount > orangeCount) {\n  console.log("يوجد تفاح أكثر.");\n  else {\n    console.log("يوجد برتقال أكثر.");\n  }\n}',
+        opts: ['أقواس الـ if غير مغلقة قبل else', 'تعريف المتغير بـ let في الآخر', 'استخدام = في المقارنة'],
+        ans: 0,
+        exp: 'تريكة 1 (أقواس if): فتحت else داخل قوس { الخاص بـ if قبل إغلاقه بـ }.'
+      },
+      {
+        code: 'let sport "كرة القدم.";\nconsole.log(sport);',
+        opts: ['البدء بـ else', 'نسيان علامة = في تعريف المتغير', 'وضع شرط بعد else'],
+        ans: 1,
+        exp: 'تريكة 2 (= في المتغيرات): لا توجد علامة = بين sport والقيمة "كرة القدم.".'
+      },
+      {
+        code: 'let price = 3000;\nlet wallet = 5000;\nif (wallet = 0) {\n  console.log("فارغ");\n}',
+        opts: ['استخدام = واحدة في المقارنة بدل ==', 'عدم وجود console.log()', 'ترتيب let بعد if'],
+        ans: 0,
+        exp: 'تريكة 3 (= في المقارنة): داخل جملة if يجب كتابة (wallet == 0) وليس (wallet = 0).'
+      },
+      {
+        code: 'if (weight >= 60) {\n  console.log("60 كجم أو أكثر");\n} else {\n  console.log("أقل من 60 كجم");\n}\nlet weight = 40;',
+        opts: ['الطباعة بدون console.log()', 'تعريف المتغير let بعد استخدامه في if', 'أقواس if مفتوحة'],
+        ans: 1,
+        exp: 'تريكة 4 (ترتيب المتغيرات): المتغير weight متعرف في آخر السطر بعد جملة if!'
+      },
+      {
+        code: 'let num = 1234;\nif (num == 1234) {\n  "فوز";\n}',
+        opts: ['else أخدت شرط', 'ترتيب المتغير', 'محاولة الطباعة بدون console.log()'],
+        ans: 2,
+        exp: 'تريكة 5 (الطباعة بدون console.log): كتب "فوز"; لوحدها بدون console.log("فوز");.'
+      },
+      {
+        code: 'let time = "7:30";\nelse (time == "7:30") {\n  console.log("حان وقت الاستيقاظ.");\n}',
+        opts: ['مينفعش أبدأ الشرط بـ else', 'نسيان = في المتغير', 'أقواس } متداخلة'],
+        ans: 0,
+        exp: 'تريكة 6 (مينفعش أبدأ بـ else): الجملة الشرطية بدأت بـ else بدل if.'
+      },
+      {
+        code: 'let roomTemp = 5;\nif (roomTemp > 30) {\n  console.log("تكييف");\n} else (roomTemp < 10) {\n  console.log("مدفأة");\n}',
+        opts: ['استخدام = في المتغير', 'مينفعش else تاخد شرط (لازم else if)', 'تعريف let في الآخر'],
+        ans: 1,
+        exp: 'تريكة 7 (مينفعش else تاخد شرط): الصح هنا هو } else if (roomTemp < 10) {.'
+      }
+    ];
+
+    var drillState = { idx: 0, score: 0, rendered: false, answered: {} };
+
+    function ensureTricksDrillRendered() {
+      if (!drillState.rendered) {
+        drillState.rendered = true;
+        renderTricksDrill();
+      }
+    }
+
+    function renderTricksDrill() {
+      var codeEl = document.getElementById('drillCodeView');
+      var rowEl = document.getElementById('drillReasonsRow');
+      var pillEl = document.getElementById('drillScorePill');
+      var fbEl = document.getElementById('drillFeedback');
+      var nextBtn = document.getElementById('drillNextBtn');
+      if (!codeEl || !rowEl) return;
+
+      var q = TRICKS_DRILL[drillState.idx];
+      codeEl.textContent = q.code;
+      if (pillEl) pillEl.textContent = 'السؤال ' + (drillState.idx + 1) + ' / ' + TRICKS_DRILL.length + ' • النتيجة: ' + drillState.score;
+
+      var chosen = drillState.answered[drillState.idx];
+      var html = '';
+      q.opts.forEach(function (op, i) {
+        var cls = 'drill-reason-btn';
+        if (typeof chosen === 'number') {
+          if (i === q.ans) cls += ' correct';
+          else if (i === chosen) cls += ' wrong';
+        }
+        html += '<button type="button" class="' + cls + '" ' + (typeof chosen === 'number' ? 'disabled' : '') + ' onclick="answerTricksDrill(' + i + ')">' + escHtml(op) + '</button>';
+      });
+      rowEl.innerHTML = html;
+
+      if (fbEl) {
+        if (typeof chosen !== 'number') {
+          fbEl.className = 'tofas-feedback-strip';
+          fbEl.innerHTML = '';
+        } else if (chosen === q.ans) {
+          fbEl.className = 'tofas-feedback-strip show correct';
+          fbEl.innerHTML = vIcon('checkCircle') + ' <b>صح! استبعاد سريع في ثانيتين</b> — ' + escHtml(q.exp);
+        } else {
+          fbEl.className = 'tofas-feedback-strip show wrong';
+          fbEl.innerHTML = vIcon('xCircle') + ' <b>مش ده السبب.</b> ' + escHtml(q.exp);
+        }
+      }
+      if (nextBtn) nextBtn.disabled = (drillState.idx >= TRICKS_DRILL.length - 1);
+    }
+
+    function answerTricksDrill(optIdx) {
+      if (typeof drillState.answered[drillState.idx] === 'number') return;
+      drillState.answered[drillState.idx] = optIdx;
+      if (optIdx === TRICKS_DRILL[drillState.idx].ans) drillState.score += 1;
+      renderTricksDrill();
+    }
+
+    function nextTricksDrill() {
+      if (drillState.idx < TRICKS_DRILL.length - 1) {
+        drillState.idx += 1;
+        renderTricksDrill();
+      }
+    }
+
+    function resetTricksDrill() {
+      drillState = { idx: 0, score: 0, rendered: true, answered: {} };
+      renderTricksDrill();
+    }
+
+    function toggleQuickTricks() {
+      var box = document.getElementById('tofasQuickTricks');
+      if (box) box.classList.toggle('show');
+    }
+
+    function jumpToTofasTrickQuestion(testNum, qNum) {
+      switchQureoTab('practice', document.getElementById('tab-btn-practice'));
+      practiceState.sub = 'tofas';
+      practiceState.filter = 't' + testNum;
+      practiceState.viewMode = 'single';
+      practiceState.currentIndex = Math.max(0, qNum - 1);
+      practiceState.showResults = false;
+      document.querySelectorAll('.p-sub-btn').forEach(function (b) { b.classList.remove('active'); });
+      var tofasBtn = document.getElementById('psub-btn-tofas');
+      if (tofasBtn) tofasBtn.classList.add('active');
+      renderPracticeUI();
+      var shell = document.getElementById('tofasShell');
+      if (shell && shell.scrollIntoView) shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     // ================= URL Hash Deep Linking =================
@@ -3856,7 +5995,8 @@ console.log("المجموع =", total);</textarea>
         'pane-qureo-conditions': 'all',
         'pane-qureo-advanced': 'all',
         'pane-qureo-playground': 'playground',
-        'pane-qureo-practice': 'practice'
+        'pane-qureo-practice': 'practice',
+        'pane-qureo-tricks': 'tricks'
       };
       if (map[h]) {
         switchQureoTab(map[h], document.getElementById('tab-btn-' + map[h]));
