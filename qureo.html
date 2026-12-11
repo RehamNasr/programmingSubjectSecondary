@@ -2341,22 +2341,134 @@
       color: var(--text-muted);
     }
 
+    .pdf-gen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      border: 1px solid #f87171;
+      color: #ffffff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .pdf-gen-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body,
+      body.theme-dark {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .hero,
       .hero-nav,
+      .qureo-banner,
       .qureo-search-wrap,
       .assess-actions-bar,
       .book-tabs-nav,
       .q-code-bar,
       .playground-pane,
+      .practice-subtabs,
+      .p-filter-row,
+      .tofas-subbar,
+      .tofas-qstrip,
+      .tofas-quick-tricks,
+      .tofas-footer-bar,
+      .tricks-hero,
+      .tricks-drill-card,
+      .nb-try-btn,
+      .trick-try-btn,
+      .pdf-gen-btn,
+      .credit,
       #teacher-canvas,
       #teacher-toolbar {
         display: none !important;
       }
-      .qureo-grid {
-        grid-template-columns: repeat(2, 1fr);
+
+      /* Scoped Print Targets */
+      body[data-print-target="chapters"] #qureoPractice,
+      body[data-print-target="chapters"] #qureoTricks,
+      body[data-print-target="chapters"] #qureoPlayground {
+        display: none !important;
       }
-      .q-chapter-card.hidden-by-filter {
+      body[data-print-target="chapters"] #qureoGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+      body[data-print-target="chapters"] .q-chapter-card {
         display: flex !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      body[data-print-target="chapters"] .q-ch-title,
+      body[data-print-target="chapters"] .q-question {
+        color: #001a72 !important;
+      }
+      body[data-print-target="chapters"] .q-answer {
+        color: #1e293b !important;
+      }
+      body[data-print-target="chapters"] .q-code-wrap {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      body[data-print-target="chapters"] .q-code-pre {
+        color: #0f172a !important;
+      }
+
+      body[data-print-target="tricks"] #qureoGrid,
+      body[data-print-target="tricks"] #qureoPractice,
+      body[data-print-target="tricks"] #qureoPlayground {
+        display: none !important;
+      }
+      body[data-print-target="tricks"] #qureoTricks {
+        display: flex !important;
+      }
+      body[data-print-target="tricks"] .nb-spread {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 18px !important;
+      }
+      body[data-print-target="tricks"] .nb-page {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      body[data-print-target="practice"] #qureoGrid,
+      body[data-print-target="practice"] #qureoTricks,
+      body[data-print-target="practice"] #qureoPlayground,
+      body[data-print-target="practice"] #tofasSingleWrap {
+        display: none !important;
+      }
+      body[data-print-target="practice"] #qureoPractice {
+        display: flex !important;
+      }
+      body[data-print-target="practice"] .tofas-shell {
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      body[data-print-target="practice"] #practiceQuestionsList {
+        display: flex !important;
+        padding: 8px 0 !important;
+      }
+      body[data-print-target="practice"] .pq-list-item {
+        break-inside: avoid;
+        box-shadow: none !important;
       }
     }
   </style>
@@ -2409,8 +2521,8 @@
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
           </button>
-          <button type="button" class="print-btn" onclick="window.print()" title="طباعة الصفحة PDF"
-            aria-label="طباعة PDF">
+          <button type="button" class="print-btn" onclick="printQureoSection('current')" title="Generate PDF للقسم الحالي"
+            aria-label="Generate PDF">
             <svg class="btn-vector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 6 2 18 2 18 9"></polyline>
@@ -2421,41 +2533,13 @@
         </div>
       </nav>
 
-      <!-- Teacher Card -->
-      <div class="teacher-hero-profile-card">
-        <div class="thp-avatar-box">
-          <img src="profile.png" alt="المهندسة ريهام جمال" class="thp-avatar">
-          <span class="thp-badge-online">معتمد</span>
-        </div>
-        <div class="thp-info">
-          <div class="thp-pretitle"><svg class="v-icon" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> الدليل العملي التفاعلي لمنصة البرمجة اليابانية</div>
-          <h2 class="thp-title">
-            <span>المهندسة / ريهام جمال</span>
-            <span class="thp-en-name">(Eng / Reham Gamal)</span>
-          </h2>
-          <p class="thp-desc">
-            مؤسسة منصة <b>Semicolon Academy</b> التعليمية • شرح مبسط وتفاعلي لأكواد <b>JavaScript</b> على منصة <b>Qureo (كيرو)</b><br>
-            <span class="thp-highlight">جميع الفصول من الفصل 1 حتى الفصل 16 مرتبة مع إمكانية تشغيل كل كود فورياً داخل وحدة التحكم</span>
-          </p>
-          <div class="thp-features">
-            <span class="thp-feat"><svg class="v-icon sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 12 فصل شرح + 5 فصول مراجعة عملية</span>
-            <span class="thp-feat"><svg class="v-icon sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> تشغيل مباشر لأكواد Console.log</span>
-            <span class="thp-feat"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg> مختبر أكواد تفاعلي (جرّب بنفسك)</span>
-            <span class="thp-feat"><svg class="v-icon sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg> سبورة شرح متاحة وقت الحاجة</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Banner & Search -->
-      <div class="qureo-banner">
-        <div class="qureo-badge"><svg class="v-icon sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> منصة كيرو للبرمجة • Qureo Programming Platform (JavaScript)</div>
-        <h1>ملخص منصة Qureo الشامل — الفصول (1 إلى 16)</h1>
-        <p>
-          مرجعك السريع لفهم البرمجة بلغة JavaScript على منصة كيرو: وحدة التحكم، المتغيرات، الجمل الشرطية، المعاملات المنطقية، الحلقات التكرارية، الدوال، أنواع البيانات، والمصفوفات.
-        </p>
-        <div class="qureo-search-wrap">
+      <!-- Compact Banner & Search -->
+      <div class="qureo-banner" style="padding: 18px 22px; margin-bottom: 14px;">
+        <div class="qureo-badge"><svg class="v-icon sm" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg> م. ريهام جمال • Semicolon Academy • Qureo &amp; TOFAS</div>
+        <h1 style="font-size: 24px; margin: 6px 0 10px;">ملخص Qureo (1 - 16) وامتحانات TOFAS</h1>
+        <div class="qureo-search-wrap" style="margin-top: 4px;">
           <svg class="v-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="qureoSearchInput" placeholder="ابحث داخل فصول Qureo (مثال: console.log، Math.floor، NaN، المصفوفة، else if)..."
+          <input type="text" id="qureoSearchInput" placeholder="ابحث في الفصول (console.log، if، for، function، array)..."
             oninput="filterQureoSearch(this.value)">
           <button type="button" id="qureoSearchClear" class="qureo-search-clear" onclick="clearQureoSearch()">مسح <svg class="v-icon sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
@@ -2463,30 +2547,26 @@
     </header>
 
     <main class="qureo-main-wrap">
-      <!-- Action Bar -->
-      <div class="assess-actions-bar">
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="action-bar-btn btn-practice-jump" onclick="switchQureoTab('practice', document.getElementById('tab-btn-practice'))">
-            <svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-            <span>تدريبات الطلبة (منصة Qureo + TOFAS)</span>
+      <!-- Slim PDF Export & Whiteboard Bar -->
+      <div class="assess-actions-bar" style="padding: 10px 14px; margin-bottom: 14px;">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <button type="button" class="pdf-gen-btn" onclick="printQureoSection('chapters')">
+            <svg class="v-icon sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>Generate PDF — الفصول (1 - 16)</span>
           </button>
-          <button type="button" class="action-bar-btn" onclick="switchQureoTab('tricks', document.getElementById('tab-btn-tricks'))">
-            <svg class="v-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>تريكات توفاس (الحل بالاستبعاد)</span>
+          <button type="button" class="pdf-gen-btn" onclick="printQureoSection('tricks')">
+            <svg class="v-icon sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>Generate PDF — كشكول التريكات</span>
           </button>
-          <button type="button" class="action-bar-btn btn-playground-jump" onclick="switchQureoTab('playground', document.getElementById('tab-btn-playground'))">
-            <svg class="v-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-            <span>افتح مختبر Console التفاعلي</span>
-          </button>
-          <button type="button" class="action-bar-btn btn-launch-draw" onclick="activateDrawingMode()">
-            <svg class="v-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            <span>تشغيل سبورة الرسم والشرح المباشر</span>
+          <button type="button" class="pdf-gen-btn" onclick="printQureoSection('practice')">
+            <svg class="v-icon sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>Generate PDF — الاختبار الحالي</span>
           </button>
         </div>
-        <div style="font-size: 13px; font-weight: 700; color: var(--brand-gold); display:flex; align-items:center; gap:6px;">
-          <svg class="v-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span>اضغط «تشغيل» على أي كود لمشاهدة ناتج وحدة التحكم فوراً</span>
-        </div>
+        <button type="button" class="action-bar-btn btn-launch-draw" onclick="activateDrawingMode()" style="padding: 6px 12px; font-size: 12.5px;">
+          <svg class="v-icon sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>سبورة الشرح</span>
+        </button>
       </div>
 
       <!-- Category Tabs -->
