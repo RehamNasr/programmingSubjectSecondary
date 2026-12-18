@@ -3687,10 +3687,10 @@
     align-items: flex-start;
     gap: 9px;
     padding: 10px 14px;
-    background: rgba(220, 252, 231, 0.85);
-    border-top: 1.5px dashed rgba(22, 163, 74, 0.45);
-    border-right: 4px solid #16a34a;
-    color: #14532d;
+    background: transparent;
+    border-top: 1.5px dashed #cbd5e1;
+    border-right: 3px solid #94a3b8;
+    color: #4b5563;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.85;
@@ -3702,8 +3702,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #16a34a;
-    color: #ffffff;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+    color: #4b5563;
     font-size: 12px;
     font-weight: 900;
     padding: 2px 9px;
@@ -3714,15 +3715,16 @@
   .nb-ans-body {
     flex: 1;
     min-width: 0;
+    color: #4b5563;
   }
   .nb-ans-body b {
-    color: #064e3b;
+    color: #374151;
   }
   .nb-ans-body code {
     direction: ltr;
     unicode-bidi: isolate;
-    background: rgba(15, 23, 42, 0.08);
-    color: #0f172a;
+    background: rgba(100, 116, 139, 0.1);
+    color: #374151;
     padding: 1px 5px;
     border-radius: 4px;
     font-weight: 800;
@@ -3760,6 +3762,121 @@
     .nb-qa-q {
       flex-wrap: wrap;
     }
+  }
+
+  /* Visual Notebook Diagrams & Embedded Illustrations */
+  .nb-media-wrap {
+    margin-top: 10px;
+    background: #ffffff;
+    border: 1.5px solid rgba(30, 58, 138, 0.25);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+  }
+  .nb-media-wrap img,
+  .nb-media-wrap svg {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+  }
+  .nb-media-wrap svg {
+    direction: ltr;
+  }
+  .nb-media-cap {
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .nb-mem-diagram {
+    background: #ffffff;
+    border: 1.5px solid rgba(30, 58, 138, 0.28);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    direction: rtl;
+  }
+  .nb-mem-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #1e1b84;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px dashed rgba(30, 58, 138, 0.22);
+  }
+  .nb-mem-flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 900px) {
+    .nb-mem-flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .nb-mem-flow {
+      grid-template-columns: 1fr;
+    }
+  }
+  .nb-mem-box {
+    border-radius: 11px;
+    padding: 10px;
+    border: 1.5px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+  .nb-mem-box.cache { background: #fef3c7; border-color: #f59e0b; }
+  .nb-mem-box.ram   { background: #dbeafe; border-color: #3b82f6; }
+  .nb-mem-box.rom   { background: #f3e8ff; border-color: #9333ea; }
+  .nb-mem-box.ssd   { background: #dcfce7; border-color: #22c55e; }
+  .nb-mem-box.hdd   { background: #f1f5f9; border-color: #64748b; }
+  .nb-mem-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .nb-mem-ar {
+    font-size: 11.8px;
+    font-weight: 800;
+    color: #334155;
+  }
+  .nb-mem-tag {
+    display: inline-block;
+    margin: 2px auto 0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .nb-mem-tag.temp { background: #fee2e2; color: #991b1b; }
+  .nb-mem-tag.perm { background: #bbf7d0; color: #14532d; }
+  .nb-mem-note {
+    font-size: 11.8px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.55;
+  }
+  .nb-mem-bar {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 12.2px;
+    font-weight: 800;
+    text-align: center;
   }
 
     /* Print View (Generate PDF for Active Week Notebook) */
@@ -3800,7 +3917,9 @@
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      .nb-qa-item {
+      .nb-qa-item,
+      .nb-mem-diagram,
+      .nb-media-wrap {
         break-inside: avoid;
         page-break-inside: avoid;
       }
@@ -6996,6 +7115,79 @@ ASCII (ص 72): نظام ترميز مخصص للأحرف الأبجدية الر
     </div>
     <h4 class="nb-sheet-title">اختبار الأسبوع الثامن (2): الذاكرة الرئيسية (RAM و ROM) ووحدات التخزين الثانوية</h4>
   </div>
+  <!-- Simple Visual Diagram: RAM vs ROM vs Cache vs SSD vs HDD -->
+  <div class="nb-mem-diagram">
+    <div class="nb-mem-title">
+      <span>رسمة توضيحية بسيطة: الفرق بين الذاكرة والتخزين (Cache / RAM / ROM / SSD / HDD)</span>
+      <span style="font-size: 11.5px; color: #475569;">من الأسرع والأقرب للمعالج &larr; إلى التخزين الدائم</span>
+    </div>
+    <svg viewBox="0 0 820 92" style="width:100%; height:auto; display:block; margin-bottom:10px;" aria-label="رسم توضيحي للفرق بين Cache و RAM و ROM و SSD و HDD">
+      <rect x="6" y="8" width="136" height="54" rx="10" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="74" y="31" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#1e1b84">المعالج CPU</text>
+      <text x="74" y="50" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#334155">ينفذ العمليات</text>
+
+      <line x1="142" y1="35" x2="176" y2="35" stroke="#4f46e5" stroke-width="2.5"/>
+      <polygon points="176,30 186,35 176,40" fill="#4f46e5"/>
+
+      <rect x="188" y="8" width="132" height="54" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="254" y="31" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#78350f">Cache</text>
+      <text x="254" y="50" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#92400e">أسرع ذاكرة للمعالج</text>
+
+      <line x1="320" y1="35" x2="354" y2="35" stroke="#3b82f6" stroke-width="2.5"/>
+      <polygon points="354,30 364,35 354,40" fill="#3b82f6"/>
+
+      <rect x="366" y="8" width="142" height="54" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="437" y="31" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#1e3a8a">RAM (رئيسية)</text>
+      <text x="437" y="50" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">مؤقتة للبرامج المفتوحة</text>
+
+      <line x1="508" y1="35" x2="542" y2="35" stroke="#16a34a" stroke-width="2.5"/>
+      <polygon points="542,30 552,35 542,40" fill="#16a34a"/>
+
+      <rect x="554" y="6" width="122" height="28" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="615" y="24" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="900" fill="#14532d">SSD (تخزين سريع)</text>
+      <rect x="554" y="38" width="122" height="28" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+      <text x="615" y="56" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="900" fill="#334155">HDD (تخزين قرصي)</text>
+
+      <rect x="692" y="8" width="122" height="54" rx="10" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+      <text x="753" y="31" text-anchor="middle" font-family="Cairo, sans-serif" font-size="14" font-weight="900" fill="#581c87">ROM (ثابتة)</text>
+      <text x="753" y="50" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#6b21a8">إقلاع BIOS دائم</text>
+
+      <text x="340" y="83" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11.5" font-weight="800" fill="#64748b">السرعة تزيد كلما اقتربنا من المعالج (Cache &gt; RAM &gt; SSD &gt; HDD) | أما ROM فدائمة لبدء التشغيل</text>
+    </svg>
+    <div class="nb-mem-flow">
+      <div class="nb-mem-box cache">
+        <div class="nb-mem-name">Cache</div>
+        <div class="nb-mem-ar">ذاكرة التخزين المؤقت</div>
+        <span class="nb-mem-tag temp">مؤقتة • الأسرع</span>
+        <div class="nb-mem-note">موجودة داخل/بجانب المعالج لحفظ الأوامر المتكررة فوراً.</div>
+      </div>
+      <div class="nb-mem-box ram">
+        <div class="nb-mem-name">RAM</div>
+        <div class="nb-mem-ar">الوصول العشوائي</div>
+        <span class="nb-mem-tag temp">مؤقتة • سريعة</span>
+        <div class="nb-mem-note">تحمل البرامج والملفات المفتوحة الآن وتُمسح عند فصل الكهرباء.</div>
+      </div>
+      <div class="nb-mem-box rom">
+        <div class="nb-mem-name">ROM</div>
+        <div class="nb-mem-ar">القراءة فقط</div>
+        <span class="nb-mem-tag perm">دائمة • لا تُمسح</span>
+        <div class="nb-mem-note">تحتفظ بتعليمات بدء تشغيل الجهاز (BIOS) حتى مع إطفاء الكهرباء.</div>
+      </div>
+      <div class="nb-mem-box ssd">
+        <div class="nb-mem-name">SSD</div>
+        <div class="nb-mem-ar">قرص الحالة الصلبة</div>
+        <span class="nb-mem-tag perm">دائمة • تخزين سريع</span>
+        <div class="nb-mem-note">يحفظ الويندوز والملفات دائماً بشرائح إلكترونية بدون أجزاء متحركة.</div>
+      </div>
+      <div class="nb-mem-box hdd">
+        <div class="nb-mem-name">HDD</div>
+        <div class="nb-mem-ar">القرص الصلب التقليدي</div>
+        <span class="nb-mem-tag perm">دائمة • مساحة كبيرة</span>
+        <div class="nb-mem-note">أقراص ممغنطة متحركة لحفظ الملفات طويلة الأجل لكنه أبطأ من SSD.</div>
+      </div>
+    </div>
+    <div class="nb-mem-bar">الخلاصة: Cache و RAM مؤقتتان للسرعة أثناء التشغيل | ROM تحفظ إقلاع الجهاز | SSD و HDD للتخزين الدائم (و SSD أسرع)</div>
+  </div>
   <div class="nb-qa-list">
 <div class="nb-sec-head"><b>أولاً: أجب عن الأسئلة الآتية:</b></div>
 <div class="nb-qa-item">
@@ -7214,7 +7406,12 @@ ASCII (ص 72): نظام ترميز مخصص للأحرف الأبجدية الر
   </div>
   <div class="nb-qa-ans">
     <span class="nb-ans-badge">الحل:</span>
-    <div class="nb-ans-body"><b>الناقل (Bus):</b> مجموعة مسارات توصيل إلكترونية داخل اللوحة الأم تربط بين المعالج والذاكرة ووحدات الإدخال والإخراج، وتكمن أهميته في نقل البيانات والعناوين وإشارات التحكم بين المكونات بدقة وتزامن.</div>
+    <div class="nb-ans-body"><b>الناقل (Bus):</b> مجموعة مسارات توصيل إلكترونية داخل اللوحة الأم تربط بين المعالج والذاكرة ووحدات الإدخال والإخراج، وتكمن أهميته في نقل البيانات والعناوين وإشارات التحكم بين المكونات بدقة وتزامن.
+      <div class="nb-media-wrap">
+        <img src="bus-architecture.jpg" alt="الناقل (Bus) في هندسة الكمبيوتر وأهميته في نقل البيانات والعناوين وإشارات التحكم" loading="lazy">
+        <div class="nb-media-cap">شكل توضيحي: دور الناقل (Bus) في ربط المعالج والذاكرة والتخزين ووحدات الإدخال والإخراج</div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="nb-sec-head"><b>ثانياً: ضع علامة (✓) أو (✗)، ثم اختر الإجابة الصحيحة:</b></div>
@@ -8185,7 +8382,80 @@ ASCII (ص 72): نظام ترميز مخصص للأحرف الأبجدية الر
   </div>
   <div class="nb-qa-ans">
     <span class="nb-ans-badge">الحل:</span>
-    <div class="nb-ans-body"><b>آلية معالجة Cin:</b> كما في رسم ص 105-106، تقوم الدائرة النصفي الأولى بجمع A و B، ثم تأخذ الدائرة النصفي الثانية ناتجهما وتجمعه مع C<sub>in</sub> لإخراج S النهائي، بينما تدمج بوابة OR ناتجي الترحيل من الدائرتين لإنتاج C<sub>out</sub>.</div>
+    <div class="nb-ans-body">
+      <b>آلية معالجة <code>C<sub>in</sub></code> ببساطة (الجمع على مرحلتين):</b>
+      <br>تخيلها مثل الجمع العادي <b>«ومعانا واحد»</b>؛ وبما أن دائرة الجمع النصفي لا تجمع إلا رقمين فقط، تستخدم دائرة الجمع الكامل <b>دائرتي جمع نصفي + بوابة OR</b>:
+      <br>1. <b>جمع نصفي (1):</b> تجمع <code>A</code> و <code>B</code> أولاً وتخرج <b>مجموعاً مؤقتاً</b> و<b>حمل 1</b>.
+      <br>2. <b>جمع نصفي (2) — هنا تدخل <code>C<sub>in</sub></code>:</b> تأخذ <b>المجموع المؤقت</b> وتجمعه مع <code>C<sub>in</sub></code> القادم من الخانة الأقل لإنتاج <b>المجموع النهائي (<code>S</code>)</b> و<b>حمل 2</b>.
+      <br>3. <b>بوابة <code>OR</code>:</b> تدمج <b>حمل 1</b> مع <b>حمل 2</b> (يكفي وجود 1 في أحدهما) لإخراج <b>النقل للخانة الأعلى (<code>C<sub>out</sub></code>)</b>.
+      <br><b>مثال سريع:</b> لو <code>A=1, B=1, Cin=1</code> ← النصفي (1) يعطي مجموع مؤقت <code>0</code> وحمل <code>1</code>، ثم النصفي (2) يجمع <code>0 + Cin(1)</code> فيعطي <code>S=1</code> وحمل <code>0</code>، وأخيراً بوابة OR تجمع <code>1 OR 0</code> فتخرج <code>Cout=1</code> (أي <code>1+1+1 = 11</code>).
+      <div class="nb-media-wrap">
+        <svg viewBox="0 0 760 220" role="img" aria-label="رسم توضيحي لمكونات دائرة الجمع الكامل ومسار معالجة Cin لإنتاج S و Cout">
+          <defs>
+            <marker id="fa-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+              <polygon points="0 0, 7 3.5, 0 7" fill="#475569"/>
+            </marker>
+          </defs>
+          <!-- Input pills -->
+          <rect x="14" y="22" width="58" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+          <text x="43" y="41" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#92400e">Cin</text>
+
+          <rect x="14" y="70" width="58" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="43" y="89" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="14" font-weight="900" fill="#1e3a8a">A</text>
+
+          <rect x="14" y="106" width="58" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+          <text x="43" y="125" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="14" font-weight="900" fill="#1e3a8a">B</text>
+
+          <!-- Wires: A, B -> HA1 -->
+          <path d="M 72 84 L 130 84" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fa-arrow)"/>
+          <path d="M 72 120 L 130 120" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fa-arrow)"/>
+
+          <!-- Wire: Cin -> HA2 top input (no crossings) -->
+          <path d="M 72 36 L 315 36 L 315 58 L 336 58" stroke="#d97706" stroke-width="2.2" fill="none" marker-end="url(#fa-arrow)"/>
+          <text x="205" y="29" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" font-weight="800" fill="#b45309">النقل القادم من الخانة الأقل</text>
+
+          <!-- Half Adder 1 -->
+          <rect x="134" y="68" width="148" height="72" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="208" y="95" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13.5" font-weight="900" fill="#1e3a8a">جمع نصفي (1)</text>
+          <text x="208" y="114" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="700" fill="#475569">Half Adder 1</text>
+          <text x="208" y="131" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" font-weight="800" fill="#2563eb">يجمع A + B</text>
+
+          <!-- Wire: HA1 temp sum -> HA2 bottom input -->
+          <path d="M 282 88 L 336 88" stroke="#475569" stroke-width="2" fill="none" marker-end="url(#fa-arrow)"/>
+          <text x="309" y="81" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="800" fill="#334155">مؤقت</text>
+
+          <!-- Wire: HA1 carry 1 -> OR bottom input -->
+          <path d="M 282 122 L 306 122 L 306 184 L 542 184" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#fa-arrow)"/>
+          <text x="424" y="177" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" font-weight="800" fill="#475569">حمل 1 (من جمع A و B)</text>
+
+          <!-- Half Adder 2 -->
+          <rect x="340" y="38" width="152" height="76" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+          <text x="416" y="65" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13.5" font-weight="900" fill="#4c1d95">جمع نصفي (2)</text>
+          <text x="416" y="84" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="700" fill="#475569">Half Adder 2</text>
+          <text x="416" y="102" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" font-weight="800" fill="#6d28d9">يجمع المؤقت + Cin</text>
+
+          <!-- Wire: HA2 -> S -->
+          <path d="M 492 58 L 664 58" stroke="#0f766e" stroke-width="2.2" fill="none" marker-end="url(#fa-arrow)"/>
+          <rect x="668" y="42" width="78" height="32" rx="9" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+          <text x="707" y="63" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#115e59">S المجموع</text>
+
+          <!-- Wire: HA2 carry 2 -> OR top input -->
+          <path d="M 492 94 L 516 94 L 516 154 L 542 154" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#fa-arrow)"/>
+          <text x="516" y="129" text-anchor="end" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="800" fill="#475569" dx="-6">حمل 2</text>
+
+          <!-- OR Gate Box -->
+          <rect x="546" y="136" width="96" height="64" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+          <text x="594" y="164" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13.5" font-weight="900" fill="#9a3412">بوابة OR</text>
+          <text x="594" y="184" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="800" fill="#c2410c">حمل 1 أو حمل 2</text>
+
+          <!-- Wire: OR -> Cout -->
+          <path d="M 642 168 L 664 168" stroke="#c2410c" stroke-width="2.2" fill="none" marker-end="url(#fa-arrow)"/>
+          <rect x="668" y="152" width="78" height="32" rx="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+          <text x="707" y="173" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12.5" font-weight="900" fill="#9a3412">Cout النقل</text>
+        </svg>
+        <div class="nb-media-cap">شكل توضيحي مبسط: كيف تعالج دائرة الجمع الكامل المدخل C<sub>in</sub> لإنتاج المجموع S ونقل C<sub>out</sub></div>
+      </div>
+    </div>
   </div>
 </div>
 <div class="nb-sec-head"><b>ثانياً: ضع علامة (✓) أو (✗)، ثم اختر الإجابة الصحيحة:</b></div>
