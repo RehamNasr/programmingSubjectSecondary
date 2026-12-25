@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>✨ Semicolon Academy | مادة البرمجة والذكاء الاصطناعي — الصف الأول الثانوي</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
   <link rel="alternate icon" type="image/png" href="profile.png">
@@ -160,10 +161,12 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
       margin: 0;
+      overflow-x: clip;
       background: var(--bg-page);
       background-image: radial-gradient(circle at 20px 20px, var(--bg-dots) 1.5px, transparent 1.5px);
       background-size: 26px 26px;
@@ -1040,6 +1043,30 @@
       font-size: 20px;
     }
 
+    .u7-svg-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-sub);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      text-align: center;
+      direction: ltr;
+    }
+    .u7-svg-card svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+    }
+    .u7-svg-cap {
+      direction: rtl;
+      margin-top: 6px;
+      font-size: 12.2px;
+      font-weight: 700;
+      color: #334155;
+    }
+
     .cc-table td.icon-cell .icon-badge {
       width: 34px;
       height: 34px;
@@ -1332,78 +1359,266 @@
       margin-top: 4px;
     }
 
-    /* ---------- table of contents ---------- */
+    /* ---------- table of contents (Clean Collapsible Right List) ---------- */
+    .toc-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 6, 0.48);
+      backdrop-filter: blur(2px);
+      z-index: 115;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    body.toc-open .toc-backdrop {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .toc-edge-toggle {
+      position: fixed;
+      right: 22px;
+      bottom: 78px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(135deg, #1e1b28 0%, #100f16 100%);
+      color: var(--brand-gold);
+      border: 2px solid var(--brand-gold);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-family: 'The Year of Handicrafts', 'theyearofhandicrafts', 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.22s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .toc-edge-toggle:hover {
+      background: linear-gradient(135deg, var(--brand-gold) 0%, #d49f0f 100%);
+      color: #050506;
+      transform: translateY(-2px);
+    }
+
+    body.toc-open .toc-edge-toggle {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero-toc-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: var(--bg-card-sub);
+      border: 1.5px solid var(--brand-gold);
+      cursor: pointer;
+      font-family: 'The Year of Handicrafts', 'Cairo', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .hero-toc-nav-btn:hover {
+      background: var(--brand-gold);
+      color: #050506;
+      transform: translateY(-1px);
+    }
+
     .toc {
-      max-width: 920px;
-      margin: 0 auto 50px;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      width: 320px;
+      max-width: calc(100vw - 28px);
+      max-height: calc(100vh - 28px);
+      margin: 0;
       background: var(--bg-card);
-      border: 1.5px solid var(--border-card);
-      border-radius: 18px;
-      padding: 22px 28px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      z-index: 2;
+      border: 1.5px solid var(--brand-gold);
+      border-radius: 16px;
+      padding: 12px 14px 18px;
+      box-shadow: -8px 12px 36px rgba(0, 0, 0, 0.45);
+      z-index: 120;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease;
+      box-sizing: border-box;
+    }
+
+    body.toc-open .toc {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .toc-close-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(215, 14, 33, 0.14);
+      color: var(--brand-red);
+      border: 1px solid rgba(215, 14, 33, 0.38);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: 'The Year of Handicrafts', 'Cairo', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toc-close-btn:hover {
+      background: var(--brand-red);
+      color: #ffffff;
     }
 
     .toc h2 {
       font-family: 'The Year of Handicrafts', 'theyearofhandicrafts', 'Cairo', sans-serif;
       font-weight: 800;
       color: var(--text-primary);
-      font-size: 20px;
-      margin: 0 0 16px;
-      text-align: center;
+      font-size: 16px;
+      margin: 0;
+      text-align: right;
     }
 
     .toc-unit {
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .toc-unit-title {
       font-family: 'The Year of Handicrafts', 'theyearofhandicrafts', 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 13px;
       color: #fff;
       background: linear-gradient(90deg, #1b1924 0%, #2b2838 100%);
-      border-radius: 10px;
-      padding: 8px 14px;
-      margin-bottom: 8px;
-      border-right: 4px solid var(--brand-gold);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin-bottom: 0;
+      border-right: 3px solid var(--brand-gold);
       box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      transition: background 0.2s ease, border-radius 0.2s ease;
+    }
+
+    .toc-unit-title::-webkit-details-marker {
+      display: none;
+    }
+
+    .toc-unit[open] > .toc-unit-title {
+      margin-bottom: 6px;
+    }
+
+    .toc-unit-label {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toc-unit-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .toc-jump-link {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(246, 190, 31, 0.16);
+      border: 1px solid rgba(246, 190, 31, 0.38);
+      border-radius: 6px;
+      padding: 2px 7px;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-jump-link:hover {
+      background: var(--brand-gold);
+      color: #050506;
+    }
+
+    .toc-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--brand-gold);
+      transition: transform 0.2s ease;
+      transform: rotate(90deg);
+    }
+
+    .toc-unit[open] > .toc-unit-title .toc-chevron {
+      transform: rotate(0deg);
     }
 
     .toc-unit-title.cancelled {
       background: #6b6777;
-      border-right: 4px solid #8e8a9c;
+      border-right: 3px solid #8e8a9c;
     }
 
-    .toc-unit-title a {
-      color: #fff;
-      text-decoration: none;
-      display: block;
+    .toc-unit-title.cancelled .toc-chevron {
+      color: #e2e8f0;
     }
 
-    .toc-unit-title a:hover {
-      text-decoration: underline;
+    .toc-all-btn {
+      background: var(--bg-card-sub);
+      color: var(--text-primary);
+      border: 1px solid var(--border-sub);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-family: 'The Year of Handicrafts', 'Cairo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-all-btn:hover {
+      border-color: var(--brand-gold);
+    }
+
+    .toc-top-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .toc-lessons {
       list-style: none;
       margin: 0;
-      padding: 0 12px 0 0;
+      padding: 0 8px 0 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .toc-lessons li {
-      font-size: 13.5px;
+      font-size: 12.5px;
       color: var(--text-primary);
-      padding: 5px 12px;
-      border-radius: 8px;
+      padding: 5px 9px;
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       transition: background 0.15s ease;
     }
 
@@ -1412,7 +1627,7 @@
     }
 
     .toc-lessons li.included:hover {
-      opacity: 0.9;
+      border-right: 2px solid var(--brand-gold);
     }
 
     .toc-lessons li.cancelled {
@@ -1424,9 +1639,9 @@
     .toc-badge {
       font-family: 'The Year of Handicrafts', 'theyearofhandicrafts', 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 10.5px;
-      border-radius: 6px;
-      padding: 2px 8px;
+      font-size: 10px;
+      border-radius: 5px;
+      padding: 1px 6px;
       text-decoration: none;
       white-space: nowrap;
     }
@@ -1442,12 +1657,17 @@
     }
 
     .toc-top-row {
+      position: sticky;
+      top: -12px;
+      z-index: 5;
+      background: var(--bg-card);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0;
+      margin: -10px 0 10px;
+      border-bottom: 1.5px dashed var(--border-sub);
     }
 
     .print-btn {
@@ -1512,14 +1732,12 @@
       .print-btn,
       .theme-toggle-btn,
       .ans-global-toggle-btn,
-      .back-to-top-btn {
+      .back-to-top-btn,
+      .toc,
+      .toc-edge-toggle,
+      .toc-backdrop,
+      .hero-toc-nav-btn {
         display: none !important;
-      }
-
-      .toc {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        background: #fff !important;
       }
 
       .node {
@@ -1611,11 +1829,22 @@
       body[data-print-target="u6-l5"] #u6-l5,
       body[data-print-target="u6-l6"] #u6-l6,
       body[data-print-target="u6-l8"] #u6-l8,
-      body[data-print-target="u6-l10"] #u6-l10 {
+      body[data-print-target="u6-l10"] #u6-l10,
+      body[data-print-target="u7-l1"] #u7-l1,
+      body[data-print-target="u7-l2"] #u7-l2,
+      body[data-print-target="u7-l3"] #u7-l3 {
         display: block !important;
       }
 
-      .lesson-print-btn {
+      .u7-svg-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .lesson-print-btn,
+      .lesson-actions-row,
+      .lesson-yt-btn,
+      .lesson-yt-drawer {
         display: none !important;
       }
 
@@ -1644,7 +1873,202 @@
       box-shadow: 0 5px 14px rgba(36, 99, 156, 0.4);
     }
 
-    .toc,
+    .lesson-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .lesson-actions-row .lesson-print-btn {
+      margin-top: 0;
+    }
+
+    .lesson-yt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'The Year of Handicrafts', 'theyearofhandicrafts', 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .lesson-yt-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 15px rgba(220, 38, 38, 0.48);
+    }
+
+    .lesson-yt-btn.active {
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.45);
+    }
+
+    .lesson-yt-drawer {
+      display: none;
+      max-width: 720px;
+      margin: 14px auto 0;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(220, 38, 38, 0.4);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-md);
+      text-align: right;
+    }
+
+    .lesson-yt-drawer.open {
+      display: block;
+    }
+
+    .lesson-yt-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--border-sub);
+    }
+
+    .lesson-yt-drawer-title {
+      font-size: 13.8px;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lesson-yt-open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .lesson-yt-open-link:hover {
+      background: #b91c1c;
+    }
+
+    .lesson-yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .lesson-yt-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .lesson-yt-playlist-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card-sub);
+      border: 1px solid var(--border-sub);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .lesson-yt-playlist-note {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .lesson-yt-thumb-card {
+      display: block;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-sub);
+      background: #0b0f19;
+      text-decoration: none;
+    }
+
+    .lesson-yt-thumb-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      opacity: 0.88;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .lesson-yt-thumb-card:hover img {
+      transform: scale(1.02);
+      opacity: 1;
+    }
+
+    .lesson-yt-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(5, 5, 6, 0.2) 0%, rgba(5, 5, 6, 0.78) 100%);
+      text-align: center;
+    }
+
+    .lesson-yt-play-circle {
+      width: 68px;
+      height: 48px;
+      border-radius: 14px;
+      background: #dc2626;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.55);
+    }
+
+    .lesson-yt-thumb-caption {
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .lesson-yt-thumb-sub {
+      color: #e2e8f0;
+      font-size: 11.8px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.78);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
     .unit-title,
     .lesson-block,
     .credit {
@@ -1836,10 +2260,6 @@
 
     .page-header {
       animation: fadeInUp 0.7s ease-out both;
-    }
-
-    .toc {
-      animation: fadeInUp 0.75s 0.1s ease-out both;
     }
 
     .unit-title {
@@ -2998,6 +3418,9 @@
         </a>
 
         <div class="hero-nav-actions">
+          <button type="button" class="hero-toc-nav-btn" onclick="toggleToc()" aria-controls="toc" aria-expanded="false">
+            <span>📋 الفهرس</span>
+          </button>
           <a href="assessments.html" class="hero-assess-nav-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 20px; font-size: 13.5px; font-weight: 700; color: #050506; background: linear-gradient(135deg, #fef08a, #eab308); text-decoration: none; border: 1px solid rgba(234, 179, 8, 0.4); box-shadow: 0 4px 15px rgba(234, 179, 8, 0.25); font-family: 'The Year of Handicrafts', 'Cairo', sans-serif; transition: transform 0.2s, box-shadow 0.2s;">
             <span>📝 التقييمات المدرسية (1 - 13)</span>
           </a>
@@ -3063,19 +3486,30 @@
     </div>
   </header>
 
-  <div class="toc" id="toc">
+  <button type="button" class="toc-edge-toggle" id="tocEdgeToggle" onclick="toggleToc()" aria-controls="toc" aria-expanded="false" title="فتح فهرس الوحدات والدروس">
+    <span>📋</span>
+    <span>الفهرس</span>
+  </button>
+  <div class="toc-backdrop" id="tocBackdrop" onclick="toggleToc(false)" aria-hidden="true"></div>
+
+  <aside class="toc" id="toc" aria-label="فهرس الوحدات والدروس المقررة">
     <div class="toc-top-row">
-      <h2 style="margin:0; width:100%; text-align:center;">📋 فهرس الوحدات والدروس المقررة</h2>
+      <h2>📋 فهرس المنهج</h2>
+      <div class="toc-top-actions">
+        <button type="button" class="toc-all-btn" id="tocAllBtn" onclick="toggleAllTocUnits()">فتح الكل</button>
+        <button type="button" class="toc-close-btn" onclick="toggleToc(false)" aria-label="إغلاق الفهرس">✕ إغلاق</button>
+      </div>
     </div>
 
-    <div class="toc-unit" style="border: 1.5px solid rgba(234, 179, 8, 0.5); background: linear-gradient(135deg, rgba(30, 24, 15, 0.95), rgba(18, 14, 10, 0.98)); box-shadow: 0 8px 25px rgba(234, 179, 8, 0.15);">
-      <div class="toc-unit-title" style="color: #fef08a;">
-        <a href="assessments.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: space-between; width: 100%;">
-          <span>📝 التقييمات المدرسية الأسبوعية الرسمية (الأسابيع 1 إلى 13)</span>
-          <span class="toc-badge yes" style="background: rgba(234, 179, 8, 0.2); border-color: #eab308; color: #fef08a;">صفحة مستقلة ↗</span>
-        </a>
-      </div>
-      <ul class="toc-lessons" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0; list-style: none;">
+    <details class="toc-unit" style="border: 1.5px solid rgba(234, 179, 8, 0.5); border-radius: 10px; padding: 4px; background: linear-gradient(135deg, rgba(30, 24, 15, 0.95), rgba(18, 14, 10, 0.98));">
+      <summary class="toc-unit-title" style="color: #fef08a; background: transparent; box-shadow: none;">
+        <span class="toc-unit-label">📝 التقييمات المدرسية (1 إلى 13)</span>
+        <span class="toc-unit-meta">
+          <a href="assessments.html" class="toc-jump-link" onclick="event.stopPropagation()">صفحة مستقلة ↗</a>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
+      <ul class="toc-lessons" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 6px 6px 6px; list-style: none;">
         <li class="included"><a href="assessments.html#pane-assess-w1">الأسبوع 1</a></li>
         <li class="included"><a href="assessments.html#pane-assess-w2">الأسبوع 2</a></li>
         <li class="included"><a href="assessments.html#pane-assess-w3">الأسبوع 3</a></li>
@@ -3090,42 +3524,61 @@
         <li class="included"><a href="assessments.html#pane-assess-w12">الأسبوع 12</a></li>
         <li class="included"><a href="assessments.html#pane-assess-w13">الأسبوع 13</a></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="toc-unit" style="border: 1.5px solid rgba(192, 132, 252, 0.5); background: linear-gradient(135deg, rgba(24, 16, 42, 0.95), rgba(13, 10, 24, 0.98)); box-shadow: 0 8px 25px rgba(147, 51, 234, 0.16);">
-      <div class="toc-unit-title" style="color: #e9d5ff; border-right-color: #c084fc;">
-        <a href="qureo.html" style="color: inherit; text-decoration: none; display: flex; align-items: center; justify-content: space-between; width: 100%;">
-          <span style="display:inline-flex; align-items:center; gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg> منصة كيرو (Qureo) — ملخص JavaScript التفاعلي (الفصول 1 إلى 16)</span>
-          <span class="toc-badge yes" style="background: rgba(168, 85, 247, 0.22); border-color: #c084fc; color: #e9d5ff;">صفحة مستقلة ↗</span>
-        </a>
-      </div>
-      <ul class="toc-lessons" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 0; list-style: none;">
+    <details class="toc-unit" style="border: 1.5px solid rgba(192, 132, 252, 0.5); border-radius: 10px; padding: 4px; background: linear-gradient(135deg, rgba(24, 16, 42, 0.95), rgba(13, 10, 24, 0.98));">
+      <summary class="toc-unit-title" style="color: #e9d5ff; border-right-color: #c084fc; background: transparent; box-shadow: none;">
+        <span class="toc-unit-label">💻 منصة كيرو Qureo (1 إلى 16)</span>
+        <span class="toc-unit-meta">
+          <a href="qureo.html" class="toc-jump-link" style="color:#e9d5ff; border-color:#c084fc; background:rgba(168,85,247,0.22);" onclick="event.stopPropagation()">صفحة مستقلة ↗</a>
+          <span class="toc-chevron" style="color:#e9d5ff;">▾</span>
+        </span>
+      </summary>
+      <ul class="toc-lessons" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; list-style: none;">
         <li class="included"><a href="qureo.html#pane-qureo-all">جميع الفصول (1 - 16)</a></li>
         <li class="included"><a href="qureo.html#pane-qureo-playground">مختبر Console التفاعلي</a></li>
-        <li class="included"><a href="qureo.html#pane-qureo-practice">أسئلة تدريب الطلبة وTOFAS (200 سؤال: 5 اختبارات + Qureo)</a></li>
+        <li class="included"><a href="qureo.html#pane-qureo-practice">أسئلة تدريب الطلبة وTOFAS (200 سؤال)</a></li>
         <li class="included"><a href="qureo.html#pane-qureo-tricks">تريكات توفاس (الحل السريع بالاستبعاد)</a></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="toc-unit">
-      <div class="toc-unit-title"><a href="#unit1">📘 الوحدة الأولى: ما هي المعلومات؟</a></div>
+    <details class="toc-unit">
+      <summary class="toc-unit-title">
+        <span class="toc-unit-label">📘 الوحدة الأولى: ما هي المعلومات؟</span>
+        <span class="toc-unit-meta">
+          <a href="#unit1" class="toc-jump-link" onclick="event.stopPropagation(); toggleToc(false);">انتقال ↗</a>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
       <ul class="toc-lessons">
         <li class="included"><a href="#u1-l1">الدرس 1: المعلومات والوسائط</a></li>
         <li class="included"><a href="#u1-l2">الدرس 2: أخلاقيات المعلومات</a></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="toc-unit">
-      <div class="toc-unit-title"><a href="#unit2">📗 الوحدة الثانية: القوانين والحقوق في مجتمع المعلومات</a></div>
+    <details class="toc-unit">
+      <summary class="toc-unit-title">
+        <span class="toc-unit-label">📗 الوحدة الثانية: القوانين والحقوق في مجتمع المعلومات</span>
+        <span class="toc-unit-meta">
+          <a href="#unit2" class="toc-jump-link" onclick="event.stopPropagation(); toggleToc(false);">انتقال ↗</a>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
       <ul class="toc-lessons">
         <li class="included"><a href="#u2-l1">الدرس 1: البيانات الشخصية</a></li>
         <li class="included"><a href="#u2-l2">الدرس 2: حقوق الملكية الفكرية</a></li>
         <li class="included"><a href="#u2-l3">الدرس 3: استخدام المعلومات والكشف عنها</a></li>
       </ul>
-    </div>
+    </details>
 
-        <div class="toc-unit">
-      <div class="toc-unit-title"><a href="#unit3">🛡️ الوحدة الثالثة: أمن المعلومات</a></div>
+    <details class="toc-unit">
+      <summary class="toc-unit-title">
+        <span class="toc-unit-label">🛡️ الوحدة الثالثة: أمن المعلومات</span>
+        <span class="toc-unit-meta">
+          <a href="#unit3" class="toc-jump-link" onclick="event.stopPropagation(); toggleToc(false);">انتقال ↗</a>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
       <ul class="toc-lessons">
         <li class="included"><a href="#u3-l1">الدرس 1: تهديدات وإجراءات مواجهة أمن المعلومات (1)</a></li>
         <li class="included"><a href="#u3-l2">الدرس 2: التهديدات والتدابير المضادة في أمن المعلومات (2)</a></li>
@@ -3133,28 +3586,44 @@
         <li class="included"><a href="#u3-l4">الدرس 4: تقنيات المعلومات للسلامة (1) — التشفير</a></li>
         <li class="included"><a href="#u3-l5">الدرس 5: تقنيات المعلومات للسلامة (2) — التوقيع الرقمي و SSL/TLS</a></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="toc-unit">
-      <div class="toc-unit-title cancelled">💻 الوحدة الرابعة: تكنولوجيا المعلومات والمجتمع — <span
-          class="toc-badge no">ملغاة بالكامل</span></div>
+    <details class="toc-unit">
+      <summary class="toc-unit-title cancelled">
+        <span class="toc-unit-label">💻 الوحدة الرابعة: تكنولوجيا المعلومات والمجتمع</span>
+        <span class="toc-unit-meta">
+          <span class="toc-badge no">ملغاة</span>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
       <ul class="toc-lessons">
         <li class="cancelled">الدرس 1: تطور تكنولوجيا المعلومات <span class="toc-badge no">ملغي</span></li>
       </ul>
-    </div>
+    </details>
 
-    <div class="toc-unit">
-      <div class="toc-unit-title cancelled">📡 الوحدة الخامسة: الاتصالات — <span class="toc-badge no">ملغاة
-          بالكامل</span></div>
+    <details class="toc-unit">
+      <summary class="toc-unit-title cancelled">
+        <span class="toc-unit-label">📡 الوحدة الخامسة: الاتصالات</span>
+        <span class="toc-unit-meta">
+          <span class="toc-badge no">ملغاة</span>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
       <ul class="toc-lessons">
         <li class="cancelled">الدرس 1: تطوير وسائل الاتصال <span class="toc-badge no">ملغي</span></li>
         <li class="cancelled">الدرس 2: الاتصال وأشكاله <span class="toc-badge no">ملغي</span></li>
         <li class="cancelled">الدرس 3: الإنترنت والاتصالات <span class="toc-badge no">ملغي</span></li>
       </ul>
-    </div>
+    </details>
 
-        <div class="toc-unit">
-      <div class="toc-unit-title"><a href="#unit6">🔢 الوحدة السادسة: تصميم المعلومات</a></div>
+    <details class="toc-unit">
+      <summary class="toc-unit-title">
+        <span class="toc-unit-label">🔢 الوحدة السادسة: تصميم المعلومات</span>
+        <span class="toc-unit-meta">
+          <a href="#unit6" class="toc-jump-link" onclick="event.stopPropagation(); toggleToc(false);">انتقال ↗</a>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
       <ul class="toc-lessons">
         <li class="included"><a href="#u6-l2">الدرس 2: النظام الثنائي وكمية البيانات</a></li>
         <li class="included"><a href="#u6-l3">الدرس 3: النظام السادس عشر (Hexadecimal)</a></li>
@@ -3164,8 +3633,23 @@
         <li class="included"><a href="#u6-l8">الدرس 8: التمثيل الرقمي للصور</a></li>
         <li class="included"><a href="#u6-l10">الدرس 10: 10-6 تصميم البيانات والتصميم الشامل ومبدأ LATCH</a></li>
       </ul>
-    </div>
-  </div>
+    </details>
+
+    <details class="toc-unit" open>
+      <summary class="toc-unit-title">
+        <span class="toc-unit-label">🖥️ الوحدة السابعة: الكمبيوترات</span>
+        <span class="toc-unit-meta">
+          <a href="#unit7" class="toc-jump-link" onclick="event.stopPropagation(); toggleToc(false);">انتقال ↗</a>
+          <span class="toc-chevron">▾</span>
+        </span>
+      </summary>
+      <ul class="toc-lessons">
+        <li class="included"><a href="#u7-l1">الدرس 1: 7-1 بنية الكمبيوتر</a></li>
+        <li class="included"><a href="#u7-l2">الدرس 2: 7-2 برامج الكمبيوتر</a></li>
+        <li class="included"><a href="#u7-l3">الدرس 3: 7-3 الدوائر المنطقية</a></li>
+      </ul>
+    </details>
+  </aside>
 
     <div class="unit-title" id="unit1">📘 الوحدة الأولى: ما هي المعلومات؟</div>
 
@@ -9876,6 +10360,1542 @@
   </div>
 
 
+  <div class="unit-title" id="unit7">🖥️ الوحدة السابعة: الكمبيوترات</div>
+
+  <!-- =================== UNIT 7 - LESSON 1 =================== -->
+  <div class="lesson-block" id="u7-l1">
+    <div class="root-node">
+      <div class="num">الدرس 1 (7-1)</div>
+      <h2>🖥️ بنية الكمبيوتر</h2>
+      <button type="button" class="lesson-print-btn" onclick="printLesson('u7-l1')">🖨️ طباعة هذا الدرس</button>
+    </div>
+    <div class="trunk"></div>
+
+    <div class="branches cols-2">
+
+      <!-- BRANCH A -->
+      <div class="branch-col">
+        <div class="branch-head blue">⚙️ أ. المكونات الخمسة الرئيسية للحاسوب</div>
+        <div class="spine">
+
+          <div class="node">
+            <div class="term">(1) الأجهزة <span class="en">(Hardware)</span> و(2) الأجهزة الطرفية <span class="en">(Peripheral devices)</span></div>
+            <div class="def"><b>الأجهزة:</b> مثل وحدة الكمبيوتر الرئيسية والأجهزة الطرفية.<br>
+            <b>الأجهزة الطرفية <span class="en">(Peripheral devices)</span>:</b> أجهزة تُستخدم عن طريق توصيلها بجهاز كمبيوتر.</div>
+            <div class="example">أمثلة: لوحة المفاتيح، الفأرة، الشاشة، الطابعة، إلخ.</div>
+          </div>
+
+          <div class="node">
+            <div class="term">(3) المكونات الرئيسية الخمسة للكمبيوتر</div>
+            <div class="def">يتكون الكمبيوتر من المكونات الخمسة التالية: <b>(وحدة التحكم)</b>، <b>(وحدة الحساب والمنطق)</b>، <b>(وحدة التخزين)</b>، <b>(وحدة الإدخال)</b>، و<b>(وحدة الإخراج)</b>.<br>
+            • تُشار إلى <b>وحدة التحكم</b> و<b>وحدة الحساب والمنطق</b> معاً باسم <b>المعالج <span class="en">(Processor)</span></b> أو <b>وحدة المعالجة المركزية <span class="en">(CPU)</span></b>.</div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>خمسة مكونات رئيسية</th>
+                  <th>الوظيفة</th>
+                  <th>مثال على مكون رئيسي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="name-cell">وحدة التحكم</td>
+                  <td>ينفذ التعليمات <span class="en">(instructions)</span> ويُصدر الأوامر <span class="en">(commands)</span> لكل وظيفة.</td>
+                  <td><span class="en">CPU (CU)</span></td>
+                </tr>
+                <tr>
+                  <td class="name-cell">وحدة الحساب والمنطق</td>
+                  <td>يؤدي الحسابات <span class="en">(calculations)</span>.</td>
+                  <td><span class="en">CPU (ALU)</span></td>
+                </tr>
+                <tr>
+                  <td class="name-cell" colspan="3" style="background: var(--bg-card-sub); color: var(--text-primary);">جهاز التخزين (ينقسم إلى قسمين):</td>
+                </tr>
+                <tr>
+                  <td class="name-cell">وحدة الذاكرة الرئيسية (الذاكرة)</td>
+                  <td>يخزن مؤقتاً <span class="en">(Temporarily)</span> البرامج والبيانات، إلخ.</td>
+                  <td><span class="en">RAM</span></td>
+                </tr>
+                <tr>
+                  <td class="name-cell">ذاكرة التخزين الثانوية (التخزين)</td>
+                  <td>لتخزين البرامج والبيانات على المدى الطويل <span class="en">(long-term)</span>.</td>
+                  <td>قرص صلب، <span class="en">SSD</span>، ذاكرة <span class="en">USB</span></td>
+                </tr>
+                <tr>
+                  <td class="name-cell">جهاز الإدخال</td>
+                  <td>يُدخل <span class="en">(inputs)</span> البيانات من مصادر خارجية.</td>
+                  <td>لوحة المفاتيح، الفأرة، الماسح الضوئي</td>
+                </tr>
+                <tr>
+                  <td class="name-cell">جهاز الإخراج</td>
+                  <td>يُخرج <span class="en">(outputs)</span> المعلومات خارج الكمبيوتر.</td>
+                  <td>شاشة، طابعة</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="node">
+            <div class="term">(4) واجهة التوصيل <span class="en">(Interface)</span></div>
+            <div class="def">مكون يتوسط تبادل المعلومات، ويتم استخدامه لتوصيل الكمبيوتر الرئيسي والأجهزة الطرفية.</div>
+            <div class="sub-spine">
+              <div class="sub-node"><b>[1] USB:</b> الواجهة الأكثر استخداماً للأجهزة الطرفية للكمبيوتر (متوافق مع الطابعات ولوحات المفاتيح ومحركات الأقراص الصلبة الخارجية).</div>
+              <div class="sub-node red-tint"><b>[2] HDMI:</b> معيار اتصال يسمح بنقل الفيديو والصوت والبيانات الأخرى عبر كابل واحد (متوافق مع أجهزة التلفزيون الرقمية ومعدات الصوت).</div>
+              <div class="sub-node green-tint"><b>[3] Ethernet:</b> معيار اتصال يُستخدم في الشبكات المحلية السلكية في المنزل والمكتب (متوافق مع الأجهزة مثل المحاور وأجهزة التوجيه).</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BRANCH B -->
+      <div class="branch-col">
+        <div class="branch-head red">🔄 ب. علاقة المكونات الخمسة وتدفق البيانات والتحكم</div>
+        <div class="spine">
+
+          <div class="node">
+            <div class="term">مخطط علاقة المكونات الخمسة للكمبيوتر <span class="en">(ص 97)</span></div>
+            <div class="def">يوضح المخطط كيف يسيطر <b>تدفق التحكم (سهم متصل)</b> من <b>وحدة التحكم (CU)</b> على باقي المكونات، بينما يتحرك <b>تدفق البيانات (سهم متقطع)</b> من جهاز الإدخال إلى الذاكرة الرئيسية ثم يتبادل مع وحدة الحساب (ALU) والتخزين الثانوي ليخرج أخيراً عبر جهاز الإخراج.</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 680 300" role="img" aria-label="علاقة المكونات الرئيسية الخمسة للكمبيوتر وتدفق البيانات وتدفق التحكم">
+                <defs>
+                  <marker id="u7-l1-ctrl" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#1e293b"/>
+                  </marker>
+                  <marker id="u7-l1-data" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#2563eb"/>
+                  </marker>
+                </defs>
+                <!-- CPU container -->
+                <rect x="200" y="18" width="280" height="118" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+                <rect x="315" y="6" width="50" height="22" rx="4" fill="#ffffff"/>
+                <text x="340" y="21" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#0f172a">CPU</text>
+                <!-- CU -->
+                <rect x="235" y="34" width="210" height="36" rx="18" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.6"/>
+                <text x="340" y="57" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#1e1b84">وحدة التحكم (CU)</text>
+                <!-- ALU -->
+                <rect x="235" y="88" width="210" height="36" rx="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+                <text x="340" y="111" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#1e3a8a">وحدة الحساب والمنطق (ALU)</text>
+                <!-- Storage container -->
+                <rect x="200" y="152" width="280" height="118" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+                <text x="340" y="286" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12.5" font-weight="800" fill="#334155">جهاز تخزين</text>
+                <!-- Main Memory -->
+                <rect x="235" y="166" width="210" height="36" rx="18" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/>
+                <text x="340" y="189" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#14532d">الذاكرة الرئيسية (RAM)</text>
+                <!-- Secondary Storage -->
+                <rect x="235" y="220" width="210" height="36" rx="18" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+                <text x="340" y="243" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#78350f">الذاكرة الثانوية (HDD / SSD)</text>
+                <!-- Input & Output (Right to Left visually matches Arabic textbook or Input left/Output right; keep clear labels) -->
+                <rect x="24" y="166" width="142" height="36" rx="18" fill="#fce7f3" stroke="#be185d" stroke-width="1.6"/>
+                <text x="95" y="189" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#831843">جهاز إدخال</text>
+                <rect x="514" y="166" width="142" height="36" rx="18" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.6"/>
+                <text x="585" y="189" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0c4a6e">جهاز إخراج</text>
+
+                <!-- Control flow arrows (solid) -->
+                <path d="M 340 70 L 340 85" stroke="#1e293b" stroke-width="1.8" fill="none" marker-end="url(#u7-l1-ctrl)"/>
+                <path d="M 235 52 L 95 52 L 95 162" stroke="#1e293b" stroke-width="1.6" fill="none" marker-end="url(#u7-l1-ctrl)"/>
+                <path d="M 445 52 L 585 52 L 585 162" stroke="#1e293b" stroke-width="1.6" fill="none" marker-end="url(#u7-l1-ctrl)"/>
+                <path d="M 235 58 L 182 58 L 182 178 L 231 178" stroke="#1e293b" stroke-width="1.5" fill="none" marker-end="url(#u7-l1-ctrl)"/>
+                <path d="M 235 46 L 172 46 L 172 238 L 231 238" stroke="#1e293b" stroke-width="1.5" fill="none" marker-end="url(#u7-l1-ctrl)"/>
+
+                <!-- Data flow arrows (dashed) -->
+                <path d="M 166 184 L 231 184" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#u7-l1-data)"/>
+                <path d="M 445 184 L 510 184" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4" fill="none" marker-end="url(#u7-l1-data)"/>
+                <path d="M 326 166 L 326 128" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#u7-l1-data)"/>
+                <path d="M 354 124 L 354 162" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#u7-l1-data)"/>
+                <path d="M 326 220 L 326 206" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#u7-l1-data)"/>
+                <path d="M 354 202 L 354 216" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#u7-l1-data)"/>
+
+                <!-- Legend -->
+                <line x1="510" y1="252" x2="555" y2="252" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,4"/>
+                <text x="612" y="256" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="800" fill="#1d4ed8">تدفق البيانات</text>
+                <line x1="510" y1="274" x2="555" y2="274" stroke="#1e293b" stroke-width="1.8"/>
+                <text x="612" y="278" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">تدفق التحكم</text>
+              </svg>
+              <div class="u7-svg-cap">علاقة المكونات الرئيسية الخمسة للكمبيوتر (كتاب المدرسة ص 97)</div>
+            </div>
+          </div>
+
+          <div class="node">
+            <div class="term">مفاتيح الحل السريع في الرسم</div>
+            <div class="sub-spine">
+              <div class="sub-node"><b>تدفق التحكم (سهم متصل):</b> يخرج دائماً من <b>وحدة التحكم (CU)</b> ويتجه نحو جميع الوحدات الأخرى.</div>
+              <div class="sub-node red-tint"><b>بداية تدفق البيانات (سهم متقطع):</b> يبدأ من <b>جهاز الإدخال</b> متجهاً مباشرة إلى <b>الذاكرة الرئيسية</b>، وينتهي عند <b>جهاز الإخراج</b>.</div>
+              <div class="sub-node green-tint"><b>جهاز التخزين:</b> العلوي المتصل مباشرة بالإدخال والإخراج هو <b>الذاكرة الرئيسية (RAM)</b>، والسفلي المتبادل معها هو <b>الذاكرة الثانوية</b>.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Quiz & Assessment Card for u7-l1 -->
+    <div class="lesson-quiz-wrap" id="quiz-wrap-u7-l1">
+      <div class="quiz-header">
+        <div class="quiz-title-box">
+          <h3>📝 بنك الأسئلة والتقييمات التفاعلية — الوحدة السابعة - الدرس 1: بنية الكمبيوتر (7-1)</h3>
+          <p>أسئلة شاملة على المكونات الخمسة الرئيسية، المعالج، الذاكرة، واجهات التوصيل، وتدفق البيانات والتحكم</p>
+        </div>
+        <div class="quiz-header-actions">
+          <div class="quiz-score-badge" id="score-u7-l1">🎯 النتيجة: 0 / 8</div>
+          <button type="button" class="quiz-reset-btn" onclick="resetQuiz('u7-l1')">🔄 إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <div class="quiz-filters">
+        <button type="button" class="quiz-filter-btn active" onclick="filterQuiz('u7-l1', 'all', this)">⭐ جميع الأسئلة (10)</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l1', 'mcq', this)">🔘 اختيار من متعدد</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l1', 'tf', this)">✔️ صح أو خطأ</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l1', 'term', this)">🏷️ مصطلحات وأكمل</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l1', 'ministry', this)">📋 تدريبات وأسئلة مهمة</button>
+      </div>
+
+      <div class="quiz-questions-list" id="qlist-u7-l1">
+
+        <div class="q-card" data-type="mcq" id="q-u7-l1-1">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س1:</b> يُشار إلى <b>وحدة التحكم</b> و<b>وحدة الحساب والمنطق</b> معاً باسم:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '1', 'وحدة التحكم + وحدة الحساب والمنطق يشكلان معاً المعالج (Processor) أو وحدة المعالجة المركزية (CPU).')"><span>أ) المعالج (Processor / CPU)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '1', 'وحدة التحكم + وحدة الحساب والمنطق يشكلان معاً المعالج (Processor) أو وحدة المعالجة المركزية (CPU).')"><span>ب) الذاكرة الرئيسية (RAM)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '1', 'وحدة التحكم + وحدة الحساب والمنطق يشكلان معاً المعالج (Processor) أو وحدة المعالجة المركزية (CPU).')"><span>ج) الأجهزة الطرفية</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '1', 'وحدة التحكم + وحدة الحساب والمنطق يشكلان معاً المعالج (Processor) أو وحدة المعالجة المركزية (CPU).')"><span>د) ذاكرة التخزين الثانوية</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-1"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l1-2">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س2:</b> المكون الرئيسي المسؤول عن تنفيذ التعليمات (Instructions) وإصدار الأوامر (Commands) لكل وظيفة هو:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '2', 'وحدة التحكم (CU) تنفذ التعليمات وتصدر الأوامر وتوجه تدفق التحكم نحو جميع الأجهزة.')"><span>أ) وحدة التحكم (CU)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '2', 'وحدة التحكم (CU) تنفذ التعليمات وتصدر الأوامر وتوجه تدفق التحكم نحو جميع الأجهزة.')"><span>ب) وحدة الحساب والمنطق (ALU)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '2', 'وحدة التحكم (CU) تنفذ التعليمات وتصدر الأوامر وتوجه تدفق التحكم نحو جميع الأجهزة.')"><span>ج) الذاكرة الرئيسية (RAM)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '2', 'وحدة التحكم (CU) تنفذ التعليمات وتصدر الأوامر وتوجه تدفق التحكم نحو جميع الأجهزة.')"><span>د) جهاز الإدخال</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-2"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l1-3">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س3:</b> أيٌّ مما يلي يُعد مثالاً على <b>وحدة الذاكرة الرئيسية</b> التي تخزن البيانات والبرامج مؤقتاً (Temporarily)؟</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '3', 'ذاكرة RAM هي وحدة الذاكرة الرئيسية وتخزن البرامج والبيانات مؤقتاً.')"><span>أ) RAM</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '3', 'ذاكرة RAM هي وحدة الذاكرة الرئيسية وتخزن البرامج والبيانات مؤقتاً.')"><span>ب) SSD</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '3', 'ذاكرة RAM هي وحدة الذاكرة الرئيسية وتخزن البرامج والبيانات مؤقتاً.')"><span>ج) القرص الصلب (HDD)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '3', 'ذاكرة RAM هي وحدة الذاكرة الرئيسية وتخزن البرامج والبيانات مؤقتاً.')"><span>د) ذاكرة USB</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-3"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l1-4">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س4:</b> معيار اتصال يسمح بنقل الفيديو والصوت والبيانات الأخرى عبر كابل واحد، ويتوافق مع أجهزة التلفزيون الرقمية ومعدات الصوت:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '4', 'HDMI هو معيار الاتصال المسؤول عن نقل الفيديو والصوت والبيانات معاً عبر كابل واحد.')"><span>أ) USB</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '4', 'HDMI هو معيار الاتصال المسؤول عن نقل الفيديو والصوت والبيانات معاً عبر كابل واحد.')"><span>ب) HDMI</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '4', 'HDMI هو معيار الاتصال المسؤول عن نقل الفيديو والصوت والبيانات معاً عبر كابل واحد.')"><span>ج) Ethernet</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '4', 'HDMI هو معيار الاتصال المسؤول عن نقل الفيديو والصوت والبيانات معاً عبر كابل واحد.')"><span>د) ALU</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-4"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l1-5">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س5:</b> الواجهة الأكثر استخداماً للأجهزة الطرفية للكمبيوتر والمتوافقة مع الطابعات ولوحات المفاتيح ومحركات الأقراص الصلبة الخارجية هي:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '5', 'USB هي الواجهة الأكثر شيوعاً لتوصيل الأجهزة الطرفية بالكمبيوتر.')"><span>أ) USB</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '5', 'USB هي الواجهة الأكثر شيوعاً لتوصيل الأجهزة الطرفية بالكمبيوتر.')"><span>ب) Ethernet</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '5', 'USB هي الواجهة الأكثر شيوعاً لتوصيل الأجهزة الطرفية بالكمبيوتر.')"><span>ج) HDMI</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '5', 'USB هي الواجهة الأكثر شيوعاً لتوصيل الأجهزة الطرفية بالكمبيوتر.')"><span>د) ROM</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-5"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l1-6">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س6:</b> يؤدي المكون المسمى «وحدة الحساب والمنطق (ALU)» الحسابات داخل المعالج.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '6', 'صحيح؛ وحدة الحساب والمنطق (ALU) مسؤولة عن أداء العمليات الحسابية والمنطقية.')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '6', 'صحيح؛ وحدة الحساب والمنطق (ALU) مسؤولة عن أداء العمليات الحسابية والمنطقية.')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-6"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l1-7">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س7:</b> يُستخدم معيار Ethernet في الشبكات المحلية السلكية في المنزل والمكتب مع المحاور وأجهزة التوجيه.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '7', 'صحيح؛ Ethernet هو المعيار المخصص للشبكات المحلية السلكية (LAN).')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '7', 'صحيح؛ Ethernet هو المعيار المخصص للشبكات المحلية السلكية (LAN).')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-7"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l1-8">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س8:</b> في رسم علاقة المكونات الخمسة، تتدفق البيانات مباشرة من جهاز الإدخال إلى جهاز الإخراج دون المرور بالذاكرة الرئيسية.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l1', '8', 'خطأ؛ تتدفق البيانات من جهاز الإدخال إلى الذاكرة الرئيسية أولاً، ثم تُعالج وتخرج عبر جهاز الإخراج.')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l1', '8', 'خطأ؛ تتدفق البيانات من جهاز الإدخال إلى الذاكرة الرئيسية أولاً، ثم تُعالج وتخرج عبر جهاز الإخراج.')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l1-8"></div>
+        </div>
+
+        <div class="q-card" data-type="term" id="q-u7-l1-9">
+          <div class="q-head">
+            <span class="q-badge term">المصطلح العلمي / أكمل</span>
+            <div class="q-text"><b>س9 (اكتب المصطلح):</b> مكون يتوسط تبادل المعلومات، ويُستخدم لتوصيل الكمبيوتر الرئيسي والأجهزة الطرفية.</div>
+          </div>
+          <div>
+            <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">🔍 اضغط لإظهار الإجابة النموذجية</button>
+            <div class="written-ans-box"><b>الإجابة النموذجية:</b> الواجهة (Interface)</div>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="ministry" id="q-u7-l1-10">
+          <div class="q-head">
+            <span class="q-badge ministry">مقارنة وأسئلة مقالية</span>
+            <div class="q-text"><b>س10:</b> قارن بين الذاكرة الرئيسية (RAM) وذاكرة التخزين الثانوية من حيث الوظيفة والأمثلة؟</div>
+          </div>
+          <div>
+            <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">📋 اعرض نموذج الإجابة وتوزيع الدرجات</button>
+            <div class="written-ans-box">• <b>وحدة الذاكرة الرئيسية (RAM):</b> تخزن مؤقتاً (Temporarily) البرامج والبيانات أثناء التشغيل.<br>• <b>ذاكرة التخزين الثانوية:</b> تخزن البرامج والبيانات على المدى الطويل (Long-term)، ومن أمثلتها: القرص الصلب (HDD)، محرك الأقراص الصلبة الإلكتروني (SSD)، وذاكرة USB.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCHOOL TEXTBOOK EXERCISES (PAGES 98 - 100) -->
+    <div class="book-exercises-wrap" id="book-ex-u7-l1">
+      <div class="book-section-header">
+        <div class="book-title-group">
+          <h3>📖 أسئلة وتدريبات كتاب المدرسة المعتمد — الدرس 1 (7-1): بنية الكمبيوتر</h3>
+          <p>حلول نموذجية وشاملة لجميع تدريبات «تحدّى معلوماتك» و«جرب بنفسك» و«تمرين الكتاب» بالرسم والخطوات</p>
+        </div>
+        <div class="book-badge-source">
+          <span>📘 الكتاب المدرسي (الصفحات: 98، 99، 100)</span>
+        </div>
+      </div>
+
+      <div class="book-tabs-nav">
+        <button type="button" class="book-tab-btn active" onclick="switchBookTab('pane-challenge-u7-l1', this)">🌟 تحدّى معلوماتك (ص 98)</button>
+        <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-try-u7-l1', this)">🧪 جرب بنفسك (ص 99)</button>
+        <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-exercises-u7-l1', this)">📐 تمارين وتطبيقات الكتاب (ص 100)</button>
+      </div>
+
+      <!-- TAB 1: تحدّى معلوماتك (ص 98) -->
+      <div class="book-tab-pane active" id="pane-challenge-u7-l1">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تحدّى معلوماتك • السؤال (1)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 98</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) يمثل الرسم التالي العلاقة بين مكونات الكمبيوتر. اختر اسم الجهاز الذي يناسب الفراغات [1] إلى [6] من الخيارات من (أ) إلى (ح)، وأجب باستخدام الحروف:</b>
+            <div class="u7-svg-card" style="max-width:560px; margin:10px auto;">
+              <svg viewBox="0 0 560 220" role="img" aria-label="رسم تدفق التحكم والبيانات للفراغات من 1 إلى 6 ص 98">
+                <defs>
+                  <marker id="u7-c98-ctrl" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#0f172a"/></marker>
+                  <marker id="u7-c98-data" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#2563eb"/></marker>
+                </defs>
+                <rect x="175" y="14" width="210" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <rect x="255" y="4" width="50" height="18" fill="#ffffff"/>
+                <text x="280" y="17" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#0f172a">CPU</text>
+                <rect x="215" y="25" width="130" height="28" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+                <text x="280" y="44" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#1e1b84">( [1] )</text>
+                <rect x="215" y="66" width="130" height="28" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="280" y="85" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#1e3a8a">( [2] )</text>
+
+                <rect x="175" y="114" width="210" height="90" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="280" y="216" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="800" fill="#334155">جهاز تخزين</text>
+                <rect x="215" y="124" width="130" height="28" rx="14" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+                <text x="280" y="143" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#14532d">( [4] )</text>
+                <rect x="215" y="165" width="130" height="28" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="280" y="184" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#78350f">( [6] )</text>
+
+                <rect x="25" y="124" width="115" height="28" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="1.5"/>
+                <text x="82" y="143" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#831843">( [3] )</text>
+                <rect x="420" y="124" width="115" height="28" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="477" y="143" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13" font-weight="900" fill="#0c4a6e">( [5] )</text>
+
+                <path d="M 280 53 L 280 63" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-c98-ctrl)"/>
+                <path d="M 215 39 L 82 39 L 82 120" stroke="#0f172a" stroke-width="1.4" fill="none" marker-end="url(#u7-c98-ctrl)"/>
+                <path d="M 345 39 L 477 39 L 477 120" stroke="#0f172a" stroke-width="1.4" fill="none" marker-end="url(#u7-c98-ctrl)"/>
+                <path d="M 215 44 L 160 44 L 160 132 L 211 132" stroke="#0f172a" stroke-width="1.3" fill="none" marker-end="url(#u7-c98-ctrl)"/>
+                <path d="M 215 34 L 152 34 L 152 179 L 211 179" stroke="#0f172a" stroke-width="1.3" fill="none" marker-end="url(#u7-c98-ctrl)"/>
+
+                <path d="M 140 138 L 211 138" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#u7-c98-data)"/>
+                <path d="M 345 138 L 416 138" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3" fill="none" marker-end="url(#u7-c98-data)"/>
+                <path d="M 270 124 L 270 98" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,3" fill="none" marker-end="url(#u7-c98-data)"/>
+                <path d="M 290 94 L 290 120" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,3" fill="none" marker-end="url(#u7-c98-data)"/>
+                <path d="M 270 165 L 270 156" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,3" fill="none" marker-end="url(#u7-c98-data)"/>
+                <path d="M 290 152 L 290 161" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="3,3" fill="none" marker-end="url(#u7-c98-data)"/>
+
+                <line x1="415" y1="184" x2="450" y2="184" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+                <text x="498" y="188" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="800" fill="#1d4ed8">تدفق البيانات</text>
+                <line x1="415" y1="202" x2="450" y2="202" stroke="#0f172a" stroke-width="1.5"/>
+                <text x="498" y="206" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">تدفق التحكم</text>
+              </svg>
+            </div>
+            (أ) جهاز الإدخال &nbsp;|&nbsp; (ب) جهاز الإخراج &nbsp;|&nbsp; (ت) وحدة التحكم<br>
+            (ث) وحدة الحساب والمنطق &nbsp;|&nbsp; (ج) جهاز الذاكرة الرئيسية &nbsp;|&nbsp; (ح) ذاكرة التخزين الثانوية
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 [1] ت &nbsp;|&nbsp; [2] ث &nbsp;|&nbsp; [3] أ &nbsp;|&nbsp; [4] ج &nbsp;|&nbsp; [5] ب &nbsp;|&nbsp; [6] ح</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>[1] وحدة التحكم (ت):</b> لأن تدفق التحكم (الأسهم المتصلة) موجه منه نحو جميع الأجهزة.</div>
+              <div class="step-item"><span class="step-num">2</span> <b>[2] وحدة الحساب والمنطق (ث):</b> المكون الثاني داخل وحدة المعالجة المركزية (CPU) مع [1].</div>
+              <div class="step-item"><span class="step-num">3</span> <b>[3] جهاز الإدخال (أ):</b> نقطة البداية لتدفق البيانات (الأسهم المتقطعة).</div>
+              <div class="step-item"><span class="step-num">4</span> <b>[4] جهاز الذاكرة الرئيسية (ج):</b> لأن البيانات تتدفق إليها مباشرة من جهاز الإدخال.</div>
+              <div class="step-item"><span class="step-num">5</span> <b>[5] جهاز الإخراج (ب):</b> يشير إلى نهاية تدفق البيانات خارج الكمبيوتر.</div>
+              <div class="step-item"><span class="step-num">6</span> <b>[6] ذاكرة التخزين الثانوية (ح):</b> تقع داخل جهاز التخزين أسفل الذاكرة الرئيسية [4].</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تحدّى معلوماتك • السؤال (2)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 98</span>
+          </div>
+          <div class="book-q-text">
+            <b>(2) اختر جميع الخيارات التالية من أ إلى د التي هي أجهزة إخراج:</b><br>
+            (أ) الذاكرة &nbsp;|&nbsp; (ب) الشاشة &nbsp;|&nbsp; (ت) SSD &nbsp;|&nbsp; (ث) الفأرة &nbsp;|&nbsp; (ج) لوحة المفاتيح &nbsp;|&nbsp; (ح) الطابعة &nbsp;|&nbsp; (خ) القرص الصلب &nbsp;|&nbsp; (د) ذاكرة USB
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 الإجابة: (ب) الشاشة ، و (ح) الطابعة</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">✓</span> <b>(ب) الشاشة و(ح) الطابعة:</b> أجهزة إخراج لأنها تُخرج المعلومات خارج الكمبيوتر.</div>
+              <div class="step-item"><span class="step-num">•</span> <b>باقي الخيارات:</b> الفأرة ولوحة المفاتيح (أجهزة إدخال)، والذاكرة وSSD والقرص الصلب وذاكرة USB (أجهزة تخزين).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: جرب بنفسك (ص 99) -->
+      <div class="book-tab-pane" id="pane-try-u7-l1">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">جرب بنفسك • السؤال (1)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 99</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) يمثل الرسم البياني التالي العلاقة بين مكونات الكمبيوتر (تدفق البيانات فقط). اختر اسم الجهاز الذي يتناسب بشكل أفضل مع الفراغات من [1] إلى [6] (ملاحظة: ترتيب الفراغات [1] و [2] لا يهم):</b>
+            <div class="u7-svg-card" style="max-width:540px; margin:10px auto;">
+              <svg viewBox="0 0 540 190" role="img" aria-label="رسم تدفق البيانات فقط ص 99">
+                <defs>
+                  <marker id="u7-t99-d" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#0f172a"/></marker>
+                </defs>
+                <rect x="175" y="14" width="190" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <text x="270" y="11" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="900" fill="#0f172a">CPU</text>
+                <rect x="210" y="22" width="120" height="24" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
+                <text x="270" y="38" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#1e1b84">( [1] )</text>
+                <rect x="210" y="54" width="120" height="24" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+                <text x="270" y="70" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#1e3a8a">( [2] )</text>
+
+                <rect x="175" y="102" width="190" height="72" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                <rect x="210" y="110" width="120" height="24" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.4"/>
+                <text x="270" y="126" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#14532d">( [4] )</text>
+                <rect x="210" y="142" width="120" height="24" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+                <text x="270" y="158" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#78350f">( [5] )</text>
+
+                <rect x="30" y="110" width="110" height="24" rx="12" fill="#fdf2f8" stroke="#db2777" stroke-width="1.4"/>
+                <text x="85" y="126" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#831843">( [3] )</text>
+                <rect x="400" y="110" width="110" height="24" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4"/>
+                <text x="455" y="126" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#0c4a6e">( [6] )</text>
+
+                <path d="M 140 122 L 206 122" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-t99-d)"/>
+                <path d="M 330 122 L 396 122" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-t99-d)"/>
+                <path d="M 260 110 L 260 82" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-t99-d)"/>
+                <path d="M 280 78 L 280 106" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-t99-d)"/>
+                <path d="M 260 142 L 260 137" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-t99-d)"/>
+                <path d="M 280 134 L 280 139" stroke="#0f172a" stroke-width="1.5" fill="none" marker-end="url(#u7-t99-d)"/>
+                <line x1="395" y1="30" x2="435" y2="30" stroke="#0f172a" stroke-width="1.5" marker-end="url(#u7-t99-d)"/>
+                <text x="475" y="34" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="800" fill="#0f172a">تدفق البيانات</text>
+              </svg>
+            </div>
+            (أ) جهاز الإدخال &nbsp;|&nbsp; (ب) جهاز الإخراج &nbsp;|&nbsp; (ت) وحدة التحكم &nbsp;|&nbsp; (ث) الوحدة الحسابية &nbsp;|&nbsp; (هـ) جهاز الذاكرة الرئيسية &nbsp;|&nbsp; (و) الذاكرة الثانوية
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 [1] و [2] = (ت، ث) &nbsp;|&nbsp; [3] = أ &nbsp;|&nbsp; [4] = هـ &nbsp;|&nbsp; [5] = و &nbsp;|&nbsp; [6] = ب</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>[1] و [2]:</b> داخل صندوق CPU توجد <b>وحدة التحكم (ت)</b> و<b>الوحدة الحسابية (ث)</b>.</div>
+              <div class="step-item"><span class="step-num">2</span> <b>[3]:</b> نقطة بداية تدفق البيانات هي <b>جهاز الإدخال (أ)</b>.</div>
+              <div class="step-item"><span class="step-num">3</span> <b>[4]:</b> تتلقى البيانات من [3] وتتبادلها مع CPU؛ لذا فهي <b>جهاز الذاكرة الرئيسية (هـ)</b>.</div>
+              <div class="step-item"><span class="step-num">4</span> <b>[5]:</b> تتبادل البيانات مع الذاكرة الرئيسية على المدى الطويل؛ فهي <b>الذاكرة الثانوية (و)</b>.</div>
+              <div class="step-item"><span class="step-num">5</span> <b>[6]:</b> نهاية تدفق البيانات للخارج هي <b>جهاز الإخراج (ب)</b>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">جرب بنفسك • السؤال (2) و (3) و (4)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 99</span>
+          </div>
+          <div class="book-q-text">
+            <b>(2) اختر جميع مكونات الكمبيوتر أو الأجهزة الطرفية المقابلة لما يلي [1] إلى [5]:</b><br>
+            [1] الوحدة الحسابية، وحدة التحكم &nbsp;|&nbsp; [2] جهاز الذاكرة الرئيسي &nbsp;|&nbsp; [3] الذاكرة الثانوية &nbsp;|&nbsp; [4] جهاز الإدخال &nbsp;|&nbsp; [5] جهاز الإخراج<br>
+            <i>الخيارات: (أ) الذاكرة | (ب) شاشة | (ت) SSD | (ث) الماوس | (ج) لوحة المفاتيح | (ح) الطابعة | (خ) القرص الصلب | (د) ذاكرة USB | (ذ) وحدة المعالجة المركزية</i><br><br>
+            <b>(3) اختر المصطلح المناسب للفراغات [1] و [2]:</b><br>
+            « ( [1] ) تسمى الذاكرة الرئيسية وتتبادل البيانات مباشرة مع وحدة المعالجة المركزية. ( [2] ) يسمى أيضاً الذاكرة الثانوية وتؤدي دور تخزين كميات كبيرة من البيانات. »<br>
+            <i>الخيارات: (أ) الذاكرة | (ب) الأجهزة | (ت) واجهة | (ث) خزن (التخزين)</i><br><br>
+            <b>(4) ما هي الواجهة (السطح البيني) الموصوفة في كل من [1] إلى [3]؟</b><br>
+            [1] واجهة تربط الأجهزة لإخراج الفيديو والصوت من خلال كابل واحد.<br>
+            [2] الواجهة الأكثر استخداماً للأجهزة الطرفية للكمبيوتر.<br>
+            [3] معيار الاتصال المستخدم لشبكات LAN السلكية في المنازل والمكاتب.
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (2): [1] ذ ، [2] أ ، [3] ت،خ،د ، [4] ث،ج ، [5] ب،ح &nbsp;|&nbsp; (3): [1] أ ، [2] ث &nbsp;|&nbsp; (4): HDMI • USB • Ethernet</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">2</span> <b>تصنيف المكونات:</b> [1] وحدة المعالجة المركزية (ذ) | [2] الذاكرة (أ) | [3] SSD (ت)، القرص الصلب (خ)، ذاكرة USB (د) | [4] الماوس (ث)، لوحة المفاتيح (ج) | [5] شاشة (ب)، الطابعة (ح).</div>
+              <div class="step-item"><span class="step-num">3</span> <b>[1] الذاكرة (أ)</b>، <b>[2] خزن / التخزين (ث)</b> (طبقاً لجدول ص 97).</div>
+              <div class="step-item"><span class="step-num">4</span> <b>الواجهات:</b> [1] <b>HDMI</b> | [2] <b>USB</b> | [3] <b>Ethernet</b>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: تمارين وتطبيقات الكتاب (ص 100) -->
+      <div class="book-tab-pane" id="pane-exercises-u7-l1">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تمرين الكتاب 1 • الأسئلة (1) إلى (3)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 100</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) اختر الشرح الأنسب لوحدة التحكم من الخيارات التالية:</b><br>
+            (أ) إنه جهاز يقوم بإجراء العمليات الحسابية.<br>
+            (ب) هو جهاز ينفذ تعليمات الكمبيوتر ويصدر أوامر لكل وظيفة.<br>
+            (ت) هو جهاز لتخزين البرامج والبيانات مؤقتاً.<br>
+            (ث) هو جهاز لإدخال المعلومات من مصادر خارجية.<br><br>
+            <b>(2) طابق المكونات التالية مع وظيفتها:</b><br>
+            [1] الشاشة &nbsp;|&nbsp; [2] محرك الأقراص الثابتة &nbsp;|&nbsp; [3] لوحة المفاتيح &nbsp;|&nbsp; [4] وحدة المعالجة المركزية &nbsp;|&nbsp; [5] الذاكرة الرئيسية<br>
+            <i>الخيارات: (أ) جهاز الإدخال | (ب) جهاز الإخراج | (ت) وحدة التحكم، وحدة الحساب | (د) جهاز الذاكرة الرئيسي | (هـ) الذاكرة الثانوية</i><br><br>
+            <b>(3) اختر جميع الأجهزة الطرفية من الخيارات:</b> (أ) شاشة | (ب) SSD | (ت) ذاكرة | (ث) وحدة المعالجة المركزية | (ج) لوحة المفاتيح | (ح) ذاكرة USB
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (1): (ب) &nbsp;|&nbsp; (2): [1] ب، [2] هـ، [3] أ، [4] ت، [5] د &nbsp;|&nbsp; (3): (أ)، (ج)، (ح) وبعض وحدات (ب) الخارجية</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>وحدة التحكم (ب):</b> تنفذ التعليمات وتصدر الأوامر لكل وظيفة (ص 97).</div>
+              <div class="step-item"><span class="step-num">2</span> <b>المطابقة:</b> الشاشة (ب) إخراج، محرك الأقراص الثابتة (هـ) ثانوية، لوحة المفاتيح (أ) إدخال، CPU (ت) تحكم وحساب، الذاكرة الرئيسية (د).</div>
+              <div class="step-item"><span class="step-num">3</span> <b>الأجهزة الطرفية:</b> الشاشة (أ)، لوحة المفاتيح (ج)، وذاكرة USB (ح) — ومحركات الأقراص الخارجية SSD (ب) عند توصيلها بالكمبيوتر عبر واجهة خارجية؛ بينما الذاكرة الرئيسية (ت) ووحدة المعالجة المركزية (ث) أجزاء أساسية داخل الوحدة الرئيسية.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تمرين الكتاب 1 • الأسئلة (4) و (5)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 100</span>
+          </div>
+          <div class="book-q-text">
+            <b>(4) اختر عبارة واحدة صحيحة فيما يتعلق بالواجهات (Interfaces):</b><br>
+            (أ) الأجهزة التي ليست الكمبيوتر نفسه ولكن يتم استخدامها عن طريق الاتصال بجهاز كمبيوتر.<br>
+            (ب) الأجهزة مثل الكمبيوتر نفسه والأجهزة الطرفية.<br>
+            (ت) أجهزة لتخزين البرامج والبيانات مؤقتاً.<br>
+            (ث) مكون يتوسط تبادل المعلومات. يتم استخدامه لتوصيل الكمبيوتر الرئيسي والأجهزة الطرفية.<br><br>
+            <b>(5) اختر الواجهة المقابلة لكل من الأجهزة الطرفية التالية:</b><br>
+            [1] لوحة المفاتيح &nbsp;|&nbsp; [2] جهاز التوجيه (Router) &nbsp;|&nbsp; [3] معدات الصوت<br>
+            <i>الخيارات: (أ) Ethernet | (ب) HDMI | (ت) SSD | (ث) USB</i>
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (4): (ث) &nbsp;|&nbsp; (5): [1] (ث) USB &nbsp;|&nbsp; [2] (أ) Ethernet &nbsp;|&nbsp; [3] (ب) HDMI</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">4</span> <b>الواجهة (ث):</b> تتوسط تبادل المعلومات لتوصيل الكمبيوتر الرئيسي بالأجهزة الطرفية (ص 98).</div>
+              <div class="step-item"><span class="step-num">5</span> لوحة المفاتيح تتصل بـ <b>USB (ث)</b>، وجهاز التوجيه بشبكة <b>Ethernet (أ)</b>، ومعدات الصوت عبر <b>HDMI (ب)</b> (ص 98).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== UNIT 7 - LESSON 2 =================== -->
+  <div class="lesson-block" id="u7-l2">
+    <div class="root-node">
+      <div class="num">الدرس 2 (7-2)</div>
+      <h2>💿 برامج الكمبيوتر</h2>
+      <button type="button" class="lesson-print-btn" onclick="printLesson('u7-l2')">🖨️ طباعة هذا الدرس</button>
+    </div>
+    <div class="trunk"></div>
+
+    <div class="branches cols-2">
+
+      <!-- BRANCH A -->
+      <div class="branch-col">
+        <div class="branch-head blue">🧱 أ. الأجهزة (Hardware) والبرمجيات (Software)</div>
+        <div class="spine">
+
+          <div class="node">
+            <div class="term">(1) الأجهزة <span class="en">(Hardware)</span></div>
+            <div class="def">أجهزة مثل وحدة الكمبيوتر الرئيسية والأجهزة الطرفية.</div>
+            <div class="example">أمثلة: CPU، الذاكرة، التخزين، إلخ.</div>
+          </div>
+
+          <div class="node">
+            <div class="term">(2) البرمجيات <span class="en">(Software)</span></div>
+            <div class="def">البرامج والبيانات التي تعمل على العتاد (الأجهزة)، وتنقسم إلى:</div>
+            <div class="sub-spine">
+              <div class="sub-node"><b>[1] برمجيات النظام:</b> البرامج اللازمة لتشغيل العتاد.</div>
+              <div class="sub-node red-tint"><b>[2] برنامج النظام — نظام التشغيل <span class="en">(Operating System - OS)</span>:</b> نوع من برامج النظام مسؤول عن الوظائف الأساسية للكمبيوتر، ويمتلك وظائف إدارة مثل: <b>إدارة المهام</b>، <b>إدارة الذاكرة</b>، و<b>إدارة الملفات</b>.<br><i>أمثلة: Windows، macOS، Android OS، iOS.</i></div>
+              <div class="sub-node green-tint"><b>[3] برنامج التطبيق <span class="en">(Application software)</span>:</b> البرامج التي تعمل فوق برنامج النظام، وتُستخدم لأداء مهام محددة.<br><i>أمثلة: برامج معالجة النصوص، برامج الجداول الحسابية، إلخ.</i></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BRANCH B -->
+      <div class="branch-col">
+        <div class="branch-head green">🔌 ب. برنامج تشغيل الجهاز (Driver) وطبقات التشغيل</div>
+        <div class="spine">
+
+          <div class="node">
+            <div class="term">(3) برنامج تشغيل الجهاز <span class="en">(Device driver)</span></div>
+            <div class="def">هو برنامج يتحكم في عملية الاتصال بين <b>الجهاز المتصل <span class="en">(Connected Device)</span></b> و<b>البرمجيات <span class="en">(Software)</span></b> على الحاسب. ويُعرف أيضاً ببساطة باسم <b>«برنامج التشغيل Driver»</b>.</div>
+            <div class="note-box"><span class="lbl">💡 لماذا نحتاجه؟</span> بدون برنامج التشغيل (Driver)، لا يستطيع نظام التشغيل التفاهم مع الجهاز المتصل مثل الطابعة أو كارت الشاشة أو الماسح الضوئي.</div>
+          </div>
+
+          <div class="node">
+            <div class="term">تسلسل طبقات عمل الكمبيوتر</div>
+            <div class="def">تعمل التطبيقات دائماً فوق نظام التشغيل، ولا يمكن لبرنامج التطبيق أن يعمل بدون برنامج النظام.</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 560 190" role="img" aria-label="طبقات عمل البرمجيات والأجهزة وبرنامج التشغيل">
+                <defs>
+                  <marker id="u7-l2-arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#475569"/>
+                  </marker>
+                </defs>
+                <!-- Application Software -->
+                <rect x="40" y="14" width="300" height="42" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+                <text x="190" y="34" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13.5" font-weight="900" fill="#1e3a8a">برنامج التطبيق (Application Software)</text>
+                <text x="190" y="49" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="700" fill="#1d4ed8">معالجة النصوص • الجداول الحسابية</text>
+
+                <!-- Arrow App <-> OS -->
+                <line x1="190" y1="56" x2="190" y2="71" stroke="#475569" stroke-width="2" marker-end="url(#u7-l2-arr)"/>
+
+                <!-- Operating System -->
+                <rect x="40" y="74" width="300" height="44" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+                <text x="190" y="94" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13.5" font-weight="900" fill="#4c1d95">برنامج النظام / نظام التشغيل (OS)</text>
+                <text x="190" y="110" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9">إدارة المهام • إدارة الذاكرة • إدارة الملفات</text>
+
+                <!-- Arrow OS -> Hardware -->
+                <line x1="190" y1="118" x2="190" y2="133" stroke="#475569" stroke-width="2" marker-end="url(#u7-l2-arr)"/>
+
+                <!-- Hardware -->
+                <rect x="40" y="136" width="300" height="40" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
+                <text x="190" y="156" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="13.5" font-weight="900" fill="#0f172a">الأجهزة / العتاد (Hardware)</text>
+                <text x="190" y="170" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="700" fill="#475569">CPU • الذاكرة • التخزين</text>
+
+                <!-- Driver bridge -->
+                <rect x="390" y="74" width="145" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="462" y="94" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12.5" font-weight="900" fill="#92400e">برنامج التشغيل (Driver)</text>
+                <text x="462" y="110" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="700" fill="#b45309">وسيط الاتصال</text>
+
+                <rect x="390" y="136" width="145" height="40" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+                <text x="462" y="160" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12.5" font-weight="900" fill="#14532d">الجهاز المتصل (طابعة...)</text>
+
+                <line x1="340" y1="96" x2="386" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#u7-l2-arr)"/>
+                <line x1="462" y1="118" x2="462" y2="132" stroke="#475569" stroke-width="2" marker-end="url(#u7-l2-arr)"/>
+              </svg>
+              <div class="u7-svg-cap">العلاقة بين برامج التطبيقات ونظام التشغيل والعتاد وبرنامج تشغيل الجهاز</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Quiz & Assessment Card for u7-l2 -->
+    <div class="lesson-quiz-wrap" id="quiz-wrap-u7-l2">
+      <div class="quiz-header">
+        <div class="quiz-title-box">
+          <h3>📝 بنك الأسئلة والتقييمات التفاعلية — الوحدة السابعة - الدرس 2: برامج الكمبيوتر (7-2)</h3>
+          <p>أسئلة شاملة على العتاد والبرمجيات ونظام التشغيل وبرامج التطبيقات وبرنامج تشغيل الجهاز</p>
+        </div>
+        <div class="quiz-header-actions">
+          <div class="quiz-score-badge" id="score-u7-l2">🎯 النتيجة: 0 / 8</div>
+          <button type="button" class="quiz-reset-btn" onclick="resetQuiz('u7-l2')">🔄 إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <div class="quiz-filters">
+        <button type="button" class="quiz-filter-btn active" onclick="filterQuiz('u7-l2', 'all', this)">⭐ جميع الأسئلة (10)</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l2', 'mcq', this)">🔘 اختيار من متعدد</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l2', 'tf', this)">✔️ صح أو خطأ</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l2', 'term', this)">🏷️ مصطلحات وأكمل</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l2', 'ministry', this)">📋 تدريبات وأسئلة مهمة</button>
+      </div>
+
+      <div class="quiz-questions-list" id="qlist-u7-l2">
+
+        <div class="q-card" data-type="mcq" id="q-u7-l2-1">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س1:</b> نوع من برامج النظام مسؤول عن الوظائف الأساسية للكمبيوتر مثل إدارة المهام والذاكرة والملفات هو:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '1', 'نظام التشغيل (OS) هو نوع من برامج النظام يتولى إدارة المهام والذاكرة والملفات.')"><span>أ) نظام التشغيل (Operating System - OS)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '1', 'نظام التشغيل (OS) هو نوع من برامج النظام يتولى إدارة المهام والذاكرة والملفات.')"><span>ب) برنامج معالجة النصوص</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '1', 'نظام التشغيل (OS) هو نوع من برامج النظام يتولى إدارة المهام والذاكرة والملفات.')"><span>ج) وحدة الحساب والمنطق</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '1', 'نظام التشغيل (OS) هو نوع من برامج النظام يتولى إدارة المهام والذاكرة والملفات.')"><span>د) برنامج الجداول الحسابية</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-1"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l2-2">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س2:</b> برنامج يتحكم في عملية الاتصال بين الجهاز المتصل (Connected Device) والبرمجيات على الحاسب:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '2', 'برنامج تشغيل الجهاز (Device Driver) يربط الجهاز المتصل بالبرمجيات على الحاسب.')"><span>أ) برنامج تشغيل الجهاز (Device Driver)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '2', 'برنامج تشغيل الجهاز (Device Driver) يربط الجهاز المتصل بالبرمجيات على الحاسب.')"><span>ب) برنامج التطبيق</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '2', 'برنامج تشغيل الجهاز (Device Driver) يربط الجهاز المتصل بالبرمجيات على الحاسب.')"><span>ج) وحدة الذاكرة الرئيسية</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '2', 'برنامج تشغيل الجهاز (Device Driver) يربط الجهاز المتصل بالبرمجيات على الحاسب.')"><span>د) واجهة HDMI</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-2"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l2-3">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س3:</b> أيٌّ مما يلي يُعد مثالاً على <b>برامج التطبيقات (Application software)</b>؟</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '3', 'برامج معالجة النصوص والجداول الحسابية من أمثلة برامج التطبيقات التي تعمل فوق نظام التشغيل.')"><span>أ) Windows</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '3', 'برامج معالجة النصوص والجداول الحسابية من أمثلة برامج التطبيقات التي تعمل فوق نظام التشغيل.')"><span>ب) macOS</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '3', 'برامج معالجة النصوص والجداول الحسابية من أمثلة برامج التطبيقات التي تعمل فوق نظام التشغيل.')"><span>ج) برامج معالجة النصوص والجداول الحسابية</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '3', 'برامج معالجة النصوص والجداول الحسابية من أمثلة برامج التطبيقات التي تعمل فوق نظام التشغيل.')"><span>د) Android OS</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-3"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l2-4">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س4:</b> نظام التشغيل الذي تعمل به هواتف iPhone هو:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '4', 'أجهزة iPhone مجهزة بنظام التشغيل iOS، بينما تعمل هواتف Android بنظام Android.')"><span>أ) iOS</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '4', 'أجهزة iPhone مجهزة بنظام التشغيل iOS، بينما تعمل هواتف Android بنظام Android.')"><span>ب) Android</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '4', 'أجهزة iPhone مجهزة بنظام التشغيل iOS، بينما تعمل هواتف Android بنظام Android.')"><span>ج) Windows</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '4', 'أجهزة iPhone مجهزة بنظام التشغيل iOS، بينما تعمل هواتف Android بنظام Android.')"><span>د) Device Driver</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-4"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l2-5">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س5:</b> البرامج والبيانات التي تعمل على العتاد تُعرف باسم:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '5', 'البرمجيات (Software) هي البرامج والبيانات التي تعمل على العتاد (Hardware).')"><span>أ) البرمجيات (Software)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '5', 'البرمجيات (Software) هي البرامج والبيانات التي تعمل على العتاد (Hardware).')"><span>ب) الأجهزة (Hardware)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '5', 'البرمجيات (Software) هي البرامج والبيانات التي تعمل على العتاد (Hardware).')"><span>ج) الأجهزة الطرفية</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '5', 'البرمجيات (Software) هي البرامج والبيانات التي تعمل على العتاد (Hardware).')"><span>د) الواجهة (Interface)</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-5"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l2-6">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س6:</b> لا يمكن لبرنامج التطبيق أن يعمل بدون برنامج النظام (نظام التشغيل).</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '6', 'صحيح؛ برنامج التطبيق يعمل فوق برامج النظام ولا يمكنه العمل بدونها (ص 101).')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '6', 'صحيح؛ برنامج التطبيق يعمل فوق برامج النظام ولا يمكنه العمل بدونها (ص 101).')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-6"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l2-7">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س7:</b> الهواتف الذكية لا تأتي مجهزة بنظام تشغيل.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '7', 'خطأ؛ الهواتف الذكية مزودة بنظام تشغيل مثل iOS في iPhone وAndroid في هواتف Android.')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '7', 'خطأ؛ الهواتف الذكية مزودة بنظام تشغيل مثل iOS في iPhone وAndroid في هواتف Android.')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-7"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l2-8">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س8:</b> من أمثلة الأجهزة (Hardware): وحدة المعالجة المركزية (CPU) والذاكرة والتخزين.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l2', '8', 'صحيح؛ CPU والذاكرة والتخزين والأجهزة الطرفية كلها من أمثلة Hardware.')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l2', '8', 'صحيح؛ CPU والذاكرة والتخزين والأجهزة الطرفية كلها من أمثلة Hardware.')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l2-8"></div>
+        </div>
+
+        <div class="q-card" data-type="term" id="q-u7-l2-9">
+          <div class="q-head">
+            <span class="q-badge term">المصطلح العلمي / أكمل</span>
+            <div class="q-text"><b>س9 (اكتب المصطلح):</b> البرامج اللازمة لتشغيل العتاد، ومن أنواعها نظام التشغيل المسؤول عن إدارة المهام والذاكرة والملفات.</div>
+          </div>
+          <div>
+            <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">🔍 اضغط لإظهار الإجابة النموذجية</button>
+            <div class="written-ans-box"><b>الإجابة النموذجية:</b> برمجيات النظام (System Software)</div>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="ministry" id="q-u7-l2-10">
+          <div class="q-head">
+            <span class="q-badge ministry">مقارنة وأسئلة مقالية</span>
+            <div class="q-text"><b>س10:</b> ما الفرق بين نظام التشغيل (OS) وبرنامج التطبيق (Application Software) وبرنامج تشغيل الجهاز (Device Driver)؟</div>
+          </div>
+          <div>
+            <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">📋 اعرض نموذج الإجابة وتوزيع الدرجات</button>
+            <div class="written-ans-box">• <b>نظام التشغيل (OS):</b> يدير الوظائف الأساسية للكمبيوتر (المهام، الذاكرة، الملفات) ويشغّل العتاد.<br>• <b>برنامج التطبيق:</b> يعمل فوق نظام التشغيل لأداء مهام محددة للمستخدم (مثل معالجة النصوص والجداول الحسابية).<br>• <b>برنامج تشغيل الجهاز (Driver):</b> يتحكم في الاتصال بين الجهاز المتصل والبرمجيات على الحاسب.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCHOOL TEXTBOOK EXERCISES (PAGES 101 - 102) -->
+    <div class="book-exercises-wrap" id="book-ex-u7-l2">
+      <div class="book-section-header">
+        <div class="book-title-group">
+          <h3>📖 أسئلة وتدريبات كتاب المدرسة المعتمد — الدرس 2 (7-2): برامج الكمبيوتر</h3>
+          <p>حلول نموذجية وشاملة لجميع تدريبات «تحدّى معلوماتك» و«جرب بنفسك» و«تمرين الكتاب»</p>
+        </div>
+        <div class="book-badge-source">
+          <span>📘 الكتاب المدرسي (الصفحات: 101، 102)</span>
+        </div>
+      </div>
+
+      <div class="book-tabs-nav">
+        <button type="button" class="book-tab-btn active" onclick="switchBookTab('pane-challenge-u7-l2', this)">🌟 تحدّى معلوماتك (ص 101)</button>
+        <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-try-u7-l2', this)">🧪 جرب بنفسك (ص 102)</button>
+        <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-exercises-u7-l2', this)">📐 تمارين وتطبيقات الكتاب (ص 102)</button>
+      </div>
+
+      <!-- TAB 1: تحدّى معلوماتك (ص 101) -->
+      <div class="book-tab-pane active" id="pane-challenge-u7-l2">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تحدّى معلوماتك • صح أم خطأ عن نظام التشغيل</span>
+            <span class="book-page-ref">كتاب الوزارة ص 101</span>
+          </div>
+          <div class="book-q-text">
+            <b>بالنسبة للعبارات التالية من (أ) إلى (ث) عن نظام التشغيل، ضع علامة صح (✓) إذا كان البيان مناسباً، وعلامة خطأ (✗) إذا كان غير مناسب:</b><br>
+            (أ) البرمجيات تُستخدم لأداء مهام محددة.<br>
+            (ب) الهواتف الذكية لا تأتي مجهزة بنظام تشغيل.<br>
+            (ت) نوع من برامج النظام ضروري لتشغيل العتاد.<br>
+            (ث) لا يمكن لبرنامج التطبيق أن يعمل بدون برنامج النظام.
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (أ) ✗ &nbsp;|&nbsp; (ب) ✗ &nbsp;|&nbsp; (ت) ✓ &nbsp;|&nbsp; (ث) ✓</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">أ</span> <b>(✗) خطأ:</b> هذا الشرح يخص <b>برامج التطبيقات</b> وليس نظام التشغيل.</div>
+              <div class="step-item"><span class="step-num">ب</span> <b>(✗) خطأ:</b> الهواتف الذكية مزودة بنظام تشغيل (مثل iOS لأجهزة iPhone، وAndroid لهواتف Android).</div>
+              <div class="step-item"><span class="step-num">ت</span> <b>(✓) صح:</b> نظام التشغيل هو نوع من برامج النظام المسؤولة عن الوظائف الأساسية للكمبيوتر وتشغيل العتاد.</div>
+              <div class="step-item"><span class="step-num">ث</span> <b>(✓) صح:</b> برنامج التطبيق هو برنامج يعمل فوق برامج النظام.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: جرب بنفسك (ص 102) -->
+      <div class="book-tab-pane" id="pane-try-u7-l2">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">جرب بنفسك • الأسئلة (1) إلى (3)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 102</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) أكمل الجمل التالية بملء الفراغات من [1] إلى [3] بالمصطلحات المناسبة:</b><br>
+            « تشمل أنواع البرامج <b>[1]</b> و <b>[2]</b>. يتضمن برنامج <b>[1]</b> برنامج <b>[3]</b>، ومن الأمثلة على ذلك Windows و macOS. بالإضافة إلى ذلك، يتضمن برنامج <b>[2]</b> برامج معالجة النصوص وبرامج جداول البيانات. »<br><br>
+            <b>(2) ما هو مصطلح البرامج المستخدمة للتحكم في الأجهزة المتصلة بجهاز كمبيوتر وتشغيلها؟</b><br><br>
+            <b>(3) أجب بـ «أ» إذا كان البيان يتعلق بأنظمة التشغيل، أو «ب» إذا كان يتعلق ببرامج التطبيق:</b><br>
+            (أ) برنامج يتم تنفيذه على جهاز كمبيوتر مصمم لغرض معين.<br>
+            (ب) برنامج يتحكم في البرامج والأجهزة على نظام الكمبيوتر.<br>
+            (ت) يتضمن برامج معالجة النصوص وبرامج جداول البيانات.<br>
+            (ث) مشمول في برنامج النظام.
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (1): برمجيات النظام • برامج التطبيقات • نظام التشغيل &nbsp;|&nbsp; (2): برنامج تشغيل الجهاز &nbsp;|&nbsp; (3): أ=ب ، ب=أ ، ت=ب ، ث=أ</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>[1] برمجيات النظام</b>، <b>[2] برامج التطبيقات</b>، <b>[3] نظام التشغيل (OS)</b>.</div>
+              <div class="step-item"><span class="step-num">2</span> المصطلح هو <b>برنامج تشغيل الجهاز (Device Driver / Driver)</b> (ص 101).</div>
+              <div class="step-item"><span class="step-num">3</span> (أ) <b>ب</b> (تطبيق لغرض معين) | (ب) <b>أ</b> (يتحكم في البرامج والأجهزة) | (ت) <b>ب</b> (معالجة النصوص والجداول) | (ث) <b>أ</b> (مشمول في برامج النظام).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: تمرين (ص 102) -->
+      <div class="book-tab-pane" id="pane-exercises-u7-l2">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تمرين الكتاب 1 • الأسئلة (1) و (2)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 102</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) اختر جميع الأجهزة والبرامج المطابقة من الخيارات (أ) إلى (و) أدناه:</b><br>
+            [1] نظام التشغيل &nbsp;|&nbsp; [2] الأجهزة (Hardware) &nbsp;|&nbsp; [3] برامج التطبيقات<br>
+            <i>الخيارات: (أ) Memory | (ب) Spreadsheet software | (ت) Windows | (ث) macOS | (ج) CPU | (ح) Document processing software</i><br><br>
+            <b>(2) اختر عبارة واحدة صحيحة فيما يتعلق ببرامج تشغيل الأجهزة (Device drivers):</b><br>
+            (أ) نوع من برامج النظام. تشمل الأمثلة Windows و macOS وما إلى ذلك.<br>
+            (ب) يُشار إليه أيضاً باسم برنامج التطبيق.<br>
+            (ت) برنامج يتحكم في الاتصال بين الأجهزة المتصلة بجهاز كمبيوتر والبرمجيات.<br>
+            (ث) البرنامج اللازم لتشغيل الأجهزة عامة.
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (1): [1] ت، ث &nbsp;|&nbsp; [2] أ، ج &nbsp;|&nbsp; [3] ب، ح &nbsp;||&nbsp; (2): (ت)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>[1] نظام التشغيل:</b> Windows (ت) و macOS (ث). <b>[2] الأجهزة:</b> Memory (أ) و CPU (ج). <b>[3] التطبيقات:</b> Spreadsheet (ب) و Document processing (ح).</div>
+              <div class="step-item"><span class="step-num">2</span> <b>(ت) صحيح:</b> تعريف برنامج تشغيل الجهاز ص 101 هو أنه يتحكم في عملية الاتصال بين الجهاز المتصل والبرمجيات.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================== UNIT 7 - LESSON 3 =================== -->
+  <div class="lesson-block" id="u7-l3">
+    <div class="root-node">
+      <div class="num">الدرس 3 (7-3)</div>
+      <h2>⚡ الدوائر المنطقية</h2>
+      <button type="button" class="lesson-print-btn" onclick="printLesson('u7-l3')">🖨️ طباعة هذا الدرس</button>
+    </div>
+    <div class="trunk"></div>
+
+    <div class="branches cols-2">
+
+      <!-- BRANCH A -->
+      <div class="branch-col">
+        <div class="branch-head blue">🔲 أ. الدوائر المنطقية الأساسية وجداول الصواب</div>
+        <div class="spine">
+
+          <div class="node">
+            <div class="term">مفاهيم أساسية</div>
+            <div class="sub-spine">
+              <div class="sub-node"><b>(1) العمليات المنطقية <span class="en">(Logical operations)</span>:</b> عمليات تُنفذ باستخدام مجموعات من الأرقام <b>0 و 1</b>؛ حيث يُعالج <b>"1"</b> على أنه صحيحة <b>(true)</b> و<b>"0"</b> على أنه خاطئة <b>(false)</b>.</div>
+              <div class="sub-node red-tint"><b>(2) الدائرة المنطقية <span class="en">(Logic circuit)</span>:</b> دائرة مصممة لأداء عمليات منطقية.</div>
+              <div class="sub-node green-tint"><b>(3) جدول الصواب <span class="en">(Truth table)</span>:</b> جدول يوضح جميع المجموعات الممكنة للمدخلات والمخرجات لدائرة منطقية.</div>
+            </div>
+          </div>
+
+          <div class="node">
+            <div class="term">(4) بوابة AND (دائرة الاقتران المنطقية)</div>
+            <div class="def">دائرة تُخرج <b>1</b> فقط عندما تكون <b>جميع المدخلات 1</b>.</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 260 90" role="img" aria-label="رمز بوابة AND">
+                <line x1="25" y1="28" x2="80" y2="28" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="25" y1="62" x2="80" y2="62" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M 80 15 L 130 15 A 30 30 0 0 1 130 75 L 80 75 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+                <line x1="160" y1="45" x2="225" y2="45" stroke="#0f172a" stroke-width="2.2"/>
+                <text x="14" y="33" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#0f172a">A</text>
+                <text x="14" y="67" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#0f172a">B</text>
+                <text x="234" y="50" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#1d4ed8">X</text>
+                <text x="115" y="49" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#1e3a8a">AND</text>
+              </svg>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>A</th><th>B</th><th>المخرج X</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td></tr>
+                <tr><td>1</td><td>1</td><td><b>1</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="node">
+            <div class="term">(5) بوابة OR (دائرة الانفصال المنطقية)</div>
+            <div class="def">دائرة تُخرج <b>1</b> إذا كان هناك <b>على الأقل مدخل واحد 1</b>.</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 260 90" role="img" aria-label="رمز بوابة OR">
+                <line x1="25" y1="28" x2="88" y2="28" stroke="#0f172a" stroke-width="2.2"/>
+                <line x1="25" y1="62" x2="88" y2="62" stroke="#0f172a" stroke-width="2.2"/>
+                <path d="M 78 15 Q 98 45 78 75 L 118 75 Q 152 73 166 45 Q 152 17 118 15 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+                <line x1="166" y1="45" x2="225" y2="45" stroke="#0f172a" stroke-width="2.2"/>
+                <text x="14" y="33" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#0f172a">A</text>
+                <text x="14" y="67" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#0f172a">B</text>
+                <text x="234" y="50" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#b45309">X</text>
+                <text x="122" y="49" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#92400e">OR</text>
+              </svg>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>A</th><th>B</th><th>المخرج X</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td><b>1</b></td></tr>
+                <tr><td>1</td><td>0</td><td><b>1</b></td></tr>
+                <tr><td>1</td><td>1</td><td><b>1</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="node">
+            <div class="term">(6) دائرة NOT (دائرة العاكسة)</div>
+            <div class="def">دائرة تُخرج <b>النتيجة المعاكسة للمدخل</b> (إذا دخل 0 تخرج 1، وإذا دخل 1 تخرج 0).</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 260 80" role="img" aria-label="رمز دائرة NOT">
+                <line x1="30" y1="40" x2="88" y2="40" stroke="#0f172a" stroke-width="2.2"/>
+                <polygon points="88,16 144,40 88,64" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/>
+                <circle cx="151" cy="40" r="6" fill="#ffffff" stroke="#be185d" stroke-width="2.2"/>
+                <line x1="157" y1="40" x2="220" y2="40" stroke="#0f172a" stroke-width="2.2"/>
+                <text x="16" y="45" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#0f172a">A</text>
+                <text x="230" y="45" font-family="'Cairo', sans-serif" font-size="14" font-weight="800" fill="#be185d">X</text>
+                <text x="112" y="44" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11" font-weight="900" fill="#831843">NOT</text>
+              </svg>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>المدخل A</th><th>المخرج X</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td><b>1</b></td></tr>
+                <tr><td>1</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BRANCH B -->
+      <div class="branch-col">
+        <div class="branch-head red">➕ ب. دائرة الجمع النصفي ودائرة الجمع الكامل</div>
+        <div class="spine">
+
+          <div class="node">
+            <div class="term">(1) دائرة الجمع النصفي <span class="en">(Half adder circuit)</span></div>
+            <div class="def">دائرة تمثل جمع أعداد مكونة من <b>رقم واحد (بت واحد)</b>، تتكون من بوابات <b>AND، وOR، وNOT</b>، ولها مدخلان (<b>A, B</b>) ومخرجان: الحمل (<b>C</b>) والمجموع (<b>S</b>).</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 430 165" role="img" aria-label="تركيب دائرة الجمع النصفي">
+                <!-- Inputs A, B -->
+                <text x="14" y="38" font-family="'Cairo', sans-serif" font-size="14" font-weight="900" fill="#0f172a">A</text>
+                <text x="14" y="130" font-family="'Cairo', sans-serif" font-size="14" font-weight="900" fill="#0f172a">B</text>
+                <line x1="30" y1="33" x2="115" y2="33" stroke="#0f172a" stroke-width="2"/>
+                <line x1="30" y1="125" x2="115" y2="125" stroke="#0f172a" stroke-width="2"/>
+                <!-- Junctions -->
+                <circle cx="72" cy="33" r="3.5" fill="#0f172a"/>
+                <path d="M 72 33 L 72 103 L 115 103" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <circle cx="54" cy="125" r="3.5" fill="#0f172a"/>
+                <path d="M 54 125 L 54 55 L 115 55" stroke="#0f172a" stroke-width="2" fill="none"/>
+
+                <!-- Top AND -> C and NOT -->
+                <path d="M 115 20 L 152 20 A 24 24 0 0 1 152 68 L 115 68 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <line x1="176" y1="44" x2="392" y2="44" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="204" cy="44" r="3.5" fill="#0f172a"/>
+                <path d="M 204 44 L 204 82 L 222 82" stroke="#0f172a" stroke-width="2" fill="none"/>
+
+                <!-- NOT gate -->
+                <polygon points="222,66 258,82 222,98" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+                <circle cx="264" cy="82" r="5" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+                <path d="M 269 82 L 300 82" stroke="#0f172a" stroke-width="2"/>
+
+                <!-- Bottom OR gate -->
+                <path d="M 110 90 Q 124 114 110 138 L 144 138 Q 168 136 178 114 Q 168 92 144 90 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <path d="M 178 114 L 300 114" stroke="#0f172a" stroke-width="2"/>
+
+                <!-- Output AND -> S -->
+                <path d="M 300 72 L 336 72 A 26 26 0 0 1 336 124 L 300 124 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                <line x1="362" y1="98" x2="392" y2="98" stroke="#0f172a" stroke-width="2"/>
+
+                <text x="404" y="49" font-family="'Cairo', sans-serif" font-size="14" font-weight="900" fill="#1d4ed8">C</text>
+                <text x="404" y="103" font-family="'Cairo', sans-serif" font-size="14" font-weight="900" fill="#15803d">S</text>
+              </svg>
+              <div class="u7-svg-cap">دائرة الجمع النصفي (Half Adder) — كتاب المدرسة ص 104</div>
+            </div>
+            <table class="mini-table">
+              <thead><tr><th>A</th><th>B</th><th>الحمل C</th><th>المجموع S</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>0</td><td>1</td><td>0</td><td><b>1</b></td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td><b>1</b></td></tr>
+                <tr><td>1</td><td>1</td><td><b>1</b></td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="node">
+            <div class="term">(2) دائرة الجمع الكامل <span class="en">(Full adder circuit)</span></div>
+            <div class="def"><b>تعريف الكتاب (ص 104):</b> دائرة تأخذ في الاعتبار النقل من الـ bit الأدنى (<b>C<sub>in</sub></b>) والنقل إلى الـ bit الأعلى (<b>C<sub>out</sub></b>).<br>
+            <b>كيف تعمل من الداخل ببساطة؟</b> تتكون من <b>دائرتي جمع نصفي + بوابة OR</b>: تجمع النصفي (1) الرقمين <code>A + B</code> لتنتج مجموعاً مؤقتاً وحمل 1، ثم تجمع النصفي (2) المجموع المؤقت مع <code>C<sub>in</sub></code> لإخراج <b>S</b> النهائي وحمل 2، ثم تدمج بوابة <b>OR</b> الحملين لإنتاج <b>C<sub>out</sub></b>.</div>
+            <div class="u7-svg-card">
+              <svg viewBox="0 0 600 175" role="img" aria-label="شرح مبسط لتركيب دائرة الجمع الكامل">
+                <defs>
+                  <marker id="u7-l3-fa" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#475569"/>
+                  </marker>
+                </defs>
+                <rect x="10" y="16" width="46" height="24" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                <text x="33" y="32" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="900" fill="#92400e">Cin</text>
+                <rect x="10" y="56" width="46" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="33" y="72" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#1e3a8a">A</text>
+                <rect x="10" y="88" width="46" height="24" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                <text x="33" y="104" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#1e3a8a">B</text>
+
+                <path d="M 56 68 L 100 68" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#u7-l3-fa)"/>
+                <path d="M 56 100 L 100 100" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#u7-l3-fa)"/>
+                <path d="M 56 28 L 246 28 L 246 46 L 266 46" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#u7-l3-fa)"/>
+
+                <rect x="104" y="54" width="120" height="58" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+                <text x="164" y="79" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#1e3a8a">جمع نصفي (1)</text>
+                <text x="164" y="99" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="700" fill="#2563eb">A + B</text>
+
+                <path d="M 224 72 L 266 72" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#u7-l3-fa)"/>
+                <path d="M 224 98 L 242 98 L 242 148 L 424 148" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#u7-l3-fa)"/>
+
+                <rect x="270" y="30" width="124" height="58" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.8"/>
+                <text x="332" y="55" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#4c1d95">جمع نصفي (2)</text>
+                <text x="332" y="75" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="10.5" font-weight="700" fill="#6d28d9">المؤقت + Cin</text>
+
+                <path d="M 394 46 L 520 46" stroke="#0f766e" stroke-width="2" fill="none" marker-end="url(#u7-l3-fa)"/>
+                <rect x="524" y="32" width="66" height="28" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+                <text x="557" y="51" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#115e59">S المجموع</text>
+
+                <path d="M 394 74 L 410 74 L 410 124 L 424 124" stroke="#64748b" stroke-width="1.8" fill="none" marker-end="url(#u7-l3-fa)"/>
+
+                <rect x="428" y="108" width="76" height="52" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+                <text x="466" y="132" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="12" font-weight="900" fill="#9a3412">OR</text>
+                <text x="466" y="149" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="9.5" font-weight="700" fill="#c2410c">حمل1 أو حمل2</text>
+
+                <path d="M 504 134 L 520 134" stroke="#c2410c" stroke-width="2" fill="none" marker-end="url(#u7-l3-fa)"/>
+                <rect x="524" y="120" width="66" height="28" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+                <text x="557" y="139" text-anchor="middle" font-family="'Cairo', sans-serif" font-size="11.5" font-weight="900" fill="#9a3412">Cout النقل</text>
+              </svg>
+              <div class="u7-svg-cap">مخطط مبسط لآلية عمل دائرة الجمع الكامل (Full Adder)</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Interactive Quiz & Assessment Card for u7-l3 -->
+    <div class="lesson-quiz-wrap" id="quiz-wrap-u7-l3">
+      <div class="quiz-header">
+        <div class="quiz-title-box">
+          <h3>📝 بنك الأسئلة والتقييمات التفاعلية — الوحدة السابعة - الدرس 3: الدوائر المنطقية (7-3)</h3>
+          <p>أسئلة شاملة على بوابات AND و OR و NOT وجداول الصواب ودائرتي الجمع النصفي والجمع الكامل</p>
+        </div>
+        <div class="quiz-header-actions">
+          <div class="quiz-score-badge" id="score-u7-l3">🎯 النتيجة: 0 / 8</div>
+          <button type="button" class="quiz-reset-btn" onclick="resetQuiz('u7-l3')">🔄 إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <div class="quiz-filters">
+        <button type="button" class="quiz-filter-btn active" onclick="filterQuiz('u7-l3', 'all', this)">⭐ جميع الأسئلة (10)</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l3', 'mcq', this)">🔘 اختيار من متعدد</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l3', 'tf', this)">✔️ صح أو خطأ</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l3', 'term', this)">🏷️ مصطلحات وأكمل</button>
+        <button type="button" class="quiz-filter-btn" onclick="filterQuiz('u7-l3', 'ministry', this)">📋 تدريبات وأسئلة مهمة</button>
+      </div>
+
+      <div class="quiz-questions-list" id="qlist-u7-l3">
+
+        <div class="q-card" data-type="mcq" id="q-u7-l3-1">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س1:</b> دائرة منطقية تُخرج <b>1 فقط</b> عندما تكون <b>جميع المدخلات 1</b> هي:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '1', 'بوابة AND (دائرة الاقتران المنطقية) لا تخرج 1 إلا إذا كانت كل المدخلات 1.')"><span>أ) بوابة AND (دائرة الاقتران المنطقية)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '1', 'بوابة AND (دائرة الاقتران المنطقية) لا تخرج 1 إلا إذا كانت كل المدخلات 1.')"><span>ب) بوابة OR (دائرة الانفصال المنطقية)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '1', 'بوابة AND (دائرة الاقتران المنطقية) لا تخرج 1 إلا إذا كانت كل المدخلات 1.')"><span>ج) دائرة NOT (دائرة العاكسة)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '1', 'بوابة AND (دائرة الاقتران المنطقية) لا تخرج 1 إلا إذا كانت كل المدخلات 1.')"><span>د) دائرة الجمع النصفي</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-1"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l3-2">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س2:</b> في بوابة OR، إذا كانت المدخلات (A = 0, B = 1)، فإن المخرج X يساوي:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '2', 'بوابة OR تخرج 1 إذا كان هناك على الأقل مدخل واحد قيمته 1.')"><span>أ) 1</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '2', 'بوابة OR تخرج 1 إذا كان هناك على الأقل مدخل واحد قيمته 1.')"><span>ب) 0</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '2', 'بوابة OR تخرج 1 إذا كان هناك على الأقل مدخل واحد قيمته 1.')"><span>ج) 2</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '2', 'بوابة OR تخرج 1 إذا كان هناك على الأقل مدخل واحد قيمته 1.')"><span>د) غير معرف</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-2"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l3-3">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س3:</b> دائرة تمثل جمع أعداد مكونة من رقم واحد، وتتكون من بوابات AND و OR و NOT:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '3', 'دائرة الجمع النصفي (Half adder circuit) تجمع رقمين ثنائيين من بت واحد دون نقل سابق.')"><span>أ) دائرة الجمع النصفي (Half adder circuit)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '3', 'دائرة الجمع النصفي (Half adder circuit) تجمع رقمين ثنائيين من بت واحد دون نقل سابق.')"><span>ب) دائرة الجمع الكامل (Full adder circuit)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '3', 'دائرة الجمع النصفي (Half adder circuit) تجمع رقمين ثنائيين من بت واحد دون نقل سابق.')"><span>ج) دائرة العاكسة (NOT)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '3', 'دائرة الجمع النصفي (Half adder circuit) تجمع رقمين ثنائيين من بت واحد دون نقل سابق.')"><span>د) جدول الصواب (Truth table)</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-3"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l3-4">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س4:</b> في دائرة الجمع النصفي، عندما يكون المدخلان (A = 1, B = 1)، فإن قيمتي الحمل (C) والمجموع (S) هما:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '4', 'في الجمع الثنائي 1 + 1 = 10، أي المجموع S = 0 والحمل C = 1.')"><span>أ) C = 1 ، S = 0</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '4', 'في الجمع الثنائي 1 + 1 = 10، أي المجموع S = 0 والحمل C = 1.')"><span>ب) C = 0 ، S = 1</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '4', 'في الجمع الثنائي 1 + 1 = 10، أي المجموع S = 0 والحمل C = 1.')"><span>ج) C = 1 ، S = 1</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '4', 'في الجمع الثنائي 1 + 1 = 10، أي المجموع S = 0 والحمل C = 1.')"><span>د) C = 0 ، S = 0</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-4"></div>
+        </div>
+
+        <div class="q-card" data-type="mcq" id="q-u7-l3-5">
+          <div class="q-head">
+            <span class="q-badge mcq">اختيار من متعدد</span>
+            <div class="q-text"><b>س5:</b> الدائرة التي تأخذ في الاعتبار النقل من الـ bit الأدنى والنقل إلى الـ bit الأعلى هي:</div>
+          </div>
+          <div class="q-options">
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '5', 'دائرة الجمع الكامل (Full adder circuit) تستقبل Cin وتنتج المجموع S والنقل الأعلى Cout.')"><span>أ) دائرة الجمع النصفي</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '5', 'دائرة الجمع الكامل (Full adder circuit) تستقبل Cin وتنتج المجموع S والنقل الأعلى Cout.')"><span>ب) دائرة الجمع الكامل (Full adder circuit)</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '5', 'دائرة الجمع الكامل (Full adder circuit) تستقبل Cin وتنتج المجموع S والنقل الأعلى Cout.')"><span>ج) بوابة AND</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '5', 'دائرة الجمع الكامل (Full adder circuit) تستقبل Cin وتنتج المجموع S والنقل الأعلى Cout.')"><span>د) بوابة NOT</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-5"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l3-6">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س6:</b> في أجهزة الكمبيوتر، تتم معالجة الرقم "1" على أنه صحيحة (true) والرقم "0" على أنه خاطئة (false).</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '6', 'صحيح؛ هذا هو أساس العمليات المنطقية (Logical operations) في الحاسب.')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '6', 'صحيح؛ هذا هو أساس العمليات المنطقية (Logical operations) في الحاسب.')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-6"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l3-7">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س7:</b> دائرة NOT (دائرة العاكسة) تُخرج دائماً القيمة 1 مهما كانت قيمة المدخل.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '7', 'خطأ؛ دائرة NOT تخرج النتيجة المعاكسة للمدخل (0 يعطي 1، و 1 يعطي 0).')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '7', 'خطأ؛ دائرة NOT تخرج النتيجة المعاكسة للمدخل (0 يعطي 1، و 1 يعطي 0).')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-7"></div>
+        </div>
+
+        <div class="q-card" data-type="tf" id="q-u7-l3-8">
+          <div class="q-head">
+            <span class="q-badge tf">صح أو خطأ</span>
+            <div class="q-text"><b>س8:</b> يوضح جدول الصواب (Truth table) جميع المجموعات الممكنة للمدخلات والمخرجات لدائرة منطقية.</div>
+          </div>
+          <div class="q-options" style="grid-template-columns: 1fr 1fr; max-width: 480px;">
+            <button type="button" class="quiz-btn" data-correct="true" onclick="checkOption(this, 'u7-l3', '8', 'صحيح؛ هذا هو التعريف الحرفي لجدول الصواب في الكتاب ص 103.')"><span>✔️ عبارة صحيحة</span> <span class="opt-icon"></span></button>
+            <button type="button" class="quiz-btn" data-correct="false" onclick="checkOption(this, 'u7-l3', '8', 'صحيح؛ هذا هو التعريف الحرفي لجدول الصواب في الكتاب ص 103.')"><span>❌ عبارة خاطئة</span> <span class="opt-icon"></span></button>
+          </div>
+          <div class="q-feedback" id="feedback-u7-l3-8"></div>
+        </div>
+
+        <div class="q-card" data-type="term" id="q-u7-l3-9">
+          <div class="q-head">
+            <span class="q-badge term">المصطلح العلمي / أكمل</span>
+            <div class="q-text"><b>س9 (اكتب المصطلح):</b> دائرة مصممة لأداء عمليات منطقية باستخدام مجموعات من 0 و 1.</div>
+          </div>
+          <div>
+            <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">🔍 اضغط لإظهار الإجابة النموذجية</button>
+            <div class="written-ans-box"><b>الإجابة النموذجية:</b> الدائرة المنطقية (Logic circuit)</div>
+          </div>
+        </div>
+
+        <div class="q-card" data-type="ministry" id="q-u7-l3-10">
+          <div class="q-head">
+            <span class="q-badge ministry">مقارنة وأسئلة مقالية</span>
+            <div class="q-text"><b>س10:</b> قارن بين دائرة الجمع النصفي (Half adder) ودائرة الجمع الكامل (Full adder) من حيث المفهوم والاستخدام؟</div>
+          </div>
+          <div>
+            <button type="button" class="written-ans-toggle" onclick="toggleWrittenAns(this)">📋 اعرض نموذج الإجابة وتوزيع الدرجات</button>
+            <div class="written-ans-box">• <b>دائرة الجمع النصفي (Half adder):</b> تجمع رقمين ثنائيين من بت واحد فقط (مدخلين A, B) دون وجود نقل سابق، وتُخرج المجموع (S) والحمل (C).<br>• <b>دائرة الجمع الكامل (Full adder):</b> تأخذ في الاعتبار النقل القادم من الـ bit الأدنى (C<sub>in</sub>) والنقل إلى الـ bit الأعلى (C<sub>out</sub>)، لذا تستقبل 3 مدخلات (A, B, C<sub>in</sub>).</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SCHOOL TEXTBOOK EXERCISES (PAGES 104 - 106) -->
+    <div class="book-exercises-wrap" id="book-ex-u7-l3">
+      <div class="book-section-header">
+        <div class="book-title-group">
+          <h3>📖 أسئلة وتدريبات كتاب المدرسة المعتمد — الدرس 3 (7-3): الدوائر المنطقية</h3>
+          <p>حلول نموذجية وشاملة لجميع تدريبات «تحدّى معلوماتك» و«جرب بنفسك» و«تمرين الكتاب» مع رسم الدوائر وجداول الصواب</p>
+        </div>
+        <div class="book-badge-source">
+          <span>📘 الكتاب المدرسي (الصفحات: 104، 105، 106)</span>
+        </div>
+      </div>
+
+      <div class="book-tabs-nav">
+        <button type="button" class="book-tab-btn active" onclick="switchBookTab('pane-challenge-u7-l3', this)">🌟 تحدّى معلوماتك (ص 104)</button>
+        <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-try-u7-l3', this)">🧪 جرب بنفسك (ص 105)</button>
+        <button type="button" class="book-tab-btn" onclick="switchBookTab('pane-exercises-u7-l3', this)">📐 تمارين وتطبيقات الكتاب (ص 106)</button>
+      </div>
+
+      <!-- TAB 1: تحدّى معلوماتك (ص 104) -->
+      <div class="book-tab-pane active" id="pane-challenge-u7-l3">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تحدّى معلوماتك • السؤال (1)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 104</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) قم بتسمية الدائرة المنطقية التالية، ثم أنشئ جدول الصواب (Truth Table) الخاص بها:</b>
+            <div class="u7-svg-card" style="max-width:260px; margin:8px auto;">
+              <svg viewBox="0 0 240 80" role="img" aria-label="سؤال 1 بوابة AND ص 104">
+                <line x1="25" y1="24" x2="80" y2="24" stroke="#0f172a" stroke-width="2"/><line x1="25" y1="56" x2="80" y2="56" stroke="#0f172a" stroke-width="2"/>
+                <path d="M 80 12 L 122 12 A 28 28 0 0 1 122 68 L 80 68 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <line x1="150" y1="40" x2="205" y2="40" stroke="#0f172a" stroke-width="2"/>
+                <text x="12" y="29" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">A</text>
+                <text x="12" y="61" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">B</text>
+                <text x="214" y="45" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#1d4ed8">X</text>
+              </svg>
+            </div>
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 بوابة AND (دائرة الاقتران المنطقية)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> دائرة AND هي دائرة تخرج <b>1</b> فقط عندما تكون جميع المدخلات <b>1</b>.</div>
+              <div class="step-item"><span class="step-num">2</span> جدول الحقيقة: (A=0,B=0 ← 0) | (A=0,B=1 ← 0) | (A=1,B=0 ← 0) | (A=1,B=1 ← <b>1</b>).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تحدّى معلوماتك • السؤال (2)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 104 - 105</span>
+          </div>
+          <div class="book-q-text">
+            <b>(2) تم إنشاء دائرة بدمج دوائر منطقية كما هو موضح في الرسم التالي. أنشئ جدول الحقيقة للمدخلات A, B والمخرج X:</b>
+            <div class="u7-svg-card" style="max-width:360px; margin:8px auto;">
+              <svg viewBox="0 0 340 120" role="img" aria-label="سؤال 2 دائرة مدمجة ص 104">
+                <text x="12" y="29" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">A</text>
+                <text x="12" y="92" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">B</text>
+                <line x1="28" y1="24" x2="90" y2="24" stroke="#0f172a" stroke-width="2"/>
+                <line x1="28" y1="87" x2="90" y2="87" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="60" cy="87" r="3.5" fill="#0f172a"/>
+                <path d="M 60 87 L 60 44 L 90 44" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <!-- AND -> C -->
+                <path d="M 90 14 L 122 14 A 20 20 0 0 1 122 54 L 90 54 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <path d="M 142 34 L 210 34 L 210 47 L 230 47" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <text x="155" y="27" font-family="'Cairo', sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">C</text>
+                <!-- NOT -> D -->
+                <polygon points="90,72 126,87 90,102" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+                <circle cx="132" cy="87" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+                <path d="M 137 87 L 210 87 L 210 73 L 230 73" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <text x="155" y="80" font-family="'Cairo', sans-serif" font-size="11" font-weight="800" fill="#be185d">D</text>
+                <!-- OR -> X -->
+                <path d="M 222 36 Q 236 60 222 84 L 254 84 Q 278 82 288 60 Q 278 38 254 36 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <line x1="288" y1="60" x2="318" y2="60" stroke="#0f172a" stroke-width="2"/>
+                <text x="324" y="65" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#b45309">X</text>
+              </svg>
+            </div>
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 جدول الحقيقة: (0,0 ← 1) | (0,1 ← 0) | (1,0 ← 1) | (1,1 ← 1)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>عند A=0, B=0:</b> C = AND(0,0) = 0، D = NOT(0) = 1 ← X = OR(0,1) = <b>1</b>.</div>
+              <div class="step-item"><span class="step-num">2</span> <b>عند A=0, B=1:</b> C = AND(0,1) = 0، D = NOT(1) = 0 ← X = OR(0,0) = <b>0</b>.</div>
+              <div class="step-item"><span class="step-num">3</span> <b>عند A=1, B=0:</b> C = AND(1,0) = 0، D = NOT(0) = 1 ← X = OR(0,1) = <b>1</b>.</div>
+              <div class="step-item"><span class="step-num">4</span> <b>عند A=1, B=1:</b> C = AND(1,1) = 1، D = NOT(1) = 0 ← X = OR(1,0) = <b>1</b>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: جرب بنفسك (ص 105) -->
+      <div class="book-tab-pane" id="pane-try-u7-l3">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">جرب بنفسك • السؤال (1) و (2)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 105</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) قم بتسمية الدائرة المنطقية (مدخلان A, B إلى بوابة مقوسة الظهر)، ثم أنشئ جدول الصواب الخاص بها.</b><br><br>
+            <b>(2) تم إنشاء دائرة كهربائية بدمج الدوائر المنطقية كما في الرسم التالي (A يدخل مباشرة إلى AND، و B يدخل عبر NOT إلى AND، وناتج AND يدخل إلى NOT لإخراج X). أنشئ جدول الحقيقة للمدخلات A و B والإخراج X:</b>
+            <div class="u7-svg-card" style="max-width:350px; margin:8px auto;">
+              <svg viewBox="0 0 340 100" role="img" aria-label="سؤال 2 جرب بنفسك ص 105">
+                <text x="12" y="29" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">A</text>
+                <text x="12" y="74" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">B</text>
+                <line x1="28" y1="24" x2="145" y2="24" stroke="#0f172a" stroke-width="2"/>
+                <line x1="28" y1="69" x2="60" y2="69" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="60,54 96,69 60,84" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+                <circle cx="102" cy="69" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+                <path d="M 107 69 L 128 69 L 128 48 L 145 48" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <path d="M 145 14 L 178 14 A 22 22 0 0 1 178 58 L 145 58 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <line x1="200" y1="36" x2="225" y2="36" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="225,21 261,36 225,51" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+                <circle cx="267" cy="36" r="4.5" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+                <line x1="272" y1="36" x2="310" y2="36" stroke="#0f172a" stroke-width="2"/>
+                <text x="318" y="41" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#be185d">X</text>
+              </svg>
+            </div>
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (1): بوابة OR &nbsp;|&nbsp; (2): (0,0 ← 1) | (0,1 ← 1) | (1,0 ← 0) | (1,1 ← 1)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>بوابة OR (دائرة الانفصال المنطقية):</b> (0,0 ← 0) | (0,1 ← 1) | (1,0 ← 1) | (1,1 ← 1).</div>
+              <div class="step-item"><span class="step-num">2</span> <b>تحليل الدائرة (2):</b><br>
+              • عند (A=0, B=0): NOT B = 1 ← AND(0,1) = 0 ← NOT(0) = <b>1</b>.<br>
+              • عند (A=0, B=1): NOT B = 0 ← AND(0,0) = 0 ← NOT(0) = <b>1</b>.<br>
+              • عند (A=1, B=0): NOT B = 1 ← AND(1,1) = 1 ← NOT(1) = <b>0</b>.<br>
+              • عند (A=1, B=1): NOT B = 0 ← AND(1,0) = 0 ← NOT(0) = <b>1</b>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">جرب بنفسك • السؤال (3) و (4)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 105</span>
+          </div>
+          <div class="book-q-text">
+            <b>(3) في دائرة نصف الجمع التالية (A=0, B=1)، أوجد قيم كل مخرج من (a) إلى (d):</b><br>
+            (المخرج <b>a</b> من بوابة AND ويتجه أيضاً نحو C وبوابة NOT، المخرج <b>b</b> من بوابة OR، المخرج <b>c</b> بعد NOT، المخرج <b>d</b> من AND النهائية نحو S).<br><br>
+            <b>(4) في دائرة الجمع الكاملة التالية (A=1, B=1, Cin=0)، حدد قيم كل مخرج من (a) إلى (f):</b><br>
+            (النصفي 1 يخرج <b>a</b> إلى OR و <b>b</b> إلى النصفي 2؛ والنصفي 2 يجمع b مع Cin ليخرج <b>c</b> إلى OR و <b>d</b> نحو S؛ وبوابة OR تخرج <b>e</b> نحو Cout؛ و <b>f</b> هو المجموع S).
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (3): a=0, b=1, c=1, d=1 &nbsp;|&nbsp; (4): a=1, b=0, c=0, d=0, e=1 (Cout=1), f=0 (S=0)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">3</span> <b>عند A=0, B=1 في الجمع النصفي:</b> a = AND(0,1) = <b>0</b> (أي C=0)، b = OR(0,1) = <b>1</b>، c = NOT(0) = <b>1</b>، d = AND(1,1) = <b>1</b> (أي S=1).</div>
+              <div class="step-item"><span class="step-num">4</span> <b>عند A=1, B=1, Cin=0 في الجمع الكامل:</b><br>
+              • النصفي (1) يجمع (1, 1) ← <b>a = 1</b>، <b>b = 0</b>.<br>
+              • النصفي (2) يجمع (b=0, Cin=0) ← <b>c = 0</b>، <b>d = 0</b>.<br>
+              • بوابة OR تجمع (a=1, c=0) ← <b>e = 1</b> (إذن C<sub>out</sub> = 1)، والمجموع النهائي <b>f = 0</b> (إذن S = 0).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: تمرين (ص 106) -->
+      <div class="book-tab-pane" id="pane-exercises-u7-l3">
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تمرين الكتاب 1 • السؤال (1) و (2)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 106</span>
+          </div>
+          <div class="book-q-text">
+            <b>(1) قم بتسمية الدائرة المنطقية (مدخل A ← مثلث بدائرة ← مخرج X) وإنشاء جدول الحقيقة الخاص بها.</b><br><br>
+            <b>(2) تم إنشاء دائرة كهربائية كما في الرسم التالي (A و B إلى OR من الأعلى، و A و B إلى AND ثم NOT من الأسفل، ثم يلتقي ناتجهما في بوابة AND أخيرة لإخراج X). أنشئ جدول الحقيقة للمدخلات A و B والإخراج X:</b>
+            <div class="u7-svg-card" style="max-width:350px; margin:8px auto;">
+              <svg viewBox="0 0 340 120" role="img" aria-label="سؤال 2 تمرين ص 106">
+                <text x="12" y="29" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">A</text>
+                <text x="12" y="96" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#0f172a">B</text>
+                <line x1="28" y1="24" x2="90" y2="24" stroke="#0f172a" stroke-width="2"/>
+                <line x1="28" y1="91" x2="90" y2="91" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="48" cy="24" r="3.5" fill="#0f172a"/><path d="M 48 24 L 48 72 L 90 72" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <circle cx="64" cy="91" r="3.5" fill="#0f172a"/><path d="M 64 91 L 64 43 L 90 43" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <!-- OR -->
+                <path d="M 84 14 Q 98 34 84 54 L 116 54 Q 138 52 146 34 Q 138 16 116 14 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <path d="M 146 34 L 222 34" stroke="#0f172a" stroke-width="2"/>
+                <!-- AND + NOT -->
+                <path d="M 90 62 L 118 62 A 19 19 0 0 1 118 100 L 90 100 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+                <line x1="137" y1="81" x2="155" y2="81" stroke="#0f172a" stroke-width="2"/>
+                <polygon points="155,67 187,81 155,95" fill="#fce7f3" stroke="#be185d" stroke-width="2"/>
+                <circle cx="192" cy="81" r="4" fill="#ffffff" stroke="#be185d" stroke-width="2"/>
+                <path d="M 196 81 L 210 81 L 210 58 L 222 58" stroke="#0f172a" stroke-width="2" fill="none"/>
+                <!-- Final AND -> X -->
+                <path d="M 222 24 L 254 24 A 22 22 0 0 1 254 68 L 222 68 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+                <line x1="276" y1="46" x2="310" y2="46" stroke="#0f172a" stroke-width="2"/>
+                <text x="318" y="51" font-family="'Cairo', sans-serif" font-size="13" font-weight="800" fill="#15803d">X</text>
+              </svg>
+            </div>
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (1): دائرة NOT (0←1 ، 1←0) &nbsp;|&nbsp; (2): (0,0 ← 0) | (0,1 ← 1) | (1,0 ← 1) | (1,1 ← 0)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">1</span> <b>دائرة NOT (العاكسة):</b> تعكس قيمة المدخل (إذا دخل 0 تخرج 1، وإذا دخل 1 تخرج 0).</div>
+              <div class="step-item"><span class="step-num">2</span> <b>الدائرة المركبة (2):</b><br>
+              • عند (0,0): OR=0، و AND=0 ثم NOT=1 ← النهاية AND(0,1) = <b>0</b>.<br>
+              • عند (0,1): OR=1، و AND=0 ثم NOT=1 ← النهاية AND(1,1) = <b>1</b>.<br>
+              • عند (1,0): OR=1، و AND=0 ثم NOT=1 ← النهاية AND(1,1) = <b>1</b>.<br>
+              • عند (1,1): OR=1، و AND=1 ثم NOT=0 ← النهاية AND(1,0) = <b>0</b>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="book-card">
+          <div class="book-card-head">
+            <span class="book-q-tag">تمرين الكتاب 1 • السؤال (3) و (4)</span>
+            <span class="book-page-ref">كتاب الوزارة ص 106</span>
+          </div>
+          <div class="book-q-text">
+            <b>(3) في دائرة الجمع النصفي، حدد قيم كل مخرج من (a) إلى (d) عندما يكون المدخل A = 1 والمدخل B = 1.</b><br><br>
+            <b>(4) في دائرة الجمع الكاملة، حدد قيم كل مخرج من (a) إلى (f) عندما يكون المدخل A = 1، والمدخل B = 1، وإدخال C<sub>in</sub> = 0.</b>
+          </div>
+          <button type="button" class="book-btn-toggle" onclick="toggleBookAns(this)">🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل</button>
+          <div class="book-ans-drawer">
+            <div class="book-final-ans-pill">🎯 (3): a=1, b=1, c=0, d=0 (C=1, S=0) &nbsp;|&nbsp; (4): a=1, b=0, c=0, d=0, e=1 (Cout=1), f=0 (S=0)</div>
+            <div class="book-math-box">
+              <div class="step-item"><span class="step-num">3</span> <b>الجمع النصفي عند A=1, B=1:</b> a = AND(1,1) = <b>1</b> (C=1)، b = OR(1,1) = <b>1</b>، c = NOT(1) = <b>0</b>، d = AND(0,1) = <b>0</b> (S=0).</div>
+              <div class="step-item"><span class="step-num">4</span> <b>الجمع الكامل عند A=1, B=1, Cin=0:</b><br>
+              • النصفي (1): a = <b>1</b>، b = <b>0</b>.<br>
+              • النصفي (2) يجمع (b=0, Cin=0): c = <b>0</b>، d = <b>0</b>.<br>
+              • بوابة OR تجمع (a=1, c=0) ← <b>e = 1</b> (Cout = 1)، والمجموع النهائي <b>f = 0</b> (S = 0).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
   <div class="credit">
     <div class="credit-card">
       <img src="profile.png" alt="Eng/Reham Gamal" class="credit-avatar">
@@ -10458,6 +12478,151 @@
         var isShown = drawer.classList.toggle('show');
         btn.innerHTML = isShown ? '🔒 إخفاء الإجابة والخطوات' : '🔍 اضغط لإظهار الإجابة النموذجية والخطوات بالتفصيل';
       }
+    }
+
+    // ================= Per-Lesson YouTube Video Card System =================
+    var LESSON_YT_PLAYLIST_URL = 'https://youtube.com/playlist?list=PLY9YqXltJt8I&si=LF99ltS5qfhAT6bX';
+    var UNIT7_YT_URL = 'https://youtu.be/yixYQeOMrVg?si=-7WcEE63H1O-WuzE';
+    var UNIT7_YT_ID = 'yixYQeOMrVg';
+
+    var LESSON_YT_MAP = {
+      'u7-l1': { videoId: UNIT7_YT_ID, url: UNIT7_YT_URL, label: 'شرح ومراجعة الوحدة السابعة — م. ريهام جمال' },
+      'u7-l2': { videoId: UNIT7_YT_ID, url: UNIT7_YT_URL, label: 'شرح ومراجعة الوحدة السابعة — م. ريهام جمال' },
+      'u7-l3': { videoId: UNIT7_YT_ID, url: UNIT7_YT_URL, label: 'شرح ومراجعة الوحدة السابعة — م. ريهام جمال' }
+    };
+
+    var YT_PLAY_ICON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>';
+
+    function getLessonVideoConfig(lessonId, lessonTitle) {
+      if (LESSON_YT_MAP[lessonId]) {
+        return LESSON_YT_MAP[lessonId];
+      }
+      return {
+        videoId: '',
+        url: LESSON_YT_PLAYLIST_URL,
+        label: 'شاهد شرح «' + lessonTitle + '» ضمن قائمة التشغيل الرسمية'
+      };
+    }
+
+    function toggleLessonVideo(lessonId, btn) {
+      var block = document.getElementById(lessonId);
+      if (!block) return;
+      var drawer = document.getElementById('yt-drawer-' + lessonId);
+      if (!drawer) return;
+
+      var isOpen = drawer.classList.toggle('open');
+      if (btn) btn.classList.toggle('active', isOpen);
+
+      if (!isOpen) {
+        if (drawer.querySelector('iframe')) {
+          drawer.innerHTML = '';
+          drawer.removeAttribute('data-loaded');
+        }
+        return;
+      }
+
+      if (isOpen && !drawer.getAttribute('data-loaded')) {
+        var titleEl = block.querySelector('.root-node h2');
+        var lessonTitle = titleEl ? titleEl.textContent.trim() : lessonId;
+        var cfg = getLessonVideoConfig(lessonId, lessonTitle);
+        var isLocalFile = (window.location.protocol === 'file:');
+        var bodyHtml = '';
+
+        if (cfg.videoId && !isLocalFile) {
+          bodyHtml = '<div class="lesson-yt-frame-wrap">' +
+            '<iframe src="https://www.youtube.com/embed/' + cfg.videoId + '?rel=0" ' +
+            'title="' + cfg.label.replace(/"/g, '&quot;') + '" ' +
+            'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+            'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+        } else if (cfg.videoId && isLocalFile) {
+          bodyHtml = '<a class="lesson-yt-thumb-card" href="' + cfg.url + '" target="_blank" rel="noopener noreferrer">' +
+            '<img src="https://i.ytimg.com/vi/' + cfg.videoId + '/hqdefault.jpg" alt="' + cfg.label.replace(/"/g, '&quot;') + '">' +
+            '<div class="lesson-yt-thumb-overlay">' +
+              '<div class="lesson-yt-play-circle">' + YT_PLAY_ICON_SVG.replace('width="15" height="15"', 'width="28" height="28"') + '</div>' +
+              '<div class="lesson-yt-thumb-caption">اضغط لفتح الفيديو مباشرة على YouTube ↗</div>' +
+              '<div class="lesson-yt-thumb-sub">ملاحظة: يوتيوب يمنع التشغيل المضمن داخل صفحات file:// المحلية، ويعمل تلقائياً عند نشر الموقع على Vercel/HTTPS</div>' +
+            '</div></a>';
+        } else {
+          bodyHtml = '<div class="lesson-yt-playlist-card">' +
+            '<div class="lesson-yt-playlist-note">📺 فيديو الشرح متاح في قائمة التشغيل الخاصة بالمنهج على قناة <b>Semicolon Academy — م. ريهام جمال</b>.</div>' +
+            '<a class="lesson-yt-open-link" href="' + cfg.url + '" target="_blank" rel="noopener noreferrer">' + YT_PLAY_ICON_SVG + '<span>فتح قائمة التشغيل على YouTube ↗</span></a>' +
+            '</div>';
+        }
+
+        drawer.innerHTML =
+          '<div class="lesson-yt-drawer-head">' +
+            '<div class="lesson-yt-drawer-title">' + YT_PLAY_ICON_SVG + '<span>' + cfg.label + '</span></div>' +
+            '<a class="lesson-yt-open-link" href="' + cfg.url + '" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube ↗</a>' +
+          '</div>' +
+          bodyHtml;
+        drawer.setAttribute('data-loaded', 'true');
+      }
+    }
+
+    (function initLessonVideos() {
+      document.querySelectorAll('.lesson-block').forEach(function (block) {
+        var lessonId = block.id;
+        var rootNode = block.querySelector('.root-node');
+        if (!lessonId || !rootNode) return;
+
+        var printBtn = rootNode.querySelector('.lesson-print-btn');
+        var actionsRow = document.createElement('div');
+        actionsRow.className = 'lesson-actions-row';
+
+        if (printBtn) {
+          actionsRow.appendChild(printBtn);
+        }
+
+        var ytBtn = document.createElement('button');
+        ytBtn.type = 'button';
+        ytBtn.className = 'lesson-yt-btn';
+        ytBtn.innerHTML = YT_PLAY_ICON_SVG + '<span>شاهد الشرح على YouTube</span>';
+        ytBtn.setAttribute('onclick', "toggleLessonVideo('" + lessonId + "', this)");
+        actionsRow.appendChild(ytBtn);
+
+        rootNode.appendChild(actionsRow);
+
+        var drawer = document.createElement('div');
+        drawer.className = 'lesson-yt-drawer';
+        drawer.id = 'yt-drawer-' + lessonId;
+        rootNode.insertAdjacentElement('afterend', drawer);
+      });
+    })();
+
+    // ================= Right-Side Collapsible TOC Drawer =================
+    function toggleToc(forceState) {
+      var isOpen = typeof forceState === 'boolean'
+        ? forceState
+        : !document.body.classList.contains('toc-open');
+      document.body.classList.toggle('toc-open', isOpen);
+      document.querySelectorAll('[aria-controls="toc"]').forEach(function (el) {
+        el.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    }
+
+    document.querySelectorAll('#toc a[href^="#"]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        toggleToc(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.classList.contains('toc-open')) {
+        toggleToc(false);
+      }
+    });
+
+    function toggleAllTocUnits() {
+      var units = document.querySelectorAll('#toc details.toc-unit');
+      var anyClosed = false;
+      units.forEach(function (d) {
+        if (!d.open) anyClosed = true;
+      });
+      units.forEach(function (d) {
+        d.open = anyClosed;
+      });
+      var btn = document.getElementById('tocAllBtn');
+      if (btn) btn.textContent = anyClosed ? 'طي الكل' : 'فتح الكل';
     }
 
 </script>
