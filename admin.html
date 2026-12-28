@@ -32,8 +32,9 @@ h1{font-size:26px;margin:0;font-weight:800}#login h1{text-align:center}
 .row{display:grid;grid-template-columns:44px 150px minmax(0,1fr) 190px auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 4px}
 .row .c{font:700 18px 'The Year of Handicrafts',"Exo 2",monospace;direction:ltr;letter-spacing:.04em;padding:4px 8px}.row .n{color:var(--mut);text-align:center}
 .row .st{font-size:15px}.used{color:var(--yel)}.free{color:var(--ok)}.off{color:#FF9AA3}.act{display:flex;gap:6px}
+.more{grid-column:3/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;font-size:15px;color:var(--mut)}.more b{color:var(--txt)}.more a{color:var(--yel)}.more .free{color:var(--ok)}.more .off{color:#FF9AA3}.pr{width:120px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.pr i{display:block;height:100%;background:var(--yel);border-radius:8px}
 #first{border:2px solid var(--yel);border-radius:14px;padding:16px;margin:16px 0}
-@media(max-width:760px){.row{grid-template-columns:36px 1fr auto}.row .nm{grid-column:1/-1}.row .act,.row .st{grid-column:1/-1}.act button{flex:1}}
+@media(max-width:760px){.row{grid-template-columns:36px 1fr auto}.row .nm{grid-column:1/-1}.row .act,.row .st,.more{grid-column:1/-1}.act button{flex:1}}
 </style></head><body>
 <main id="login"><form><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 82 1060 408" role="img" aria-label="Semicolon Academy logo">
   
@@ -78,11 +79,11 @@ h1{font-size:26px;margin:0;font-weight:800}#login h1{text-align:center}
   
 </svg></div><h1>أكواد الطلبة</h1><button id="add">إضافة 50 كود</button><button id="ref">تحديث</button><button id="out">خروج</button></div>
 <div id="first" hidden><p>مفيش أكواد لسه. اختاري ملف "أكواد للرفع" اللي في فولدر "شرح المنهج".</p><input id="file" type="file" accept=".json"></div>
-<div class="tools"><input id="s" type="search" placeholder="ابحثي بالاسم أو الكود" aria-label="بحث"><span id="fl" style="display:contents"></span></div>
+<div class="tools"><input id="s" type="search" placeholder="ابحثي بالاسم أو الكود أو الرقم" aria-label="بحث"><span id="fl" style="display:contents"></span></div>
 <p class="err" id="ae" role="status"></p><div id="list"></div></main>
 <script>
 {
-const FB={"apiKey":"AIzaSyC3crLoQ-3tH63AFjjcoG6rzz4zolrg2Og","projectId":"semicolon-academy-64ee0"};
+const FB={"apiKey":"AIzaSyC3crLoQ-3tH63AFjjcoG6rzz4zolrg2Og","projectId":"semicolon-academy-64ee0"},CNT=[["الأسبوع الأول",18],["الأسبوع الثاني",31],["الأسبوع الثالث",31],["الأسبوع الرابع",31],["الأسبوع الخامس",31],["الأسبوع السادس",20],["الأسبوع السابع",20],["الأسبوع الثامن",20],["الأسبوع التاسع",20],["الأسبوع العاشر",20],["الأسبوع الحادي عشر",20],["الأسبوع الثاني عشر",20],["الأسبوع الثالث عشر",20],["الأسبوع الرابع عشر",20],["الأسبوع الخامس عشر",19]],TOTAL=CNT.reduce((n,w)=>n+w[1],0);
 const $=i=>document.getElementById(i),DB='projects/'+FB.projectId+'/databases/(default)/documents',API=(FB.db||'https://firestore.googleapis.com')+'/v1/'+DB,AUTH=(FB.auth||'https:/')+'/identitytoolkit.googleapis.com/v1/';
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let tok='',rows=[],flt='all';
@@ -96,12 +97,13 @@ async function api(path,body){
 const val=v=>typeof v=='boolean'?{booleanValue:v}:typeof v=='number'?{integerValue:String(v)}:v==null?{nullValue:null}:{stringValue:v};
 const set=(code,o,create)=>({update:{name:DB+'/codes/'+code,fields:Object.fromEntries(Object.entries(o).map(([k,v])=>[k,val(v)]))},...(create?{currentDocument:{exists:false}}:{updateMask:{fieldPaths:Object.keys(o)},currentDocument:{exists:true}})});
 const fresh=(c,n,key,x={})=>set(c,{n,key,name:'',active:true,uid:null,usedAt:null,...x},true);
+const when=t=>new Date(t).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
 const show=c=>c.slice(0,4)+'-'+c.slice(4);
 function oops(e){if(e instanceof Out){logout();$('le').textContent='انتهت مدة الدخول. ادخلي مرة ثانية.'}else $('ae').className='err',$('ae').textContent=e.message=='403'?'الحساب ده مش مسموح له يدير الأكواد.':'لم يتم الحفظ. تأكدي من الإنترنت وجربي تاني.'}
 async function load(){
  rows=[];let p='';
  do{const j=await api('/codes?pageSize=300'+(p?'&pageToken='+encodeURIComponent(p):''));
-  for(const d of j.documents||[]){const f=d.fields,g=k=>{const v=f[k]||{};return v.stringValue??v.booleanValue??v.timestampValue??(v.integerValue!=null?+v.integerValue:null)};rows.push({code:d.name.split('/').pop(),n:g('n'),key:g('key'),name:g('name')||'',active:g('active'),uid:g('uid'),usedAt:g('usedAt'),multi:g('multi')||false})}
+  for(const d of j.documents||[]){const f=d.fields,g=k=>{const v=f[k]||{};return v.stringValue??v.booleanValue??v.timestampValue??(v.integerValue!=null?+v.integerValue:null)};rows.push({code:d.name.split('/').pop(),n:g('n'),key:g('key'),name:g('name')||'',active:g('active'),uid:g('uid'),usedAt:g('usedAt'),multi:g('multi')||false,student:g('student')||'',phone:g('phone')||'',prog:g('prog')||'',at:g('at'),seen:g('seen')})}
   p=j.nextPageToken}while(p);
  rows.sort((a,b)=>a.n-b.n);draw();
 }
@@ -109,9 +111,14 @@ function draw(){
  $('first').hidden=!!rows.length;$('add').disabled=!rows.length;
  $('fl').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${f[0]==flt}">${f[1]} (${rows.filter(f[2]).length})</button>`).join('');
  const q=$('s').value.trim().toUpperCase().replace(/-/g,''),t=F.find(f=>f[0]==flt)[2];
- $('list').innerHTML=rows.filter(r=>t(r)&&(!q||r.code.includes(q)||r.name.toUpperCase().includes(q))).map(r=>{
-  const st=!r.active?'<span class="off">موقوف</span>':r.multi?'<span class="free">يعمل على أي جهاز</span>':r.uid?`<span class="used">استُخدم ${r.usedAt?new Date(r.usedAt).toLocaleString('ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):''}</span>`:'<span class="free">لم يُستخدم</span>';
-  return `<div class="row" data-c="${r.code}"><span class="n">${r.multi?'-':r.n}</span><button class="c" data-a="copy" title="نسخ الكود">${show(r.code)}</button><input class="nm" value="${esc(r.name)}" placeholder="اسم الطالب" aria-label="اسم صاحب الكود ${show(r.code)}"><span class="st">${st}</span><span class="act">${r.uid?'<button data-a="reset">سماح بجهاز جديد</button>':''}<button data-a="tog">${r.active?'إيقاف':'تشغيل'}</button></span></div>`}).join('')||(rows.length?'<p>لا توجد نتائج.</p>':'');
+ $('list').innerHTML=rows.filter(r=>t(r)&&(!q||r.code.includes(q)||(r.name+' '+r.student).toUpperCase().includes(q)||r.phone.includes(q))).map(r=>{
+  const st=!r.active?'<span class="off">موقوف</span>':r.multi?'<span class="free">يعمل على أي جهاز</span>':r.uid?`<span class="used">استُخدم ${r.usedAt?when(r.usedAt):''}</span>`:'<span class="free">لم يُستخدم</span>';
+  let more='';
+  if(r.student&&r.name&&r.student!=r.name)more+=`<span>دخل باسم: <b>${esc(r.student)}</b></span>`;
+  if(r.phone)more+=`<a target="_blank" rel="noopener" href="https://wa.me/${r.phone.replace(/^\+|^00/,'').replace(/^0/,'20')}" dir="ltr">${esc(r.phone)}</a>`;
+  if(r.prog){const k=c=>r.prog.split(c).length-1,done=TOTAL-k('.');let i=0,a=r.at||0;while(i<CNT.length-1&&a>=CNT[i][1])a-=CNT[i++][1];
+   more+=`<span>واقف عند: <b>${CNT[i][0]}، سؤال ${a+1} من ${CNT[i][1]}</b></span><span class="pr"><i style="width:${done/TOTAL*100}%"></i></span><span>حل ${done} من ${TOTAL}</span><span class="free">صح ${k('1')}</span><span class="off">غلط ${k('0')}</span>${r.seen?`<span>آخر مذاكرة ${when(r.seen)}</span>`:''}`}
+  return `<div class="row" data-c="${r.code}"><span class="n">${r.multi?'-':r.n}</span><button class="c" data-a="copy" title="نسخ الكود">${show(r.code)}</button><input class="nm" value="${esc(r.name||r.student)}" placeholder="اسم الطالب" aria-label="اسم صاحب الكود ${show(r.code)}"><span class="st">${st}</span><span class="act">${r.uid?'<button data-a="reset">سماح بجهاز جديد</button>':''}<button data-a="tog">${r.active?'إيقاف':'تشغيل'}</button></span>${more?`<div class="more">${more}</div>`:''}</div>`}).join('')||(rows.length?'<p>لا توجد نتائج.</p>':'');
 }
 const save=async w=>{$('ae').textContent='';try{await api(':commit',{writes:w});return true}catch(e){oops(e);return false}};
 $('list').onclick=async e=>{

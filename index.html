@@ -3410,10 +3410,9 @@
     .hm a { text-decoration: none; }
     .hm a:focus-visible, .hm button:focus-visible, .hm input:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 3px; }
     .hm-nav { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 18px 0; }
-    .hm-links { display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1; }
-    .hm-link { background: none; border: 0; padding: 10px 0; color: var(--text-secondary); font-size: 17px; font-weight: 700; line-height: 1.5; cursor: pointer; border-bottom: 3px solid transparent; }
-    .hm-link:hover { color: var(--text-primary); border-color: var(--brand-red); }
-    .hm-tools { display: flex; gap: 10px; }
+    .hm-tools { display: flex; gap: 10px; margin-inline-start: auto; }
+    .hm-now { margin-top: clamp(20px, 3vw, 36px); }
+    .hm-now:not(:has(.now:not([hidden]))) { display: none; }
     .hm-tools button { position: static !important; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
     .hm-tools button svg { width: 20px; height: 20px; flex: none; }
     .hm-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: center; padding: clamp(16px, 3vw, 40px) 0 0; }
@@ -3463,7 +3462,6 @@
     .hm-contact h2 { margin: 0; }
     .hm-contact p { margin: 4px 0 0; font-size: 18px; line-height: 1.7; color: var(--text-secondary); }
     .unit-title { scroll-margin-top: 16px; }
-    .hm-hot { color: var(--gold); }
 
     /* المراجعة النهائية */
     .fr { margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 4vw, 52px); border-radius: 32px; background: #b30919; color: #fff; scroll-margin-top: 16px; }
@@ -3555,9 +3553,6 @@
     }
     @media (max-width: 520px) { .qz-o { grid-template-columns: 1fr; } }
     @media (max-width: 860px) {
-      .hm-links { order: 3; flex: 1 0 100%; gap: 0 20px; }
-      .hm-tools { margin-inline-start: auto; }
-      .hm-link { font-size: 16px; }
       .hm-hero { grid-template-columns: 1fr; }
       .hm-photo { max-width: 360px; }
       .hm-train { grid-template-columns: 1fr; }
@@ -3578,8 +3573,8 @@
 
   <!-- ================= SaaS Modern Hero Section ================= -->
   <header class="hm" id="hero">
-    <nav class="hm-nav" aria-label="صفحات المنصة">
-      <a href="#hero" class="hero-logo-box">
+    <div class="hm-nav" data-bar>
+      <a href="#hero" class="hero-logo-box hm-logo">
           <img src="profile.png" alt="Eng/Reham Gamal" class="hero-logo-avatar">
           <div class="academy-logo">
             <div class="logo-top">
@@ -3590,13 +3585,6 @@
             <div class="logo-bar"></div>
           </div>
         </a>
-      <div class="hm-links">
-        <a class="hm-link hm-hot" href="#final">المراجعة النهائية</a>
-        <button type="button" class="hm-link" onclick="toggleToc()" aria-controls="toc" aria-expanded="false">فهرس الدروس</button>
-        <a class="hm-link" href="assessments.html">التقييمات المكتوبة</a>
-        <a class="hm-link" href="review.html">حل التقييمات سلايدات</a>
-        <a class="hm-link" href="qureo.html">كيرو Qureo</a>
-      </div>
       <div class="hm-tools">
         <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع (داكن / فاتح)"
             aria-label="تبديل الوضع">
@@ -3623,7 +3611,7 @@
             </svg>
           </button>
       </div>
-    </nav>
+    </div>
 
     <div class="hm-hero">
       <div class="hm-text">
@@ -3650,6 +3638,7 @@
   </header>
 
   <div class="hm hm-body">
+    <div class="hm-now"><div data-now hidden></div></div>
     <section class="fr" id="final" aria-labelledby="fr-h">
       <div class="fr-top">
         <div>
@@ -12947,6 +12936,7 @@
     }
 
 </script>
+<script src="nav.js"></script>
 </body>
 
 </html>
