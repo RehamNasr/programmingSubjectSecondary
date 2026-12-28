@@ -3411,6 +3411,9 @@
     .hm a:focus-visible, .hm button:focus-visible, .hm input:focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 3px; }
     .hm-nav { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 18px 0; }
     .hm-tools { display: flex; gap: 10px; margin-inline-start: auto; }
+    #hero .hero-nav { flex-direction: row; justify-content: space-between; border-bottom: 0; padding-bottom: 0; }
+    #hero .hero-nav-actions { width: auto; }
+    #hero .hero-nav-actions { margin-inline-start: auto; }
     .hm-now { margin-top: clamp(20px, 3vw, 36px); }
     .hm-now:not(:has(.now:not([hidden]))) { display: none; }
     .hm-tools button { position: static !important; width: 46px; height: 46px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
@@ -3462,6 +3465,13 @@
     .hm-contact h2 { margin: 0; }
     .hm-contact p { margin: 4px 0 0; font-size: 18px; line-height: 1.7; color: var(--text-secondary); }
     .unit-title { scroll-margin-top: 16px; }
+
+    /* عالم المذاكرة */
+    .wb { display: flex; justify-content: flex-start; align-items: flex-end; margin-top: clamp(24px, 3.5vw, 48px); min-height: clamp(380px, 38vw, 520px); padding: clamp(16px, 2.4vw, 32px); border-radius: 32px; background: #e79a55 url(world-s.webp) 30% 30%/cover; color: #fff; overflow: hidden; }
+    .wb-t { background: rgba(23, 21, 28, .9); border-radius: 22px; padding: 20px 24px; max-width: 380px; font-size: 18px; line-height: 1.75; }
+    .wb-t b { display: block; font-size: clamp(24px, 2.3vw, 31px); line-height: 1.5; }
+    .wb-t em { display: flex; width: fit-content; font-style: normal; margin-top: 14px; }
+    .wb:hover em { background: #f6be1f; border-color: #f6be1f; color: #17151c; }
 
     /* المراجعة النهائية */
     .fr { margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 4vw, 52px); border-radius: 32px; background: #b30919; color: #fff; scroll-margin-top: 16px; }
@@ -3554,6 +3564,8 @@
     @media (max-width: 520px) { .qz-o { grid-template-columns: 1fr; } }
     @media (max-width: 860px) {
       .hm-hero { grid-template-columns: 1fr; }
+      .wb { min-height: 460px; border-radius: 24px; background-position: 22% 0; }
+      .wb-t { max-width: none; width: 100%; }
       .hm-photo { max-width: 360px; }
       .hm-train { grid-template-columns: 1fr; }
       .hm-unit { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; padding: 12px 0; }
@@ -3572,21 +3584,19 @@
   <div class="page-watermark-layer" aria-hidden="true"></div>
 
   <!-- ================= SaaS Modern Hero Section ================= -->
-  <header class="hm" id="hero">
-    <div class="hm-nav" data-bar>
-      <a href="#hero" class="hero-logo-box hm-logo">
-          <img src="profile.png" alt="Eng/Reham Gamal" class="hero-logo-avatar">
-          <div class="academy-logo">
-            <div class="logo-top">
-              <span class="logo-semi">SEMICOLON</span>
-              <span class="logo-colon">;</span>
-            </div>
-            <div class="logo-mid">ACADEMY</div>
-            <div class="logo-bar"></div>
-          </div>
-        </a>
-      <div class="hm-tools">
-        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع (داكن / فاتح)"
+  <header class="hero-container" id="hero">
+    <div class="hero-card">
+
+      <!-- Ambient Glow & Blur Layer -->
+      <div class="hero-bg-layer" aria-hidden="true">
+        <div class="hero-glow-full"></div>
+      </div>
+
+      <!-- Top Navigation Bar -->
+      <nav class="hero-nav">
+
+        <div class="hero-nav-actions">
+          <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="تبديل الوضع (داكن / فاتح)"
             aria-label="تبديل الوضع">
             <svg class="btn-vector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -3601,7 +3611,7 @@
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
           </button>
-        <button type="button" class="print-btn" onclick="window.print()" title="طباعة الصفحة PDF"
+          <button type="button" class="print-btn" onclick="window.print()" title="طباعة الصفحة PDF"
             aria-label="طباعة PDF">
             <svg class="btn-vector-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -3610,35 +3620,45 @@
               <rect x="6" y="14" width="12" height="8"></rect>
             </svg>
           </button>
-      </div>
-    </div>
+        </div>
+      </nav>
 
-    <div class="hm-hero">
-      <div class="hm-text">
-        <p class="hm-grade">الصف الأول الثانوي (أولى بكالوريا)</p>
-        <h1>البرمجة والذكاء الاصطناعي</h1>
-        <p class="hm-lead">شرح الدروس وبنك الأسئلة وحل تقييمات الوزارة في مكان واحد.</p>
-        <div class="hm-cta">
-          <a class="hm-btn hm-red" href="#unit1">ابدأ المذاكرة</a>
-          <a class="hm-btn" href="review.html">حل التقييمات</a>
+      <!-- Main Center Hero Content -->
+      <div class="hero-main">
+        <div class="hero-kicker">
+          <span class="kicker-sparkle">✨</span>
+
+          <span class="kicker-grade">الصف الأول الثانوي (أولى بكالوريا)</span>
         </div>
-        <div class="hm-search">
-          <label for="heroSearchInput">ابحث في الدروس</label>
-          <div>
-            <input type="text" id="heroSearchInput" placeholder="مثال: الملكية الفكرية" onkeydown="if(event.key==='Enter') searchMindMap()">
-            <button type="button" onclick="searchMindMap()">بحث</button>
-          </div>
+        <h1 class="hero-title">
+          مادة البرمجة والذكاء الاصطناعي<br>
+          <span class="gradient-text">المنهج الدراسي وبنك الأسئلة التفاعلي</span>
+        </h1>
+
+
+        <!-- Floating Interactive Search Bar (Mockup Layout) -->
+        <div class="hero-search-box">
+          <span class="hero-search-icon">🔍</span>
+          <input type="text" id="heroSearchInput" class="hero-search-input"
+            placeholder="ابحث عن أي درس أو تعريف أو مصطلح (مثال: البيانات، الملكية الفكرية، Hexadecimal)..."
+            onkeydown="if(event.key==='Enter') searchMindMap()">
+          <button type="button" class="hero-search-btn" onclick="searchMindMap()">بحث سريع ↵</button>
         </div>
       </div>
-      <figure class="hm-photo">
-        <img src="reham-hero.webp" width="860" height="851" alt="م. ريهام جمال">
-        <figcaption><b>م. ريهام جمال</b>مؤسسة Semicolon Academy</figcaption>
-      </figure>
+
+      <!-- Subtle Author Watermark -->
+      <div class="hero-watermark" aria-hidden="true">
+        Eng. Reham Gamal
+      </div>
+
     </div>
   </header>
 
   <div class="hm hm-body">
     <div class="hm-now"><div data-now hidden></div></div>
+    <a class="wb" href="world.html">
+      <span class="wb-t"><b>رحلتك في عالم البرمجة</b><span>حل الأسئلة، اجمع النقط والأوسمة، وانتقل من جزيرة إلى جزيرة حتى تصل إلى الكأس.</span><em class="hm-btn hm-red">ابدأ الرحلة</em></span>
+    </a>
     <section class="fr" id="final" aria-labelledby="fr-h">
       <div class="fr-top">
         <div>
