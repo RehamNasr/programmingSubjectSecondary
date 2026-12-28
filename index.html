@@ -3463,6 +3463,97 @@
     .hm-contact h2 { margin: 0; }
     .hm-contact p { margin: 4px 0 0; font-size: 18px; line-height: 1.7; color: var(--text-secondary); }
     .unit-title { scroll-margin-top: 16px; }
+    .hm-hot { color: var(--gold); }
+
+    /* المراجعة النهائية */
+    .fr { margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 4vw, 52px); border-radius: 32px; background: #b30919; color: #fff; scroll-margin-top: 16px; }
+    .fr-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: center; }
+    .hm .fr h2 { margin: 0; color: #fff; font-size: clamp(38px, 5vw, 64px); line-height: 1.35; }
+    .fr-top p { margin: 8px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.85; max-width: 32em; }
+    .fr-clock { background: #17151c; border-radius: 24px; padding: 18px 22px; text-align: center; }
+    .fr-clock p { margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #f6be1f; }
+    .fr-nums { display: flex; gap: 8px; }
+    .fr-nums span { min-width: 68px; font-size: 15px; line-height: 1.5; overflow: hidden; }
+    .fr-nums b { display: block; font-size: 42px; line-height: 1.35; }
+    .fr-nums .tick { animation: frTick .35s cubic-bezier(.2, .8, .3, 1); }
+    .fr-clock.over .fr-nums { display: none; }
+    .fr-clock.over p { margin: 0; max-width: 16em; line-height: 1.8; }
+    .fr-days { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; }
+    .fr-days::before { content: ""; position: absolute; top: 9px; inset-inline: 0; height: 4px; border-radius: 4px; background: #f6be1f; transform-origin: right; }
+    .fr-days li { position: relative; padding-top: 38px; }
+    .fr-days li::before { content: ""; position: absolute; top: 0; inset-inline-start: 0; width: 22px; height: 22px; border-radius: 50%; background: #b30919; border: 5px solid #f6be1f; box-sizing: border-box; }
+    .fr-days li.next::before { background: #fff; box-shadow: 0 0 0 0 rgba(255, 255, 255, .7); animation: frPulse 1.8s infinite; }
+    .fr-date b { display: block; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.4; color: #f6be1f; }
+    .fr-date span { font-size: 18px; font-weight: 700; }
+    .fr h3 { margin: 12px 0 4px; font-size: 23px; line-height: 1.5; font-weight: 700; color: #fff; }
+    .fr-days p { margin: 0; font-size: 17px; line-height: 1.8; }
+    .fr-ways { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px; margin-top: clamp(28px, 4vw, 44px); }
+    .fr-way { flex: 1 1 260px; background: #8a0612; border-radius: 20px; padding: 18px 22px; }
+    .fr-way h3 { margin: 0; }
+    .fr-way p { margin: 2px 0 0; font-size: 18px; line-height: 1.75; }
+    .fr-gift { flex-grow: 1.5; background: #f6be1f; color: #2b2410; position: relative; overflow: hidden; }
+    .fr .fr-gift h3 { color: #17151c; }
+    .fr-gift strong { font-size: 1.25em; color: #b30919; }
+    .fr-gift::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%); transform: translateX(110%); pointer-events: none; }
+    .fr-ask { background: #fff; border-color: #fff; color: #17151c; align-self: center; }
+    @keyframes frTick { from { transform: translateY(-45%); opacity: 0; } }
+    @keyframes frPulse { 70% { box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+    @keyframes frShine { to { transform: translateX(-110%); } }
+
+    /* السؤال التجريبي */
+    .qz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(40px, 5vw, 72px); }
+    .hm .qz h2 { margin: 0; }
+    .qz > div > p { font-size: 18px; line-height: 1.85; color: var(--text-secondary); margin: 6px 0 20px; }
+    .qz-box { border-radius: 24px; overflow: hidden; background: var(--bg-card); border: 2px solid var(--border-card); }
+    .qz .qz-q { margin: 0; padding: 22px 26px; background: #24212c; color: #fff; font-size: clamp(22px, 2.2vw, 29px); font-weight: 700; line-height: 1.6; border-bottom: 4px solid #d70e21; }
+    .qz-o { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px 20px 0; }
+    .qz-o button { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 14px; border-radius: 16px; border: 2px solid var(--border-sub); background: var(--bg-card-sub); color: var(--text-primary); font-size: 18px; font-weight: 700; line-height: 1.5; text-align: start; cursor: pointer; transition: transform .15s, border-color .15s, background .25s, opacity .25s; }
+    .qz-o button:hover { border-color: #f6be1f; transform: translateY(-2px); }
+    .qz-o i { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #f6be1f; color: #17151c; font-style: normal; display: grid; place-items: center; }
+    .qz-o .no { border-color: #d70e21; animation: qzNo .35s; }
+    .qz-o .ok { background: #14774d; border-color: #14774d; color: #fff; animation: qzOk .45s cubic-bezier(.2, 1.6, .4, 1); }
+    .qz-box.done button:not(.ok) { opacity: .45; cursor: default; transform: none; }
+    .qz .qz-n { margin: 0; padding: 14px 26px 20px; min-height: 5.6em; font-size: 17px; line-height: 1.8; color: var(--text-secondary); }
+    @keyframes qzNo { 25% { transform: translateX(7px); } 50% { transform: translateX(-7px); } 75% { transform: translateX(4px); } }
+    @keyframes qzOk { from { transform: scale(.94); } }
+
+    /* حركة الدخول والنزول */
+    @media (prefers-reduced-motion: no-preference) {
+      .hm-text > * { animation: hmUp .6s cubic-bezier(.2, .8, .2, 1) both; }
+      .hm-text > :nth-child(2) { animation-delay: .08s; }
+      .hm-text > :nth-child(3) { animation-delay: .16s; }
+      .hm-text > :nth-child(4) { animation-delay: .24s; }
+      .hm-text > :nth-child(5) { animation-delay: .32s; }
+      .hm-photo::before { transform-origin: bottom; animation: hmGrow .7s cubic-bezier(.2, .8, .2, 1) both; }
+      .hm-photo img { animation: hmUp .7s .25s cubic-bezier(.2, .8, .2, 1) both; }
+      .hm-photo figcaption { position: relative; }
+      .anim .fr-days::before, .anim.fr .fr-days::before { transform: scaleX(0); }
+      .anim.in .fr-days::before { transform: none; transition: transform 1.3s .2s cubic-bezier(.5, 0, .2, 1); }
+      .anim .fr-days li, .anim .fr-ways > *, .anim.hm-units > *, .anim.hm-train > *, .anim.qz > *, .anim.hm-contact > * { opacity: 0; transform: translateY(28px); }
+      .anim.in .fr-days li, .anim.in .fr-ways > *, .anim.in.hm-units > *, .anim.in.hm-train > *, .anim.in.qz > *, .anim.in.hm-contact > * { opacity: 1; transform: none; transition: opacity .55s var(--w, 0s), transform .55s var(--w, 0s) cubic-bezier(.2, .8, .2, 1), background .15s, color .15s; }
+      .anim .fr-days li:nth-child(1) { --w: .3s; } .anim .fr-days li:nth-child(2) { --w: .7s; } .anim .fr-days li:nth-child(3) { --w: 1.1s; }
+      .anim .fr-ways > * { --w: 1.4s; }
+      .anim > :nth-child(2) { --w: .08s; } .anim > :nth-child(3) { --w: .16s; } .anim > :nth-child(4) { --w: .24s; } .anim > :nth-child(5) { --w: .32s; }
+      .anim.in .fr-gift::after { animation: frShine 1.1s 2.2s ease-out 2; }
+    }
+    @keyframes hmUp { from { opacity: 0; transform: translateY(26px); } }
+    @keyframes hmGrow { from { transform: scaleY(0); } }
+    @media (max-width: 860px) {
+      .fr { border-radius: 24px; margin-inline: calc(8px - var(--hm-x)); padding: 26px 18px; }
+      .fr-top, .qz { grid-template-columns: minmax(0, 1fr); }
+      .fr-clock { padding: 16px 10px; }
+      .fr-nums { justify-content: space-between; }
+      .fr-nums span { min-width: 0; flex: 1; }
+      .fr-nums b { font-size: 36px; }
+      .fr-days { grid-template-columns: 1fr; gap: 26px; }
+      .fr-days::before { top: 8px; bottom: 8px; inset-inline: 9px auto; width: 4px; height: auto; transform-origin: top; }
+      .anim.fr .fr-days::before { transform: scaleY(0); }
+      .anim.in.fr .fr-days::before { transform: none; }
+      .fr-days li { padding: 0; padding-inline-start: 40px; }
+      .fr-days li::before { top: 14px; }
+      .fr-ask { width: 100%; }
+    }
+    @media (max-width: 520px) { .qz-o { grid-template-columns: 1fr; } }
     @media (max-width: 860px) {
       .hm-links { order: 3; flex: 1 0 100%; gap: 0 20px; }
       .hm-tools { margin-inline-start: auto; }
@@ -3476,7 +3567,7 @@
       .hm-contact .hm-cta { width: 100%; }
     }
     @media print { .hm { display: none !important; } }
-    @media (prefers-reduced-motion: reduce) { .hm * { transition: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .hm *, .hm *::before, .hm *::after { transition: none !important; animation: none !important; } }
   </style>
 </head>
 
@@ -3500,6 +3591,7 @@
           </div>
         </a>
       <div class="hm-links">
+        <a class="hm-link hm-hot" href="#final">المراجعة النهائية</a>
         <button type="button" class="hm-link" onclick="toggleToc()" aria-controls="toc" aria-expanded="false">فهرس الدروس</button>
         <a class="hm-link" href="assessments.html">التقييمات المكتوبة</a>
         <a class="hm-link" href="review.html">حل التقييمات سلايدات</a>
@@ -3558,6 +3650,52 @@
   </header>
 
   <div class="hm hm-body">
+    <section class="fr" id="final" aria-labelledby="fr-h">
+      <div class="fr-top">
+        <div>
+          <h2 id="fr-h">المراجعة النهائية</h2>
+          <p>المنهج كله في ثلاث حصص. نبدأ بشرح كامل يجمع لك كل الدروس، ثم حصتان نحل فيهما كل التقييمات ونتدرب على كل أنواع الأسئلة حتى تدخل الامتحان وأنت جاهز.</p>
+        </div>
+        <div class="fr-clock" id="frClock" role="timer" aria-labelledby="frNext">
+          <p id="frNext">باقي على أول حصة</p>
+          <div class="fr-nums"><span><b data-u="d">0</b>أيام</span><span><b data-u="h">0</b>ساعات</span><span><b data-u="m">0</b>دقائق</span><span><b data-u="s">0</b>ثوانٍ</span></div>
+        </div>
+      </div>
+
+      <ol class="fr-days">
+        <li data-at="2027-01-01T14:00:00+02:00" data-n="حصة الجمعة">
+          <div class="fr-date"><b>الجمعة</b><span>1 يناير، الساعة 2 ظهرًا</span></div>
+          <h3>شرح المنهج كاملًا</h3>
+          <p>كل الوحدات من أول درس إلى آخر درس في حصة واحدة مركزة.</p>
+        </li>
+        <li data-at="2027-01-02T14:00:00+02:00" data-n="حصة السبت">
+          <div class="fr-date"><b>السبت</b><span>2 يناير، الساعة 2 ظهرًا</span></div>
+          <h3>حل التقييمات، الجزء الأول</h3>
+          <p>الأسابيع من 1 إلى 7 سؤالًا بسؤال، مع تدريب تفاعلي على كل أنواع الأسئلة.</p>
+        </li>
+        <li data-at="2027-01-03T14:00:00+02:00" data-n="حصة الأحد">
+          <div class="fr-date"><b>الأحد</b><span>3 يناير، الساعة 2 ظهرًا</span></div>
+          <h3>حل التقييمات، الجزء الثاني</h3>
+          <p>الأسابيع من 8 إلى 15 ومراجعاتها العامة، مع تدريب تفاعلي على كل أنواع الأسئلة.</p>
+        </li>
+      </ol>
+
+      <div class="fr-ways">
+        <div class="fr-way fr-gift"><h3>طالب الأوفلاين</h3><p>تحضر الحصص معنا، وفيديوهات المراجعة كلها <strong>مجانًا</strong> لك.</p></div>
+        <div class="fr-way"><h3>طالب الأونلاين</h3><p>تتابع المراجعة كاملة فيديوهات مسجلة.</p></div>
+        <a class="hm-btn fr-ask" target="_blank" rel="noopener" href="https://wa.me/201158659437?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>اسأل عن المراجعة</a>
+      </div>
+    </section>
+
+    <section class="qz" aria-labelledby="qz-h">
+      <div><h2 id="qz-h">هكذا سنتدرب</h2><p>كل سؤال على الشاشة واختياراته تحته. اختر، وتظهر لك الإجابة وسببها في لحظتها. جرّب بنفسك.</p><a class="hm-btn" href="review.html#w1">أسئلة الأسبوع الأول مجانًا</a></div>
+      <div class="qz-box" id="qz">
+        <p class="qz-q">أي مما يلي يُمثل "المعلومات"؟</p>
+        <div class="qz-o"><button type="button"><i>أ</i>الحقائق الخام</button><button type="button" data-ok><i>ب</i>ما يحمل معنى أو قيمة للمتلقي</button><button type="button"><i>ج</i>رموز غير مفهومة</button><button type="button"><i>د</i>أرقام فقط</button></div>
+        <p class="qz-n" id="qzN" role="status"></p>
+      </div>
+    </section>
+
     <section aria-labelledby="hm-u">
       <h2 id="hm-u">اختر الوحدة</h2>
       <div class="hm-units">
@@ -3586,6 +3724,61 @@
       </div>
     </section>
   </div>
+  <script>
+    // عدّاد المراجعة، وظهور الأقسام عند النزول، والسؤال التجريبي
+    (function () {
+      var days = [].slice.call(document.querySelectorAll('.fr-days li'));
+      var clock = document.getElementById('frClock'), title = document.getElementById('frNext'), nums = {}, timer;
+      clock.querySelectorAll('[data-u]').forEach(function (e) { nums[e.dataset.u] = e; });
+      function put(e, v) {
+        v = String(v);
+        if (e.textContent === v) return;
+        e.textContent = v;
+        e.classList.remove('tick'); void e.offsetWidth; e.classList.add('tick');
+      }
+      function tick() {
+        var now = Date.now(), next = null;
+        days.forEach(function (li) {
+          var t = Date.parse(li.dataset.at);
+          li.classList.toggle('past', t <= now);
+          li.classList.remove('next');
+          if (!next && t > now) next = li;
+        });
+        if (!next) {
+          clearInterval(timer);
+          title.textContent = 'انتهت حصص المراجعة. الفيديوهات المسجلة متاحة للمشتركين.';
+          clock.classList.add('over');
+          return;
+        }
+        next.classList.add('next');
+        title.textContent = 'باقي على ' + next.dataset.n;
+        var s = Math.floor((Date.parse(next.dataset.at) - now) / 1000);
+        put(nums.d, Math.floor(s / 86400)); put(nums.h, Math.floor(s / 3600) % 24); put(nums.m, Math.floor(s / 60) % 60); put(nums.s, s % 60);
+      }
+      timer = setInterval(tick, 1000); tick();
+
+      var parts = document.querySelectorAll('.fr, .qz, .hm-units, .hm-train, .hm-contact');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        parts.forEach(function (p) { p.classList.add('anim'); io.observe(p); });
+      }
+
+      var box = document.getElementById('qz'), note = document.getElementById('qzN');
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || box.classList.contains('done')) return;
+        if (b.hasAttribute('data-ok')) {
+          b.classList.add('ok'); box.classList.add('done');
+          note.textContent = 'إجابة صحيحة. المعلومات لها معنى أو قيمة وتُستخدم لاتخاذ القرار، أما الحقائق الخام فهي بيانات.';
+        } else {
+          b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+          note.textContent = 'ليست هذه. فكّر مرة ثانية.';
+        }
+      });
+    })();
+  </script>
 
   <button type="button" class="toc-edge-toggle" id="tocEdgeToggle" onclick="toggleToc()" aria-controls="toc" aria-expanded="false" title="فتح فهرس الوحدات والدروس">
     <span>📋</span>
