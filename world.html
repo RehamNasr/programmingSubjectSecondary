@@ -34,11 +34,11 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:'The Year of Han
 .wd-th{margin-inline-start:auto;width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
 .wd-th svg,.i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:4px solid var(--gold);outline-offset:3px}
-.wd-hi{position:absolute;z-index:3;top:24%;inset-inline-start:clamp(14px,2.4vw,36px);width:min(34%,460px);color:#2a1420}
+.wd-hi{position:absolute;z-index:3;top:16%;inset-inline-start:clamp(14px,2.4vw,36px);width:min(34%,460px);color:#2a1420}
 [data-theme=dark] .wd-hi{color:#fff}
 .wd-hi h1{margin:0;font-size:clamp(28px,3.1vw,56px);line-height:1.35;text-wrap:balance}
 .wd-hi p{margin:4px 0 16px;font-size:clamp(17px,1.5vw,21px);line-height:1.7}
-.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border-radius:16px;background:var(--red);color:#fff;font-size:20px;text-decoration:none}.go:hover{background:#b30919}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border-radius:16px;background:var(--red);color:#fff;font-size:20px;text-decoration:none}.go:hover{background:#b30919}.go.vs{background:transparent;border:2px solid #f6be1f;color:inherit}.go.vs:hover{background:#f6be1f;color:#17151c}
 .go svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;transform:scaleX(-1)}
 /* الطريق والأسابيع */
 .wd-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -74,7 +74,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:'The Year of Han
 .memo{position:absolute;z-index:3;right:3%;top:50%;width:200px;border:0;cursor:pointer;font:inherit;text-align:center;background:#fff3b8;color:#3a2a08;padding:20px 14px 12px;font-size:17px;line-height:1.7;transform:rotate(-3deg);box-shadow:0 12px 26px rgba(0,0,0,.28)}
 .memo::before{content:"";position:absolute;top:-12px;left:50%;width:78px;height:24px;margin-left:-39px;background:rgba(215,14,33,.75);transform:rotate(2deg)}
 .memo:hover{transform:rotate(0)}
-@media (min-width:1100px) and (max-height:740px){.wd-hi{top:19%}.memo{top:54%}}
+@media (min-width:1100px) and (max-height:740px){.wd-hi{top:11%}.memo{top:54%}}
 @keyframes ring{from{transform:scale(.75);opacity:1}to{transform:scale(1.35);opacity:0}}
 @keyframes bob{to{transform:translate(-50%,calc(-100% - 9px))}}
 @media (prefers-reduced-motion:no-preference){.pin{animation:pop .5s calc(var(--n)*70ms + .2s) cubic-bezier(.2,1.6,.4,1) backwards}.wd-hi>*{animation:up .6s cubic-bezier(.2,.8,.2,1) backwards}.wd-hi>:nth-child(2){animation-delay:.1s}.wd-hi>:nth-child(3){animation-delay:.2s}.box{animation:up .6s .35s backwards}
@@ -84,7 +84,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:'The Year of Han
 @media (max-width:1099.98px){
  .wd-top{position:static;padding:12px 14px}
  .wd-top .sb-btn,.wd-th{background:var(--card);color:var(--txt)}
- .wd-hi{position:static;width:auto;padding:4px 16px 18px;color:var(--txt)!important}.go{width:100%}
+ .wd-hi{position:static;width:auto;padding:4px 16px 18px;color:var(--txt)!important}.go{width:100%}.go.vs{margin-top:10px}
  .wd-scroll{overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y}.wd-scroll::-webkit-scrollbar{display:none}
  .wd-scene{width:calc(var(--h)*1.7708);height:var(--h);--h:clamp(400px,56vh,620px)}.wd-in{top:0;height:100%;background-image:url(world-s.webp)}
  .pin{width:44px;height:44px;margin:-22px 0 0 -22px;font-size:20px}
@@ -95,7 +95,7 @@ body{margin:0;background:var(--bg);color:var(--txt);font-family:'The Year of Han
 </style></head><body class="sb-over">
 <main class="wd">
  <div class="wd-top" data-bar><button type="button" class="wd-th" id="th" aria-label="تبديل الوضع الليلي والنهاري"></button></div>
- <div class="wd-hi"><h1 id="hi"></h1><p id="sub"></p><a class="go" id="go"></a></div>
+ <div class="wd-hi"><h1 id="hi"></h1><p id="sub"></p><a class="go" id="go"></a> <a class="go vs" href="review.html#vs">تحدَّ أصحابك</a></div>
  <div class="wd-scroll" id="sc" tabindex="-1"><div class="wd-scene"><div class="wd-in" id="map" role="group" aria-label="خريطة الأسابيع"></div></div></div>
  <section class="hud" aria-label="تقدمك">
   <div class="box"><div class="lv"><b id="lv"></b><div><strong id="rk"></strong><div class="pr"><i id="xb"></i></div><small id="xp"></small></div></div>

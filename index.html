@@ -3471,6 +3471,11 @@
     .wb-t { background: rgba(23, 21, 28, .9); border-radius: 22px; padding: 20px 24px; max-width: 380px; font-size: 18px; line-height: 1.75; }
     .wb-t b { display: block; font-size: clamp(24px, 2.3vw, 31px); line-height: 1.5; }
     .wb-t em { display: flex; width: fit-content; font-style: normal; margin-top: 14px; }
+    .hm-vs { display: flex; align-items: center; gap: 20px; margin-top: 18px; padding: 20px clamp(18px, 2.4vw, 32px); border-radius: 26px; background: #d70e21; color: #fff !important; text-decoration: none; font-size: 18px; line-height: 1.7; }
+    .hm-vs > svg { width: 52px; height: 52px; flex: none; fill: none; stroke: #f6be1f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .hm-vs span { flex: 1; } .hm-vs b { display: block; font-size: 26px; line-height: 1.5; }
+    .hm-vs em { font-style: normal; color: #fff; flex: none; } .hm-vs:hover em { background: #f6be1f; color: #17151c; }
+    @media (max-width: 640px) { .hm-vs { flex-wrap: wrap; } .hm-vs em { width: 100%; } .hm-vs span { flex: 1 1 200px; } }
     .wb:hover em { background: #f6be1f; border-color: #f6be1f; color: #17151c; }
 
     /* المراجعة النهائية */
@@ -3659,6 +3664,7 @@
     <a class="wb" href="world.html">
       <span class="wb-t"><b>رحلتك في عالم البرمجة</b><span>حل الأسئلة، اجمع النقط والأوسمة، وانتقل من جزيرة إلى جزيرة حتى تصل إلى الكأس.</span><em class="hm-btn hm-red">ابدأ الرحلة</em></span>
     </a>
+    <a class="hm-vs" href="review.html#vs"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="m13 19 6-6" /> <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" /> <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" /> <path d="m16 16 4 4" /> <path d="m19 21 2-2" /> <path d="m5 14 4 4" /> <path d="m5 21-2-2" /> <path d="M7.5 16.5 4 20" /> </svg><span><b>تحدَّ أصحابك</b>كل واحد من جهازه، ونفس الأسئلة في نفس اللحظة. من يصل إلى المركز الأول؟</span><em class="hm-btn">ابدأ التحدي</em></a>
     <section class="fr" id="final" aria-labelledby="fr-h">
       <div class="fr-top">
         <div>
